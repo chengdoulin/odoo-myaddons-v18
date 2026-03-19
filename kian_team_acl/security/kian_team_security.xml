@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data noupdate="0">
+    <record id="group_team_manager" model="res.groups">
+        <field name="name">销售团队管理员</field>
+    </record>
+</data>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Form View -->
+    <record id="view_sync_central_config_form" model="ir.ui.view">
+        <field name="name">sync.central.config.form</field>
+        <field name="model">sync.central.config</field>
+        <field name="arch" type="xml">
+            <form string="Central CRM Sync Configuration">
+                <header>
+                    <button name="action_test_connection" 
+                            string="Test Connection" 
+                            type="object" 
+                            class="oe_highlight"
+                            invisible="not id"/>
+                    <button name="action_sync_now" 
+                            string="Sync Now" 
+                            type="object" 
+                            class="oe_highlight"
+                            invisible="not id or status != 'connected'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,connected,error"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Hong Kong Central Hub"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Hub Server Connection">
+                            <field name="url" placeholder="https://crm-hub.example.com"/>
+                            <field name="db_name" placeholder="odoo_production"/>
+                            <field name="username"/>
+                            <field name="api_key"/>
+                        </group>
+                        <group string="Synchronization Settings">
+                            <field name="sync_interval"/>
+                            <field name="last_sync_date" readonly="1"/>
+                            <field name="force_full_sync" 
+                                   help="Check this to sync all matching records, ignoring last sync date. Will be automatically unchecked after sync."/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <!-- Sync Filter Tab (Phase 2) -->
+                        <page string="Sync Filter" name="sync_filter">
+                            <group>
+                                <group string="Filter Configuration">
+                                    <field name="sync_filter_domain" widget="domain" 
+                                           options="{'model': 'res.partner', 'in_dialog': True}"
+                                           placeholder="[('customer_rank', '>', 0)]"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Filter Preview">
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>Current Filter:</strong><br/>
+                                        <field name="sync_filter_display" readonly="1" nolabel="1"/>
+                                    </div>
+                                </group>
+                            </group>
+                            <group string="Quick Filter Presets">
+                                <div class="oe_button_box">
+                                    <button name="action_set_filter_confirmed_customers" 
+                                            string="Confirmed Customers Only" 
+                                            type="object" 
+                                            class="btn-primary"/>
+                                    <button name="action_set_filter_by_stage" 
+                                            string="Filter by Stage" 
+                                            type="object" 
+                                            class="btn-primary"/>
+                                    <button name="action_set_filter_by_team" 
+                                            string="Filter by Team" 
+                                            type="object" 
+                                            class="btn-primary"/>
+                                    <button name="action_set_filter_by_brand" 
+                                            string="Filter by Brand" 
+                                            type="object" 
+                                            class="btn-primary"/>
+                                </div>
+                            </group>
+                            <group string="Filter Examples">
+                                <div class="alert alert-secondary" role="alert">
+                                    <p><strong>Common Filter Patterns:</strong></p>
+                                    <ul>
+                                        <li><code>[('customer_rank', '>', 0)]</code> - Only customers</li>
+                                        <li><code>[('stage_id', '!=', False)]</code> - Partners with stage</li>
+                                        <li><code>[('x_brand_id', '=', 1)]</code> - Specific brand</li>
+                                        <li><code>['&amp;', ('customer_rank', '>', 0), ('state', '=', 'confirmed')]</code> - Multiple conditions (AND)</li>
+                                        <li><code>['|', ('phone', '!=', False), ('email', '!=', False)]</code> - Multiple conditions (OR)</li>
+                                    </ul>
+                                </div>
+                            </group>
+                        </page>
+                        
+                        <!-- Field Selection Tab -->
+                        <page string="Field Selection" name="field_selection">
+                            <group string="Field Mapping Configuration">
+                                <field name="use_default_fields"/>
+                            </group>
+                            
+                            <group string="Quick Field Selection" invisible="use_default_fields">
+                                <div class="oe_button_box">
+                                    <button name="action_select_basic_fields" 
+                                            string="Basic Fields" 
+                                            type="object" 
+                                            class="btn-primary"
+                                            help="Select core Odoo fields (name, email, phone, address, etc.)"/>
+                                    <button name="action_select_access_control_fields" 
+                                            string="+ Access Control" 
+                                            type="object" 
+                                            class="btn-secondary"
+                                            help="Add customer access control fields"/>
+                                    <button name="action_select_stage_fields" 
+                                            string="+ Stage" 
+                                            type="object" 
+                                            class="btn-secondary"
+                                            help="Add partner stage fields"/>
+                                    <button name="action_select_validation_fields" 
+                                            string="+ Validation" 
+                                            type="object" 
+                                            class="btn-secondary"
+                                            help="Add tier validation fields"/>
+                                    <button name="action_select_brand_fields" 
+                                            string="+ Brand" 
+                                            type="object" 
+                                            class="btn-secondary"
+                                            help="Add brand &amp; series fields"/>
+                                    <button name="action_select_all_fields" 
+                                            string="Select All" 
+                                            type="object" 
+                                            class="btn-warning"
+                                            help="Select all available fields"/>
+                                </div>
+                            </group>
+                            
+                            <group string="Selected Fields" invisible="use_default_fields">
+                                <field name="sync_field_ids" widget="many2many_tags" 
+                                       nolabel="1"
+                                       context="{'tree_view_ref': 'global_crm_spoke.view_sync_field_selection_tree'}"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                            </group>
+                            
+                            <group string="Default Fields" invisible="not use_default_fields">
+                                <div class="alert alert-info" role="alert">
+                                    <p><strong>Default Fields Include:</strong></p>
+                                    <ul>
+                                        <li><strong>Basic:</strong> name, vat, phone, email, mobile, street, city, zip, country, state, website, comment</li>
+                                        <li><strong>Customer Access Control:</strong> x_access_restricted, x_authorized_team_ids</li>
+                                        <li><strong>Partner Stage:</strong> stage_id</li>
+                                        <li><strong>Tier Validation:</strong> validated, review_ids, reviewer_ids, validated_date</li>
+                                        <li><strong>Brand Series:</strong> x_brand_id, x_series_id</li>
+                                    </ul>
+                                    <p><em>Base filter: Only syncs confirmed customers (state='confirmed' AND customer_rank>0)</em></p>
+                                </div>
+                            </group>
+                        </page>
+                        
+                        <!-- Status & Logs Tab -->
+                        <page string="Status &amp; Logs" name="status_logs" invisible="not last_error_message">
+                            <group string="Error Information">
+                                <field name="last_error_date" readonly="1"/>
+                                <field name="last_error_message" readonly="1" widget="text"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Tree View -->
+    <record id="view_sync_central_config_tree" model="ir.ui.view">
+        <field name="name">sync.central.config.tree</field>
+        <field name="model">sync.central.config</field>
+        <field name="arch" type="xml">
+            <list string="Central CRM Sync Configurations">
+                <field name="name"/>
+                <field name="url"/>
+                <field name="status" decoration-success="status == 'connected'" 
+                       decoration-danger="status == 'error'" 
+                       decoration-muted="status == 'draft'"/>
+                <field name="last_sync_date"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Field Selection Tree View (for better field selection) -->
+    <record id="view_sync_field_selection_tree" model="ir.ui.view">
+        <field name="name">ir.model.fields.sync.selection.tree</field>
+        <field name="model">ir.model.fields</field>
+        <field name="arch" type="xml">
+            <list string="Select Fields to Sync">
+                <field name="name"/>
+                <field name="field_description"/>
+                <field name="ttype"/>
+                <field name="model_id"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Field Selection Search View (with module grouping) -->
+    <record id="view_sync_field_selection_search" model="ir.ui.view">
+        <field name="name">ir.model.fields.sync.selection.search</field>
+        <field name="model">ir.model.fields</field>
+        <field name="arch" type="xml">
+            <search string="Search Fields">
+                <field name="name"/>
+                <field name="field_description"/>
+                <field name="model_id"/>
+                <filter string="Basic Fields" name="basic" 
+                        domain="[('name', 'in', ['name', 'vat', 'phone', 'email', 'street', 'city', 'country_id'])]"/>
+                <filter string="Customer Access Control" name="access_control" 
+                        domain="[('name', 'in', ['x_access_restricted', 'x_authorized_team_ids'])]"/>
+                <filter string="Partner Stage" name="stage" 
+                        domain="[('name', '=', 'stage_id')]"/>
+                <filter string="Tier Validation" name="validation" 
+                        domain="[('name', 'in', ['validated', 'review_ids', 'reviewer_ids', 'validated_date'])]"/>
+                <filter string="Brand Series" name="brand" 
+                        domain="[('name', 'in', ['x_brand_id', 'x_series_id'])]"/>
+                <separator/>
+                <filter string="Char Fields" name="char" domain="[('ttype', '=', 'char')]"/>
+                <filter string="Many2one Fields" name="many2one" domain="[('ttype', '=', 'many2one')]"/>
+                <filter string="Many2many Fields" name="many2many" domain="[('ttype', '=', 'many2many')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Field Type" name="group_type" context="{'group_by': 'ttype'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Search View -->
+    <record id="view_sync_central_config_search" model="ir.ui.view">
+        <field name="name">sync.central.config.search</field>
+        <field name="model">sync.central.config</field>
+        <field name="arch" type="xml">
+            <search string="Search Sync Configurations">
+                <field name="name"/>
+                <field name="url"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="Connected" name="connected" domain="[('status', '=', 'connected')]"/>
+                <filter string="Error" name="error" domain="[('status', '=', 'error')]"/>
+                <filter string="Draft" name="draft" domain="[('status', '=', 'draft')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action -->
+    <record id="action_sync_central_config" model="ir.actions.act_window">
+        <field name="name">Central CRM Sync</field>
+        <field name="res_model">sync.central.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first sync configuration
+            </p>
+            <p>
+                Configure connection to the central CRM hub server to start synchronizing customer data.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Menu -->
+    <menuitem id="menu_sync_central_config_root"
+              name="CRM Sync"
+              parent="crm.crm_menu_config"
+              sequence="100"/>
+    
+    <menuitem id="menu_sync_central_config"
+              name="Central Hub Configuration"
+              parent="menu_sync_central_config_root"
+              action="action_sync_central_config"
+              sequence="10"/>
+
+</odoo>

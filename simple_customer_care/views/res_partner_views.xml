@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- 扩展客户表单视图，添加客户关怀页签 -->
+        <record id="view_partner_form_customer_care" model="ir.ui.view">
+            <field name="name">res.partner.form.customer.care</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='internal_notes']" position="after">
+                    <page string="Customer Care" name="customer_care">
+                        <group>
+                            <group string="Basic Information">
+                                <field name="team_ids" widget="many2many_tags"/>
+                                <field name="care_attachments" widget="many2many_binary" invisible="not is_company"/>
+                                <!-- <field name="user_id" string="Salesperson"/> -->
+                            </group>
+                            <group string="Visit Management" invisible="not is_company">
+                                <field name="last_contact_date"/>
+                                <field name="next_followup_date"/>
+                                <field name="followup_interval" readonly="1"/>
+                            </group>
+                            <group string="Birthday Information" invisible="is_company">
+                                <field name="birthday_month"/>
+                                <field name="birthday_day"/>
+                                <field name="birthday_full"/>
+                                <div class="alert alert-info" role="alert">
+                                    <strong>Tip:</strong> You can fill in only the month and day, or the full birthday.
+                                </div>
+                            </group>
+                        </group>
+                        
+                        <!-- 快速操作按钮 - 仅公司类型显示 -->
+                        <div class="oe_button_box" name="button_box" invisible="not is_company">
+                            <button name="update_last_contact" type="object" 
+                                    class="btn btn-primary">
+                                <i class="fa fa-phone"/> Update Contact Time
+                            </button>
+                        </div>
+                        
+                        <!-- 关怀提醒列表 - 仅公司类型显示 -->
+                        <group string="Care Reminders" invisible="not is_company">
+                            <field name="care_reminder_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="reminder_type"/>
+                                    <field name="reminder_date"/>
+                                    <field name="state"/>
+                                    <field name="priority"/>
+                                </list>
+                            </field>
+                        </group>
+                        
+                        <!-- 访问记录列表 - 仅公司类型显示 -->
+                        <group string="Visit Records" invisible="not is_company">
+                            <field name="visit_record_ids" nolabel="1">
+                                <list>
+                                    <field name="visit_date"/>
+                                    <field name="visit_type"/>
+                                    <field name="purpose"/>
+                                    <field name="result"/>
+                                    <field name="content"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- 扩展客户列表视图，添加生日和业务员信息 -->
+        <record id="view_partner_tree_customer_care" model="ir.ui.view">
+            <field name="name">res.partner.tree.customer.care</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='phone']" position="after">
+                    <field name="team_ids" widget="many2many_tags"/>
+                    <field name="user_id"/>
+                    <field name="birthday_month"/>
+                    <field name="birthday_day"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- 我的客户专用列表视图（简洁版本，不显示Follow-up相关字段） -->
+        <record id="view_partner_my_customers_list" model="ir.ui.view">
+            <field name="name">res.partner.my.customers.list</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <list string="My Customers">
+                    <field name="name"/>
+                    <field name="phone"/>
+                    <field name="team_ids" widget="many2many_tags"/>
+                    <field name="user_id"/>
+                    <field name="email"/>
+                    <field name="birthday_month"/>
+                    <field name="birthday_day"/>
+                    <field name="country_id"/>
+                    <field name="is_company"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- 待回访客户专用列表视图 -->
+        <record id="view_partner_followup_list" model="ir.ui.view">
+            <field name="name">res.partner.followup.list</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <list string="Pending Follow-up Customers" default_order="next_followup_date asc">
+                    <field name="name"/>
+                    <field name="team_ids" widget="many2many_tags"/>
+                    <field name="user_id"/>
+                    <field name="email"/>
+                    <field name="country_id"/>
+                    <field name="last_contact_date"/>
+                    <field name="next_followup_date"/>
+                    <field name="active" optional="hide"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- 待回访客户搜索视图 -->
+        <record id="view_partner_followup_search" model="ir.ui.view">
+            <field name="name">res.partner.followup.search</field>
+            <field name="model">res.partner</field>
+            <field name="arch" type="xml">
+                <search string="Search Follow-up Customers">
+                    <field name="name"/>
+                    <field name="team_ids"/>
+                    <field name="user_id"/>
+                    <field name="email"/>
+                    
+                    <filter string="今天需要回访" name="today_followup" 
+                            domain="[('next_followup_date', '=', context_today())]"/>
+                    <filter string="本周需要回访" name="this_week_followup" 
+                            domain="[('next_followup_date', '&lt;=', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="已过期" name="overdue_followup" 
+                            domain="[('next_followup_date', '&lt;', context_today())]"/>
+                    
+                    <separator/>
+                    <filter string="个人客户" name="individual_customers" 
+                            domain="[('is_company', '=', False)]"/>
+                    <filter string="公司客户" name="company_customers" 
+                            domain="[('is_company', '=', True)]"/>
+                    
+                    <group expand="0" string="Group By">
+                        <filter string="回访日期" name="group_by_followup_date" 
+                                context="{'group_by': 'next_followup_date'}"/>
+                        <filter string="负责CRM团队" name="group_by_team" 
+                                context="{'group_by': 'team_ids'}"/>
+                        <filter string="负责业务员" name="group_by_salesperson" 
+                                context="{'group_by': 'user_id'}"/>
+                        <filter string="国家" name="group_by_country" 
+                                context="{'group_by': 'country_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

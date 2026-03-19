@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner Custom Fields Security Groups -->
+    
+    <!-- Base category for partner custom fields -->
+    <record id="module_category_partner_custom_fields" model="ir.module.category">
+        <field name="name">Partner Custom Fields</field>
+        <field name="description">Access rights for Partner Custom Fields tabs</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Credit & Risk Monitoring Access Group - ONLY THIS ONE IS ACTIVE -->
+    <record id="group_credit_risk_monitoring_access" model="res.groups">
+        <field name="name">Credit &amp; Risk Monitoring Access</field>
+        <field name="category_id" ref="module_category_partner_custom_fields"/>
+        <field name="comment">Access to Credit &amp; Risk Monitoring tab in partner form</field>
+    </record>
+
+    <!-- Manager Group (has access to Credit & Risk Monitoring + configuration) -->
+    <record id="group_partner_custom_fields_manager" model="res.groups">
+        <field name="name">Partner Custom Fields Manager</field>
+        <field name="category_id" ref="module_category_partner_custom_fields"/>
+        <field name="implied_ids" eval="[(4, ref('group_credit_risk_monitoring_access'))]"/>
+        <field name="comment">Access to Credit &amp; Risk Monitoring tab and configuration menus</field>
+    </record>
+
+    <!-- OTHER GROUPS COMMENTED OUT - Other tabs are open to all users -->
+    <!--
+    <record id="group_opportunity_management_access" model="res.groups">
+        <field name="name">Opportunity Management Access</field>
+        <field name="category_id" ref="module_category_partner_custom_fields"/>
+        <field name="comment">Access to Opportunity Management tab in partner form</field>
+    </record>
+
+    <record id="group_business_information_access" model="res.groups">
+        <field name="name">Business Information Access</field>
+        <field name="category_id" ref="module_category_partner_custom_fields"/>
+        <field name="comment">Access to Business Information tab in partner form</field>
+    </record>
+
+    <record id="group_competitor_information_access" model="res.groups">
+        <field name="name">Competitor Information Access</field>
+        <field name="category_id" ref="module_category_partner_custom_fields"/>
+        <field name="comment">Access to Competitor Information tab in partner form</field>
+    </record>
+    -->
+
+</odoo>

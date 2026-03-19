@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_enhanced_required_fields" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.enhanced.required.fields</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app name="enhanced_required_fields" string="Enhanced Required Fields">
+                    <block title="Required Field Enhancement">
+                        <setting>
+                            <field name="enhanced_required_fields_enabled"/>
+                            <div class="content-group">
+                                <div class="mt16">
+                                    <label for="enhanced_required_fields_enabled" string="Enable Required Field Enhancement"/>
+                                    <div class="text-muted">
+                                        Enable visual indicators for required fields across all forms
+                                    </div>
+                                </div>
+                            </div>
+                        </setting>
+                        
+                        <setting invisible="not enhanced_required_fields_enabled">
+                            <label for="required_field_style" string="Visual Indicator Style"/>
+                            <div class="text-muted">
+                                Choose how required fields should be highlighted
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="required_field_style" widget="radio" 
+                                       options="{'horizontal': true}"/>
+                            </div>
+                        </setting>
+                        
+                        <setting invisible="not enhanced_required_fields_enabled">
+                            <label for="excluded_models" string="Excluded Models"/>
+                            <div class="text-muted">
+                                Specify models to exclude from required field enhancement (comma-separated)
+                            </div>
+                            <div class="content-group mt16">
+                                <field name="excluded_models" 
+                                       placeholder="e.g., res.partner,product.product"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

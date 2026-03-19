@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Last Mile Delivery Options Views -->
+    <record id="view_delivery_method_tree" model="ir.ui.view">
+        <field name="name">last.mile.option.list</field>
+        <field name="model">last.mile.option</field>
+        <field name="arch" type="xml">
+            <list string="Delivery Method">
+                <field name="name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_delivery_method_form" model="ir.ui.view">
+        <field name="name">last.mile.option.form</field>
+        <field name="model">last.mile.option</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Method">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Option Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_last_mile_option" model="ir.actions.act_window">
+        <field name="name">Delivery Method</field>
+        <field name="res_model">last.mile.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Store Type Trend Options Views -->
+    <record id="view_store_type_trend_option_tree" model="ir.ui.view">
+        <field name="name">store.type.trend.option.list</field>
+        <field name="model">store.type.trend.option</field>
+        <field name="arch" type="xml">
+            <list string="Store Type Trend Options">
+                <field name="name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_store_type_trend_option_form" model="ir.ui.view">
+        <field name="name">store.type.trend.option.form</field>
+        <field name="model">store.type.trend.option</field>
+        <field name="arch" type="xml">
+            <form string="Store Type Trend Option">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Option Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_store_type_trend_option" model="ir.actions.act_window">
+        <field name="name">Store Type Trend Options</field>
+        <field name="res_model">store.type.trend.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Specification Decision Maker Views -->
+    <record id="view_decides_spec_option_tree" model="ir.ui.view">
+        <field name="name">decides.spec.option.list</field>
+        <field name="model">decides.spec.option</field>
+        <field name="arch" type="xml">
+            <list string="Specification Decision Maker">
+                <field name="name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_decides_spec_option_form" model="ir.ui.view">
+        <field name="name">decides.spec.option.form</field>
+        <field name="model">decides.spec.option</field>
+        <field name="arch" type="xml">
+            <form string="Specification Decision Maker">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Option Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_decides_spec_option" model="ir.actions.act_window">
+        <field name="name">Specification Decision Maker</field>
+        <field name="res_model">decides.spec.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    
+    <!-- Partner Department Options Views -->
+    <record id="view_partner_department_tree" model="ir.ui.view">
+        <field name="name">partner.department.list</field>
+        <field name="model">partner.department</field>
+        <field name="arch" type="xml">
+            <list string="Partner Department Options">
+                <field name="name" string="Department Name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_partner_department_form" model="ir.ui.view">
+        <field name="name">partner.department.form</field>
+        <field name="model">partner.department</field>
+        <field name="arch" type="xml">
+            <form string="Partner Department Option">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Department Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_partner_department" model="ir.actions.act_window">
+        <field name="name">Partner Department Options</field>
+        <field name="res_model">partner.department</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu Entries -->
+    <!-- Add contact department menu directly under Contacts Configuration, after Contact Titles -->
+    <menuitem id="menu_partner_department" name="Partner Department" parent="contacts.res_partner_menu_config" sequence="15" action="action_partner_department"/>
+    
+    <!-- Pricing Expectation Options Views -->
+    <record id="view_pricing_expectation_option_tree" model="ir.ui.view">
+        <field name="name">pricing.expectation.option.list</field>
+        <field name="model">pricing.expectation.option</field>
+        <field name="arch" type="xml">
+            <list string="Pricing Expectation Options">
+                <field name="name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pricing_expectation_option_form" model="ir.ui.view">
+        <field name="name">pricing.expectation.option.form</field>
+        <field name="model">pricing.expectation.option</field>
+        <field name="arch" type="xml">
+            <form string="Pricing Expectation Option">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Option Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pricing_expectation_option" model="ir.actions.act_window">
+        <field name="name">Pricing Expectation</field>
+        <field name="res_model">pricing.expectation.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Buying Pattern Options Views -->
+    <record id="view_buying_pattern_option_tree" model="ir.ui.view">
+        <field name="name">buying.pattern.option.list</field>
+        <field name="model">buying.pattern.option</field>
+        <field name="arch" type="xml">
+            <list string="Buying Pattern Options">
+                <field name="name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_buying_pattern_option_form" model="ir.ui.view">
+        <field name="name">buying.pattern.option.form</field>
+        <field name="model">buying.pattern.option</field>
+        <field name="arch" type="xml">
+            <form string="Buying Pattern Option">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Option Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_buying_pattern_option" model="ir.actions.act_window">
+        <field name="name">Buying Pattern</field>
+        <field name="res_model">buying.pattern.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Quality Expectation Options Views -->
+    <record id="view_quality_expectation_option_tree" model="ir.ui.view">
+        <field name="name">quality.expectation.option.list</field>
+        <field name="model">quality.expectation.option</field>
+        <field name="arch" type="xml">
+            <list string="Quality Expectation Options">
+                <field name="name"/>
+                <field name="description" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_quality_expectation_option_form" model="ir.ui.view">
+        <field name="name">quality.expectation.option.form</field>
+        <field name="model">quality.expectation.option</field>
+        <field name="arch" type="xml">
+            <form string="Quality Expectation Option">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Option Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="description" placeholder="Description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_quality_expectation_option" model="ir.actions.act_window">
+        <field name="name">Quality Expectation</field>
+        <field name="res_model">quality.expectation.option</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Add other option menus under the Contacts Configuration's Others menu -->
+    <menuitem id="menu_partner_config_other" name="Others" parent="contacts.res_partner_menu_config" sequence="20" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+    <menuitem id="menu_buying_pattern_option" name="Buying Pattern" parent="menu_partner_config_other" action="action_buying_pattern_option" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+    <menuitem id="menu_quality_expectation_option" name="Quality Expectation" parent="menu_partner_config_other" action="action_quality_expectation_option" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+    <menuitem id="menu_pricing_expectation_option" name="Pricing Expectation" parent="menu_partner_config_other" action="action_pricing_expectation_option" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+    <menuitem id="menu_last_mile_option" name="Delivery Method" parent="menu_partner_config_other" action="action_last_mile_option" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+    <menuitem id="menu_store_type_trend_option" name="Store Type Trend Options" parent="menu_partner_config_other" action="action_store_type_trend_option" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+    <menuitem id="menu_decides_spec_option" name="Specification Decision Maker" parent="menu_partner_config_other" action="action_decides_spec_option" groups="partner_custom_fields.group_partner_custom_fields_manager"/>
+</odoo>

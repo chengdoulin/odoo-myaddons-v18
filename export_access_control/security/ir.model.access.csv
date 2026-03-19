@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_export_access_control,export.access.control,model_export_access_control,base.group_system,1,1,1,1
+access_export_audit_log,export.audit.log,model_export_audit_log,base.group_system,1,0,0,0
+access_export_audit_log_user,export.audit.log.user,model_export_audit_log,base.group_user,1,0,0,0

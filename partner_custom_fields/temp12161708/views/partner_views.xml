@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend partner tree view to add department and email2 fields in the list view -->
+    <record id="view_partner_tree_inherited" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <!-- Add department and email2 fields after email field -->
+            <field name="email" position="after">
+                <field name="email2" string="Alternate Email" optional="show"/>
+                <field name="department_id" string="Department" optional="show" invisible="company_type == 'company'"/>
+            </field>
+        </field>
+    </record>
+    
+    <!-- Extend partner form view to add email2, department and existingbrand fields -->
+    <record id="view_partner_form_inherited" model="ir.ui.view">
+        <field name="name">partner.form.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Modify company name placeholder -->
+            <xpath expr="//field[@id='company']" position="attributes">
+                <attribute name="placeholder">Legal Business Name</attribute>
+            </xpath>
+            
+            <!-- Place department field after function field -->
+            <xpath expr="//field[@name='function']" position="after">
+                <field name="department_id" string="Department" optional="show" invisible="company_type == 'company'"/>
+                <!-- Place existingbrand field after department field - only show for companies -->
+                <field name="existingbrand_ids" string="Existing Brand Serving" widget="text" optional="show" 
+                       invisible="company_type != 'company'"/>
+            </xpath>
+            
+            <!-- Add company-specific fields after VAT field -->
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="business_registration_no" string="Business Registration No" invisible="company_type != 'company'"/>
+                <field name="open_for_business" string="Open For Business" invisible="company_type != 'company'"/>
+                <field name="years_in_operation" string="Years in Operation" readonly="1" invisible="company_type != 'company'"/>
+                <field name="market_listed_quote" string="Market listed and trading quote (if applicable)" invisible="company_type != 'company'"/>
+            </xpath>
+            
+            <!-- Replace website field to add email2 before it -->
+            <xpath expr="//field[@name='website']" position="replace">
+                <field name="email2" string="Alternate Email" widget="email" placeholder="partner@example.com"/>
+                <field name="website" widget="url" placeholder="e.g. https://www.odoo.com"/>
+            </xpath>
+            
+            <!-- Modify open_for_business field label -->
+            <xpath expr="//field[@name='open_for_business']" position="attributes">
+                <attribute name="string">Year Established</attribute>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Extend simplified form (used for creating child contacts) -->
+    <record id="view_partner_simple_form_inherited" model="ir.ui.view">
+        <field name="name">partner.simple.form.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form"/>
+        <field name="arch" type="xml">
+            <!-- Modify company name placeholder in simplified form -->
+            <xpath expr="//field[@id='company']" position="attributes">
+                <attribute name="placeholder">Legal Business Name</attribute>
+            </xpath>
+            
+            <!-- Add department field after function field -->
+            <xpath expr="//field[@name='function']" position="after">
+                <field name="department_id" string="Department" optional="show" invisible="company_type == 'company'"/>
+                <!-- Add existingbrand field after department field - only show for companies -->
+                <field name="existingbrand_ids" string="Existing Brand Serving" widget="text" optional="show"
+                       invisible="company_type != 'company'"/>
+            </xpath>
+            <!-- Add email2 field after mobile field in simple form -->
+            <xpath expr="//field[@name='mobile']" position="after">
+                <field name="email2" string="Alternate Email" widget="email" placeholder="partner@example.com"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Inherit the child contact form inside the main partner view -->
+    <record id="view_partner_form_inherited_child_contacts" model="ir.ui.view">
+        <field name="name">partner.form.inherited.child.contacts</field>
+        <field name="model">res.partner</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Add department field to the child contact form (existingbrand removed for child contacts) -->
+            <xpath expr="//field[@name='child_ids']//form//field[@name='function']" position="after">
+                <field name="department_id" string="Department" optional="show" invisible="company_type == 'company'"/>
+            </xpath>
+            <!-- Add email2 field after mobile field in child contacts -->
+            <xpath expr="//field[@name='child_ids']//form//field[@name='mobile']" position="after">
+                <field name="email2" string="Alternate Email" widget="email" placeholder="partner@example.com"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Add new tabs for business and competitor information -->
+    <record id="view_partner_form_inherited_tabs" model="ir.ui.view">
+        <field name="name">partner.form.inherited.tabs</field>
+        <field name="model">res.partner</field>
+        <field name="type">form</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <!-- Opportunity Management Tab -->
+                <page string="Opportunity Management">
+                    <group>
+                        <field name="opportunities_products" string="Opportunities" widget="text"/>
+                        <field name="sales_pipeline_forecast" string="Sales Pipeline Forecast" widget="text"/>
+                        <field name="lead_time_exp" string="Lead Time Expectation" widget="date"/>
+                        <field name="pricing_exp" string="Pricing Expectation"/>
+                        <field name="lead_source" string="Lead Source"/>
+                        <field name="lead_referrer_name" string="This customer introduction"/>
+                        <field name="lead_other_source_detail" string="Other source detail"/>
+                        <field name="pain_points" string="Customer Pain Point" widget="text"/>
+                    </group>
+                </page>
+                
+                <!-- Business Information Tab -->
+                <page string="Business Information">
+                    <group string="Customer Profiling &amp; Behavior Analysis">
+                        <field name="buying_pattern" string="Buying Pattern"/>
+                        <field name="store_type_trend" string="Store Type Trend"/>
+                        <field name="decides_spec" string="Specification Decision Maker"/>
+                    </group>
+                    <group string="Account &amp; Decision Mapping">
+                        <field name="approval_process" string="Approval Process Within the Company" widget="text"/>
+                    </group>
+                    <group string="Pricing &amp; Terms Management">
+                        <field name="discounts_negotiations" string="Discounts or Negotiations" widget="text"/>
+                    </group>
+                    <group string="Delivery &amp; Service Management">
+                        <field name="last_mile" string="Delivery Method"/>
+                        <field name="quality_exp" string="Quality Expectation"/>
+                        <field name="store_facilities" string="In-House Facilities" widget="text"/>
+                    </group>
+                </page>
+                
+                <!-- Credit & Risk Monitoring Tab -->
+                <page string="Credit &amp; Risk Monitoring" groups="partner_custom_fields.group_credit_risk_monitoring_access">
+                    <group>
+                        <field name="credit_assess_summary" string="Credit Assess Summary"/>
+                        <field name="credit_documents" string="Credit Documents" widget="many2many_binary"/>
+                    </group>
+                </page>
+                
+                <!-- Competitor Information Tab -->
+                <page string="Competitor Information">
+                    <group string="Competitor1">
+                        <field name="competitor_name1" string="Competitor Name"/>
+                        <field name="competitor_background1" string="Competitor Background" widget="text"/>
+                        <field name="competitor_store_visit1" string="Competitor Store Visit" widget="text"/>
+                    </group>
+                    <group string="Competitor2">
+                        <field name="competitor_name2" string="Competitor Name"/>
+                        <field name="competitor_background2" string="Competitor Background" widget="text"/>
+                        <field name="competitor_store_visit2" string="Competitor Store Visit" widget="text"/>
+                    </group>
+                    <group string="Competitor3">
+                        <field name="competitor_name3" string="Competitor Name"/>
+                        <field name="competitor_background3" string="Competitor Background" widget="text"/>
+                        <field name="competitor_store_visit3" string="Competitor Store Visit" widget="text"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

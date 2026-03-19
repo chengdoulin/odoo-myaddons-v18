@@ -1,0 +1,67 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * salesteam_member_show
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-12-05 10:00:00\n"
+"PO-Revision-Date: 2025-12-05 10:00:00\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: salesteam_member_show
+#: model:ir.actions.act_window,name:salesteam_member_show.crm_team_member_action
+#: model:ir.ui.menu,name:salesteam_member_show.menu_crm_team_member
+#: model:ir.ui.menu,name:salesteam_member_show.menu_sale_team_member
+msgid "团队成员"
+msgstr "团队成员"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_tree_readonly
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_form_readonly
+msgid "团队成员"
+msgstr "团队成员"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_search
+msgid "搜索团队成员"
+msgstr "搜索团队成员"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_search
+msgid "活跃"
+msgstr "活跃"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_search
+msgid "非活跃"
+msgstr "非活跃"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_search
+msgid "分组"
+msgstr "分组"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_search
+msgid "销售团队"
+msgstr "销售团队"
+
+#. module: salesteam_member_show
+#: model:ir.ui.view,arch_db:salesteam_member_show.crm_team_member_view_search
+msgid "用户"
+msgstr "用户"
+
+#. module: salesteam_member_show
+#: model:ir.actions.act_window,help:salesteam_member_show.crm_team_member_action
+msgid "查看销售团队成员"
+msgstr "查看销售团队成员"
+
+#. module: salesteam_member_show
+#: model:ir.actions.act_window,help:salesteam_member_show.crm_team_member_action
+msgid "这里显示所有销售团队的成员信息。"
+msgstr "这里显示所有销售团队的成员信息。"

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- 
+        Company Contact Only 用户界面优化
+        通过添加隐藏字段来控制 company_type 的显示
+    -->
+    
+    <!-- 添加一个计算字段来检测用户权限 -->
+    <record id="view_partner_form_company_only" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="name">res.partner.form.company.only</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- 添加隐藏的权限检查字段 -->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="user_has_company_only_permission" invisible="1"/>
+            </xpath>
+            
+            <!-- 修改 company_type 字段，根据权限控制显示 -->
+            <xpath expr="//field[@name='company_type']" position="attributes">
+                <attribute name="invisible">user_has_company_only_permission</attribute>
+            </xpath>
+            
+            <!-- 为 Company Contact Only 用户显示提示信息 -->
+            <xpath expr="//field[@name='name']" position="before">
+                <div class="alert alert-info" role="alert" style="margin-bottom: 10px; font-size: 0.75em; padding: 6px 10px;" invisible="not user_has_company_only_permission">
+                    <i class="fa fa-info-circle" style="font-size: 0.9em;"/> 
+                    <span style="font-size: 0.85em;">You can only create company type contacts. Please add at least one contact person before saving.</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

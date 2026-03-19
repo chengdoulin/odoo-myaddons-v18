@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- 默认的丢单原因 -->
+        <record id="crm_lost_reason_price" model="crm.lost.reason">
+            <field name="name">价格太高</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="crm_lost_reason_competitor" model="crm.lost.reason">
+            <field name="name">选择了竞争对手</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="crm_lost_reason_no_budget" model="crm.lost.reason">
+            <field name="name">客户没有预算</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="crm_lost_reason_no_response" model="crm.lost.reason">
+            <field name="name">客户无响应</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="crm_lost_reason_timing" model="crm.lost.reason">
+            <field name="name">时机不对</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="crm_lost_reason_other" model="crm.lost.reason">
+            <field name="name">其他原因</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

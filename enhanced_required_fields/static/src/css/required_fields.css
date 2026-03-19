@@ -1,0 +1,65 @@
+/* Enhanced Required Fields Module - CSS Styles */
+
+/* ============================================
+   Required Field Indicator - Asterisk Style
+   ============================================ */
+
+/* Add red asterisk after required field labels */
+.o_form_label.o_required_modifier::after {
+    content: " *";
+    color: #f00;
+    font-weight: bold;
+}
+
+/* ============================================
+   Required Field Background Highlight
+   ============================================ */
+
+/* Add subtle background color to required field containers */
+.o_wrap_field:has(.o_form_label.o_required_modifier) {
+    background-color: rgba(255, 0, 0, 0.03);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+/* ============================================
+   Mobile Responsive Styles
+   ============================================ */
+
+@media (max-width: 768px) {
+    .o_form_label.o_required_modifier::after {
+        font-size: 16px;
+        margin-left: 4px;
+    }
+    
+    .o_wrap_field:has(.o_form_label.o_required_modifier) {
+        padding: 8px 10px;
+        margin: 4px 0;
+    }
+}
+
+/* ============================================
+   High Contrast Mode Support
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .o_form_label.o_required_modifier::after {
+        color: #c00;
+        font-weight: 900;
+    }
+    
+    .o_wrap_field:has(.o_form_label.o_required_modifier) {
+        background-color: rgba(204, 0, 0, 0.08);
+    }
+}
+
+/* ============================================
+   Reduced Motion Support
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .o_wrap_field:has(.o_form_label.o_required_modifier) {
+        transition: none;
+    }
+}

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_brand_user,product.brand.user,model_product_brand,base.group_user,1,0,0,0
+access_product_brand_manager,product.brand.manager,model_product_brand,stock.group_stock_manager,1,1,1,1
+access_product_series_user,product.series.user,model_product_series,base.group_user,1,0,0,0
+access_product_series_manager,product.series.manager,model_product_series,stock.group_stock_manager,1,1,1,1
+access_product_brand_all,product.brand.all,model_product_brand,,1,0,0,0
+access_product_series_all,product.series.all,model_product_series,,1,0,0,0

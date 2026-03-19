@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Server Action: Set Stage to Active -->
+    <record id="action_partner_set_active" model="ir.actions.server">
+        <field name="name">Set Stage to Active</field>
+        <field name="model_id" ref="base.model_res_partner" />
+        <field name="binding_model_id" ref="base.model_res_partner" />
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('group_partner_stage_manager'))]" />
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    action = records.action_set_stage_active()
+        </field>
+    </record>
+
+    <!-- Server Action: Set Stage to Inactive -->
+    <record id="action_partner_set_inactive" model="ir.actions.server">
+        <field name="name">Set Stage to Inactive</field>
+        <field name="model_id" ref="base.model_res_partner" />
+        <field name="binding_model_id" ref="base.model_res_partner" />
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('group_partner_stage_manager'))]" />
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    action = records.action_set_stage_inactive()
+        </field>
+    </record>
+
+    <!-- Server Action: Set Stage to Draft -->
+    <record id="action_partner_set_draft" model="ir.actions.server">
+        <field name="name">Set Stage to Draft</field>
+        <field name="model_id" ref="base.model_res_partner" />
+        <field name="binding_model_id" ref="base.model_res_partner" />
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('group_partner_stage_manager'))]" />
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    action = records.action_set_stage_draft()
+        </field>
+    </record>
+</odoo>

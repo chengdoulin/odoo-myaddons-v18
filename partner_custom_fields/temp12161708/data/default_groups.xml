@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Ensure groups are created with proper data -->
+        
+        <!-- Create default users for testing -->
+        <record id="default_credit_user" model="res.users">
+            <field name="name">Credit Manager (Demo)</field>
+            <field name="login">credit_manager_demo</field>
+            <field name="email">credit@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('group_credit_risk_monitoring_access')])]"/>
+            <field name="active" eval="False"/>  <!-- Inactive by default -->
+        </record>
+        
+        <record id="default_admin_user" model="res.users">
+            <field name="name">Partner Fields Admin (Demo)</field>
+            <field name="login">partner_admin_demo</field>
+            <field name="email">admin@demo.com</field>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user'), ref('group_partner_custom_fields_manager')])]"/>
+            <field name="active" eval="False"/>  <!-- Inactive by default -->
+        </record>
+        
+    </data>
+</odoo>

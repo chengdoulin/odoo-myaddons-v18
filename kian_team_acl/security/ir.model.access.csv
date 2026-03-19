@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_lead_user,crm.lead.user,model_crm_lead,base.group_user,1,1,1,1
+access_sale_order_user,sale.order.user,model_sale_order,base.group_user,1,1,1,1
+access_crm_lead_manager,crm.lead.manager,crm.model_crm_lead,kian_team_acl.group_team_manager,1,1,1,1
+access_sale_order_manager,sale.order.manager,sale.model_sale_order,kian_team_acl.group_team_manager,1,1,1,1
+access_crm_team_manager,crm.team.manager,sales_team.model_crm_team,kian_team_acl.group_team_manager,1,1,1,0

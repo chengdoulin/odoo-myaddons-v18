@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_last_mile_option_manager,last.mile.option.manager,model_last_mile_option,,1,1,1,1
+access_store_type_trend_option_manager,store.type.trend.option.manager,model_store_type_trend_option,,1,1,1,1
+access_decides_spec_option_manager,decides.spec.option.manager,model_decides_spec_option,,1,1,1,1
+access_partner_department_manager,partner.department.manager,model_partner_department,,1,1,1,1
+access_pricing_expectation_option_manager,pricing.expectation.option.manager,model_pricing_expectation_option,,1,1,1,1
+access_buying_pattern_option_manager,buying.pattern.option.manager,model_buying_pattern_option,,1,1,1,1
+access_quality_expectation_option_manager,quality.expectation.option.manager,model_quality_expectation_option,,1,1,1,1
+access_lead_source_option_manager,lead.source.option.manager,model_lead_source_option,,1,1,1,1
+access_vertical_option_manager,vertical.option.manager,model_vertical_option,,1,1,1,1

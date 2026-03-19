@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- All Clients List View (Using SQL View Model) -->
+        <record id="view_all_clients_list" model="ir.ui.view">
+            <field name="name">all.clients.viewer.list</field>
+            <field name="model">all.clients.viewer</field>
+            <field name="arch" type="xml">
+                <list string="All Clients" create="false" edit="false" delete="false"
+                      default_order="name">
+                    <field name="name" string="Customer Name"/>
+                    <field name="country_name_en" string="Country_EN" optional="show"/>
+                    <field name="country_name_zh" string="Country_CN" optional="show"/>
+                    <field name="company_name" string="Company" optional="show"/>
+                    <field name="team_names" string="Authorized CRM Teams" optional="show"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- All Clients Search View -->
+        <record id="view_all_clients_search" model="ir.ui.view">
+            <field name="name">all.clients.viewer.search</field>
+            <field name="model">all.clients.viewer</field>
+            <field name="arch" type="xml">
+                <search string="Search All Clients">
+                    <field name="name" string="Customer Name"
+                           filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="country_name_en" string="Country_EN"/>
+                    <field name="country_name_zh" string="Country_CN"/>
+                    <field name="company_name" string="Company"/>
+                    <field name="team_names" string="Authorized CRM Teams"/>
+
+                    <separator/>
+                    <filter string="Has Country" name="has_country"
+                            domain="[('country_id', '!=', False)]"/>
+                    <filter string="Has Sales Team" name="has_sales_team"
+                            domain="[('team_names', '!=', False)]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter string="Country_EN" name="group_by_country_en"
+                                context="{'group_by': 'country_name_en'}"/>
+                        <filter string="Country_CN" name="group_by_country_cn"
+                                context="{'group_by': 'country_name_zh'}"/>
+                        <filter string="Company" name="group_by_company"
+                                context="{'group_by': 'company_name'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- All Clients Action -->
+        <record id="action_all_clients_list" model="ir.actions.act_window">
+            <field name="name">All Clients</field>
+            <field name="res_model">all.clients.viewer</field>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="view_all_clients_list"/>
+            <field name="search_view_id" ref="view_all_clients_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No clients found
+                </p>
+                <p>
+                    This list shows all company clients in the system.<br/>
+                    Use the search bar to check if a client already exists before creating a new one.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Primary Menu Item - Prominent placement -->
+        <menuitem id="menu_all_clients_primary"
+                  name="📋 All Clients"
+                  parent="crm.crm_menu_sales"
+                  action="action_all_clients_list"
+                  groups="all_clients_list.group_all_clients_viewer"
+                  sequence="11"/>
+        
+    </data>
+</odoo>

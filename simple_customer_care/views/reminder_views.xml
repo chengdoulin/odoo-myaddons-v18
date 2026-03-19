@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- 提醒列表视图 -->
+        <record id="view_customer_care_reminder_list" model="ir.ui.view">
+            <field name="name">simple.customer.care.reminder.list</field>
+            <field name="model">simple.customer.care.reminder</field>
+            <field name="arch" type="xml">
+                <list string="关怀提醒" 
+                      decoration-danger="state=='pending' and reminder_date &lt; current_date"
+                      decoration-warning="state=='pending' and priority=='high'"
+                      decoration-info="state=='done'">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="reminder_type"/>
+                    <field name="reminder_date"/>
+                    <field name="priority"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- 提醒表单视图 -->
+        <record id="view_customer_care_reminder_form" model="ir.ui.view">
+            <field name="name">simple.customer.care.reminder.form</field>
+            <field name="model">simple.customer.care.reminder</field>
+            <field name="arch" type="xml">
+                <form string="Care Reminder">
+                    <header>
+                        <button name="action_mark_done" string="Mark as Done" type="object" 
+                                class="btn-primary" invisible="state != 'pending'"/>
+                        <button name="action_cancel" string="Cancel" type="object" 
+                                invisible="state != 'pending'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="partner_id" 
+                                       options="{'no_create': True, 'no_create_edit': True}"
+                                       domain="[('is_company', '=', True), '|', '|', ('team_ids.user_id', '=', uid), ('team_ids.member_ids', 'in', [uid]), ('user_id', '=', uid)]"/>
+                                <field name="reminder_type"/>
+                                <field name="reminder_date"/>
+                            </group>
+                            <group>
+                                <field name="priority"/>
+                                <field name="company_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" placeholder="Enter detailed description of the reminder..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- 提醒搜索视图 -->
+        <record id="view_customer_care_reminder_search" model="ir.ui.view">
+            <field name="name">simple.customer.care.reminder.search</field>
+            <field name="model">simple.customer.care.reminder</field>
+            <field name="arch" type="xml">
+                <search string="搜索关怀提醒">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="user_id"/>
+                    <filter string="我的提醒" name="my_reminders" domain="[('user_id', '=', uid)]"/>
+                    <filter string="待处理" name="pending" domain="[('state', '=', 'pending')]"/>
+                    <filter string="已完成" name="done" domain="[('state', '=', 'done')]"/>
+                    <filter string="回访提醒" name="followup" domain="[('reminder_type', '=', 'followup')]"/>
+                    <filter string="自定义提醒" name="custom" domain="[('reminder_type', '=', 'custom')]"/>
+                    <filter string="今日到期" name="today" 
+                            domain="[('reminder_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))), 
+                                     ('reminder_date', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                    <group expand="0" string="分组">
+                        <filter string="状态" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="提醒类型" name="group_type" context="{'group_by': 'reminder_type'}"/>
+                        <filter string="负责人" name="group_user" context="{'group_by': 'user_id'}"/>
+                        <filter string="优先级" name="group_priority" context="{'group_by': 'priority'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- 提醒管理动作 -->
+        <record id="action_customer_care_reminder" model="ir.actions.act_window">
+            <field name="name">关怀提醒</field>
+            <field name="res_model">simple.customer.care.reminder</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_customer_care_reminder_search"/>
+            <field name="context">{'search_default_my_reminders': 1, 'search_default_pending': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    创建第一个关怀提醒
+                </p>
+                <p>
+                    关怀提醒帮助您跟踪客户的重要日期和回访计划。
+                </p>
+            </field>
+        </record>
+        
+        <!-- 今日生日客户动作 -->
+        <record id="action_today_birthday_customers" model="ir.actions.act_window">
+            <field name="name">今日生日客户</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_today_birthday': 1}</field>
+        </record>
+        
+    </data>
+</odoo>

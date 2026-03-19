@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend CRM Lead form view to show partner custom fields -->
+    <record id="view_crm_lead_form_inherited_partner_custom_fields" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherited.partner.custom.fields</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Email2 field after title field -->
+            <xpath expr="//field[@name='contact_name']" position="after">
+                <field name="partner_email2" string="Email2" widget="email" placeholder="partner@example.com"/>
+            </xpath>
+            
+            <!-- Add Department and Existing Brand fields after mobile field -->
+            <xpath expr="//field[@name='mobile']" position="after">
+                <field name="partner_department_id" string="Department"/>
+                <field name="partner_existingbrand_ids" string="Existing Brand Serving" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

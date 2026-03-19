@@ -1,0 +1,32 @@
+/* Partner Stage Required Field Markers */
+
+/* Style for partner stage required fields */
+.o_form_view .o_partner_stage_required_field label:after {
+    content: " ⚠";
+    color: #FF9800;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Alternative style with asterisk */
+.o_form_view .o_partner_stage_required_field.o_required_modifier label:after {
+    content: " *⚠";
+    color: #FF9800;
+}
+
+/* Tooltip style */
+.o_partner_stage_required_field {
+    position: relative;
+}
+
+.o_partner_stage_required_field label {
+    cursor: help;
+}
+
+/* Make the warning icon stand out */
+.o_partner_stage_required_marker {
+    color: #FF9800;
+    font-weight: bold;
+    margin-left: 4px;
+    font-size: 1.1em;
+}

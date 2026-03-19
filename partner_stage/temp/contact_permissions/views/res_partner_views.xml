@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner Form View - Conditional visibility for is_company field -->
+    <record id="view_partner_form_contact_permissions" model="ir.ui.view">
+        <field name="name">res.partner.form.contact.permissions</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <!-- Make company_type field conditional based on user permissions -->
+            <xpath expr="//field[@name='company_type']" position="replace">
+                <!-- Show radio buttons only for users with all permissions -->
+                <field name="company_type" widget="radio" 
+                       groups="contact_permissions.group_all_contact_manager"
+                       options="{'horizontal': true}"/>
+                
+                <!-- For individual contact managers - force person mode -->
+                <field name="company_type" 
+                       groups="contact_permissions.group_individual_contact_manager"
+                       invisible="1" default="person"/>
+                <div class="alert alert-info" role="alert" 
+                     groups="contact_permissions.group_individual_contact_manager">
+                    <i class="fa fa-user" title="Individual Contact"/> <strong>Individual Contact Mode:</strong> You can only create and manage individual contacts (persons).
+                </div>
+                
+                <!-- For company contact managers - force company mode -->
+                <field name="company_type" 
+                       groups="contact_permissions.group_company_contact_manager"
+                       invisible="1" default="company"/>
+                <div class="alert alert-info" role="alert" 
+                     groups="contact_permissions.group_company_contact_manager">
+                    <i class="fa fa-building" title="Company Contact"/> <strong>Company Contact Mode:</strong> You can only create and manage company contacts.
+                </div>
+                
+                <!-- 添加公司联系人必须有子联系人的提示 -->
+                <div class="alert alert-warning" role="alert" 
+                     invisible="not is_company">
+                    <i class="fa fa-exclamation-triangle" title="Warning"/> 
+                    <strong>Important:</strong> Company contact must have at least one child contact. Please add at least one contact in the contact details section.
+                </div>
+            </xpath>
+            
+            <!-- 在子联系人列表上方添加提示 -->
+            <xpath expr="//field[@name='child_ids']" position="before">
+                <div class="alert alert-warning" role="alert" 
+                     invisible="not is_company">
+                    <i class="fa fa-exclamation-triangle" title="Warning"/> 
+                    <strong>Important:</strong> Company contact must have at least one child contact. Please add at least one contact.
+                </div>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Partner Quick Create Form - Apply same logic -->
+    <record id="view_partner_simple_form_contact_permissions" model="ir.ui.view">
+        <field name="name">res.partner.simple.form.contact.permissions</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <!-- Target company_type field instead of is_company -->
+            <xpath expr="//field[@name='company_type']" position="replace">
+                <!-- Show radio buttons only for users with all permissions -->
+                <field name="company_type" widget="radio" 
+                       groups="contact_permissions.group_all_contact_manager"
+                       options="{'horizontal': true}"/>
+                
+                <!-- For individual contact managers - force individual -->
+                <field name="company_type" 
+                       groups="contact_permissions.group_individual_contact_manager"
+                       invisible="1" default="person"/>
+                       
+                <!-- For company contact managers - force company -->
+                <field name="company_type" 
+                       groups="contact_permissions.group_company_contact_manager"
+                       invisible="1" default="company"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

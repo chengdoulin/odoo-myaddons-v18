@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 创建独立的Customer Access Control分类 -->
+    <record id="module_category_customer_access_control" model="ir.module.category">
+        <field name="name">Customer Access Control</field>
+        <field name="description">Manage access to restricted contacts</field>
+        <field name="sequence" eval="15"/>
+    </record>
+    
+    <!-- 定义可以访问所有受限联系人的特殊用户组 -->
+    <record id="group_access_all_restricted" model="res.groups">
+        <field name="name">Access All Restricted Contacts</field>
+        <field name="category_id" ref="module_category_customer_access_control"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Users in this group can access all contacts, including those marked as restricted. Typically assigned to headquarters staff or senior management.</field>
+    </record>
+    
+    <!-- 普通用户规则：限制访问标记为"受限"的联系人 -->
+    <!-- 应用于所有普通用户（不包括管理员和特权用户） -->
+    <record id="rule_partner_restricted_user" model="ir.rule">
+        <field name="name">Restricted Contact Access Control (Users)</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[
+            '|', '|',
+                ('is_restricted', '=', False),
+                ('create_uid', '=', user.id),
+                ('team_ids.member_ids', '=', user.id)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+    <!-- 为"访问所有受限联系人"组定义无限制访问的规则 -->
+    <!-- 这个规则会覆盖普通用户规则 -->
+    <record id="rule_partner_all_restricted_access" model="ir.rule">
+        <field name="name">Access All Restricted Contacts Rule</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_access_all_restricted'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+    <!-- 为管理员组添加特殊访问权限 -->
+    <!-- 管理员可以访问所有联系人 -->
+    <record id="rule_partner_admin_access" model="ir.rule">
+        <field name="name">Admin Contact Access</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- 允许所有普通用户读取所有销售团队 -->
+    <!-- 覆盖Odoo内置的CRM团队可见性限制，使业务员可以在分配客户权限时选择任意团队 -->
+    <record id="rule_crm_team_all_users_read" model="ir.rule">
+        <field name="name">CRM Team: All Users Can Read All Teams</field>
+        <field name="model_id" ref="sales_team.model_crm_team"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

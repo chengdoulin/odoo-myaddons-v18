@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    Chart of Accounts Data - Conflict-Free Installation
+    Generated on: 2026-01-31
+    
+    This file uses a safe installation approach to avoid account code conflicts.
+    The actual account data will be imported after module installation.
+    -->
+    <data noupdate="1">
+        
+        <!-- 
+        INSTALLATION STRATEGY:
+        
+        1. This placeholder file allows the module to install without conflicts
+        2. After installation, use the smart import tools to add your 394 accounts
+        3. The tools will automatically skip existing accounts and only create new ones
+        
+        NEXT STEPS AFTER INSTALLATION:
+        
+        Method 1 - Using Odoo Shell (Recommended):
+        python odoo-bin shell -d your_database
+        exec(open('myaddons/parent_chart_of_account/tools/smart_xml_generator.py').read())
+        
+        Method 2 - Using Export Wizard:
+        Go to Accounting > Configuration > Export Chart of Accounts
+        Use the import functionality
+        
+        Method 3 - Manual XML Generation:
+        Run the JSON to XML converter with conflict resolution
+        -->
+        
+        <!-- Configuration parameter to track installation -->
+        <record id="config_chart_data_status" model="ir.config_parameter">
+            <field name="key">parent_chart_of_account.installation_status</field>
+            <field name="value">module_installed_awaiting_data_import</field>
+        </record>
+        
+        <!-- Help message for users -->
+        <record id="config_chart_data_help" model="ir.config_parameter">
+            <field name="key">parent_chart_of_account.help_message</field>
+            <field name="value">Module installed successfully. Use the smart import tools to add your 394 chart of accounts without conflicts.</field>
+        </record>
+        
+    </data>
+</odoo>

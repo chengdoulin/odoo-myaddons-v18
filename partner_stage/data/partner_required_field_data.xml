@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Common Required Fields -->
+        <record id="required_field_country" model="partner.required.field">
+            <field name="name">Country</field>
+            <field name="field_name">country_id</field>
+            <field name="sequence">10</field>
+            <field name="description">Partner's country/region</field>
+        </record>
+
+        <record id="required_field_phone" model="partner.required.field">
+            <field name="name">Phone</field>
+            <field name="field_name">phone</field>
+            <field name="sequence">20</field>
+            <field name="description">Partner's phone number</field>
+        </record>
+
+        <record id="required_field_email" model="partner.required.field">
+            <field name="name">Email</field>
+            <field name="field_name">email</field>
+            <field name="sequence">30</field>
+            <field name="description">Partner's email address</field>
+        </record>
+
+        <record id="required_field_street" model="partner.required.field">
+            <field name="name">Street</field>
+            <field name="field_name">street</field>
+            <field name="sequence">40</field>
+            <field name="description">Partner's street address</field>
+        </record>
+
+        <record id="required_field_city" model="partner.required.field">
+            <field name="name">City</field>
+            <field name="field_name">city</field>
+            <field name="sequence">50</field>
+            <field name="description">Partner's city</field>
+        </record>
+
+        <record id="required_field_zip" model="partner.required.field">
+            <field name="name">Zip</field>
+            <field name="field_name">zip</field>
+            <field name="sequence">60</field>
+            <field name="description">Partner's zip/postal code</field>
+        </record>
+
+        <!-- Custom Fields from partner_custom_fields module -->
+        <record id="required_field_existingbrand" model="partner.required.field">
+            <field name="name">Existing Brand Serving</field>
+            <field name="field_name">existingbrand_ids</field>
+            <field name="sequence">70</field>
+            <field name="description">Existing brands being served</field>
+        </record>
+
+        <record id="required_field_business_registration" model="partner.required.field">
+            <field name="name">Business Registration No</field>
+            <field name="field_name">business_registration_no</field>
+            <field name="sequence">80</field>
+            <field name="description">Business registration number</field>
+        </record>
+
+        <record id="required_field_open_for_business" model="partner.required.field">
+            <field name="name">Open For Business</field>
+            <field name="field_name">open_for_business</field>
+            <field name="sequence">90</field>
+            <field name="description">Year of company opening</field>
+        </record>
+
+        <!-- Set default required fields for Active stage -->
+        <record id="partner_stage.partner_stage_active" model="res.partner.stage">
+            <!-- Common required fields for all partners -->
+            <field name="required_field_ids" eval="[(6, 0, [
+                ref('required_field_phone'),
+                ref('required_field_email'),
+            ])]"/>
+            <!-- Customer-specific required fields -->
+            <field name="customer_required_field_ids" eval="[(6, 0, [
+                ref('required_field_country'),
+            ])]"/>
+            <!-- Vendor-specific required fields -->
+            <field name="vendor_required_field_ids" eval="[(6, 0, [
+            ])]"/>
+        </record>
+    </data>
+</odoo>

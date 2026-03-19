@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Visit Record Form View -->
+        <record id="view_visit_record_form" model="ir.ui.view">
+            <field name="name">simple.customer.visit.record.form</field>
+            <field name="model">simple.customer.visit.record</field>
+            <field name="arch" type="xml">
+                <form string="Visit Record">
+                    <header>
+                        <button name="action_schedule_next_visit" type="object" 
+                                string="Schedule Next Visit" class="btn-primary"/>
+                        <button name="action_create_reminder" type="object" 
+                                string="Create Reminder" class="btn-secondary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group string="Basic Information">
+                                <field name="partner_id" 
+                                       options="{'no_create': True, 'no_create_edit': True}"
+                                       domain="['|', '|', ('team_ids.user_id', '=', uid), ('team_ids.member_ids', 'in', [uid]), ('user_id', '=', uid)]"/>
+                                <field name="user_id"/>
+                                <field name="visit_date"/>
+                            </group>
+                            <group string="Visit Details">
+                                <field name="visit_type"/>
+                                <field name="purpose"/>
+                                <field name="result"/>
+                                <field name="auto_schedule_next"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Visit Content">
+                            <field name="content" nolabel="1" placeholder="Please describe the specific content of the visit..."/>
+                        </group>
+                        
+                        <group string="Next Action">
+                            <field name="next_action" nolabel="1" placeholder="Follow-up actions needed based on this visit..."/>
+                        </group>
+                        
+                        <!-- 客户信息快速查看 -->
+                        <group string="Customer Information" invisible="not partner_id">
+                            <group>
+                                <field name="partner_id" readonly="1" string="Customer"/>
+                            </group>
+                            <div class="alert alert-info" role="alert">
+                                <p><strong>Tip:</strong> After saving the visit record, the system will automatically update the customer's last contact time and calculate the next follow-up date based on the follow-up interval.</p>
+                            </div>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Visit Record List View -->
+        <record id="view_visit_record_list" model="ir.ui.view">
+            <field name="name">simple.customer.visit.record.list</field>
+            <field name="model">simple.customer.visit.record</field>
+            <field name="arch" type="xml">
+                <list string="访问记录" default_order="visit_date desc">
+                    <field name="visit_date"/>
+                    <field name="partner_id"/>
+                    <field name="visit_type"/>
+                    <field name="purpose"/>
+                    <field name="result"/>
+                    <field name="user_id"/>
+                    <field name="content"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Visit Record Search View -->
+        <record id="view_visit_record_search" model="ir.ui.view">
+            <field name="name">simple.customer.visit.record.search</field>
+            <field name="model">simple.customer.visit.record</field>
+            <field name="arch" type="xml">
+                <search string="搜索访问记录">
+                    <field name="partner_id"/>
+                    <field name="user_id"/>
+                    <field name="content"/>
+                    
+                    <filter string="我的记录" name="my_records" 
+                            domain="[('user_id', '=', uid)]"/>
+                    <filter string="本周" name="this_week" 
+                            domain="[('visit_date', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="本月" name="this_month" 
+                            domain="[('visit_date', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                    
+                    <separator/>
+                    <filter string="电话访问" name="phone_visits" 
+                            domain="[('visit_type', '=', 'phone')]"/>
+                    <filter string="上门拜访" name="in_person_visits" 
+                            domain="[('visit_type', '=', 'visit')]"/>
+                    
+                    <separator/>
+                    <filter string="成功" name="successful" 
+                            domain="[('result', '=', 'success')]"/>
+                    <filter string="需要跟进" name="need_followup" 
+                            domain="[('result', 'in', ['partial', 'reschedule'])]"/>
+                    
+                    <group expand="0" string="分组">
+                        <filter string="客户" name="group_by_partner" 
+                                context="{'group_by': 'partner_id'}"/>
+                        <filter string="访问方式" name="group_by_type" 
+                                context="{'group_by': 'visit_type'}"/>
+                        <filter string="访问结果" name="group_by_result" 
+                                context="{'group_by': 'result'}"/>
+                        <filter string="访问日期" name="group_by_date" 
+                                context="{'group_by': 'visit_date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Visit Record Action -->
+        <record id="action_visit_record" model="ir.actions.act_window">
+            <field name="name">访问记录</field>
+            <field name="res_model">simple.customer.visit.record</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_visit_record_search"/>
+            <field name="context">{'search_default_my_records': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    创建您的第一个访问记录
+                </p>
+                <p>
+                    访问记录帮助您跟踪与客户的每次互动，
+                    并自动计算下次回访时间。
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

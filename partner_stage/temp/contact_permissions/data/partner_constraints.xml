@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    注意：SQL约束已移至Python模型中定义
+    在res_partner.py文件中使用_check_company_has_contacts方法实现
+    -->
+    
+    <!-- 添加系统参数配置 -->
+    <record id="contact_permissions_company_requires_contacts" model="ir.config_parameter">
+        <field name="key">contact_permissions.company_requires_contacts</field>
+        <field name="value">True</field>
+    </record>
+</odoo>

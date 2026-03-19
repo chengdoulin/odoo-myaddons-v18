@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_simple_customer_care_all,simple.customer.care.all,model_simple_customer_care,,1,1,1,1
+access_simple_customer_care_reminder_all,simple.customer.care.reminder.all,model_simple_customer_care_reminder,,1,1,1,1
+access_simple_customer_visit_record_all,simple.customer.visit.record.all,model_simple_customer_visit_record,,1,1,1,1

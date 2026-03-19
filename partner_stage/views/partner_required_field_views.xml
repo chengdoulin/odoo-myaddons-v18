@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner Required Field List View -->
+    <record id="view_partner_required_field_tree" model="ir.ui.view">
+        <field name="name">partner.required.field.tree</field>
+        <field name="model">partner.required.field</field>
+        <field name="arch" type="xml">
+            <list string="Required Fields">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="field_name"/>
+                <field name="description"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Partner Required Field Form View -->
+    <record id="view_partner_required_field_form" model="ir.ui.view">
+        <field name="name">partner.required.field.form</field>
+        <field name="model">partner.required.field</field>
+        <field name="arch" type="xml">
+            <form string="Required Field">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g., Country"/>
+                            <field name="field_name" placeholder="e.g., country_id"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Description of this field..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Partner Required Field Action -->
+    <record id="action_partner_required_field" model="ir.actions.act_window">
+        <field name="name">Required Fields</field>
+        <field name="res_model">partner.required.field</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new required field configuration
+            </p>
+            <p>
+                Define which fields can be set as required for partner stages.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem
+        id="menu_partner_required_field"
+        name="Required Fields"
+        parent="contacts.res_partner_menu_config"
+        action="action_partner_required_field"
+        sequence="20"/>
+</odoo>

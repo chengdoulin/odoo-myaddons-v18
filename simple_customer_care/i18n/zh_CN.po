@@ -1,0 +1,957 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* simple_customer_care
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20251204\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-10 07:10+0000\n"
+"PO-Revision-Date: 2026-02-10 15:18+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.8\n"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__birthday_day
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__birthday_day
+msgid "1-31"
+msgstr "1-31"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+msgid "<i class=\"fa fa-phone\"/> Update Contact Time"
+msgstr "<i class=\"fa fa-phone\"/> 更新联系时间"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid ""
+"<strong>Tip:</strong> After saving the visit record, the system will "
+"automatically update the customer's last contact time and calculate the "
+"next follow-up date based on the follow-up interval."
+msgstr ""
+"<strong>提示:</strong> 保存访问记录后，系统将自动更新客户的最后联系时间，并"
+"根据跟进间隔计算下次跟进日期"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+msgid ""
+"<strong>Tip:</strong> You can fill in only the month and day, or the full "
+"birthday."
+msgstr ""
+"<strong>提示:</strong> 你可以仅录入生日的月份和日期，也可以录入完整的出生年"
+"月日."
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_visit_record__visit_date
+msgid "Actual visit date and time"
+msgstr "实际访问时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__purpose__service
+msgid "After-sales Service"
+msgstr "售后服务"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__care_reminder_ids
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__care_reminder_ids
+msgid "All care reminder records related to this customer"
+msgstr "与此客户相关的所有关怀提醒记录"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__visit_record_ids
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__visit_record_ids
+msgid "All visit records related to this customer"
+msgstr "与此客户相关的所有关怀提醒记录"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__04
+msgid "April"
+msgstr "4月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__08
+msgid "August"
+msgstr "8月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__team_ids
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__team_ids
+msgid "Authorized CRM Teams"
+msgstr "授权销售团队"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__auto_schedule_next
+msgid "Auto Schedule Next Visit"
+msgstr "自动安排下次回访"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_visit_record__auto_schedule_next
+msgid ""
+"Automatically calculate next visit date based on customer follow-up interval"
+msgstr "是否根据客户的回访间隔自动计算下次回访日期"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Basic Information"
+msgstr "基本信息"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__birthday_day
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__birthday_day
+msgid "Birthday Day"
+msgstr "生日日期"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__purpose__birthday
+msgid "Birthday Greeting"
+msgstr "生日祝福"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+msgid "Birthday Information"
+msgstr "生日信息"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__birthday_month
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__birthday_month
+msgid "Birthday Month"
+msgstr "生日月份"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "Birthday Today"
+msgstr "今日生日"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "CRM Team"
+msgstr "负责CRM团队"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__team_ids
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__team_ids
+msgid ""
+"CRM teams responsible for this customer, multiple teams can be selected"
+msgstr "这些销售团队的成员可以访问此联系人。仅在启用\"受限访问\"时生效"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__state__cancelled
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_form
+msgid "Care Reminder"
+msgstr "客户关怀"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__care_reminder_ids
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__care_reminder_ids
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+msgid "Care Reminders"
+msgstr "关怀提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Company Customers"
+msgstr "公司客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__purpose__complaint
+msgid "Complaint Handling"
+msgstr "执行访问的业务员"
+
+#. module: simple_customer_care
+#: model:ir.model,name:simple_customer_care.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Country"
+msgstr "国家"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Create Reminder"
+msgstr "创建提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__create_uid
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__create_uid
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__create_date
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__create_date
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__reminder_type__custom
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "Custom Reminder"
+msgstr "自定义提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__partner_id
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__partner_id
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Customer"
+msgstr "客户"
+
+#. module: simple_customer_care
+#: model:ir.actions.act_window,name:simple_customer_care.action_simple_customer_care
+#: model:ir.ui.menu,name:simple_customer_care.menu_simple_customer_care_root
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_list
+msgid "Customer Care"
+msgstr "客户关怀"
+
+#. module: simple_customer_care
+#: model:ir.actions.act_window,name:simple_customer_care.action_simple_customer_care_dashboard
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "Customer Care Dashboard"
+msgstr "客户关怀仪表板"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Customer Information"
+msgstr "客户信息"
+
+#. module: simple_customer_care
+#: model:ir.model,name:simple_customer_care.model_simple_customer_visit_record
+msgid "Customer Visit Record"
+msgstr "客户访问记录"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_visit_record__partner_id
+msgid "Customer being visited"
+msgstr "被访问的客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__12
+msgid "December"
+msgstr "12月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__description
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__description
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_form
+msgid "Description"
+msgstr "详情"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_visit_record__content
+msgid "Detailed content and results of the visit"
+msgstr "访问时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_care_reminder__description
+msgid "Detailed description of the reminder"
+msgstr "提醒的详细描述"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__display_name
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__display_name
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__state__done
+msgid "Done"
+msgstr "已完成"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__visit_type__email
+msgid "Email Communication"
+msgstr "邮件沟通"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_form
+msgid "Enter detailed description of the reminder..."
+msgstr "输入提醒的详细说明.."
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__result__failed
+msgid "Failed"
+msgstr "失败"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__02
+msgid "February"
+msgstr "2月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__visit_type__call_meeting
+msgid "Follow-up Call / Online Meeting"
+msgstr "电话回访/在线会议"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__followup_interval
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__followup_interval
+msgid "Follow-up Interval (Days)"
+msgstr "回访间隔(天)"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__reminder_type__followup
+msgid "Follow-up Reminder"
+msgstr "回访提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_visit_record__next_action
+msgid "Follow-up actions needed based on this visit"
+msgstr "根据本次回访后需采取的后续行动"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Follow-up actions needed based on this visit..."
+msgstr "根据本次回访后需采取的后续行动..."
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__followup_interval
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__followup_interval
+msgid ""
+"Follow-up interval in days, used to automatically calculate next follow-up "
+"date"
+msgstr "回访间隔天数，用于自动计算下次回访日期"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__birthday_full
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__birthday_full
+msgid "Full Birthday"
+msgstr "完整生日"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Group By"
+msgstr "分组"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__priority__high
+msgid "High"
+msgstr "高"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__id
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__id
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__id
+msgid "ID"
+msgstr "ID"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__visit_type__visit
+msgid "In-Person Visit"
+msgstr "上门拜访"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Individual Customers"
+msgstr "个人类型客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__01
+msgid "January"
+msgstr "1月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__07
+msgid "July"
+msgstr "7月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__06
+msgid "June"
+msgstr "6月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__last_contact_date
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__last_contact_date
+msgid "Last Contact Date"
+msgstr "最后联系时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__write_uid
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__write_uid
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__write_date
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__write_date
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__last_contact_date
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__last_contact_date
+msgid "Last time contacted with the customer"
+msgstr "最后一次与客户联系的时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__priority__low
+msgid "Low"
+msgstr "低"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__03
+msgid "March"
+msgstr "3月"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_form
+msgid "Mark as Done"
+msgstr "标为已完成"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__05
+msgid "May"
+msgstr "5月"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_my_customers_list
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "My Customers"
+msgstr "我的客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__my_customers_count
+msgid "My Customers Count"
+msgstr "我的客户数量"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__name
+msgid "Name"
+msgstr "名称"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Need Visit This Week"
+msgstr "本周需要回访"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Need Visit Today"
+msgstr "今天需要回访"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__result__reschedule
+msgid "Need to Reschedule"
+msgstr "需要重新安排"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__next_action
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Next Action"
+msgstr "后续行动"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__next_followup_date
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__next_followup_date
+msgid "Next Follow-up Date"
+msgstr "下次回访日期"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__priority__normal
+msgid "Normal"
+msgstr "普通"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__11
+msgid "November"
+msgstr "11月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__10
+msgid "October"
+msgstr "10月"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__birthday_full
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__birthday_full
+msgid "Optional: Full birthday with year"
+msgstr "可选：包含年份的完整生日"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__purpose__other
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__visit_type__other
+msgid "Other"
+msgstr "其他"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Overdue"
+msgstr "已过期"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__result__partial
+msgid "Partial Success"
+msgstr "部分成功"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__state__pending
+msgid "Pending"
+msgstr "待处理"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__pending_followups_count
+msgid "Pending Follow-ups Count"
+msgstr "待回访客户数量"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "Pending Reminders"
+msgstr "待处理提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__pending_reminders_count
+msgid "Pending Reminders Count"
+msgstr "待处理提醒"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_list
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "Pending Visit Customers"
+msgstr "待回访的客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_res_partner__next_followup_date
+#: model:ir.model.fields,help:simple_customer_care.field_res_users__next_followup_date
+msgid "Planned date for next follow-up"
+msgstr "计划下次回访的日期"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Please describe the specific content of the visit..."
+msgstr "请详细描述此次访问的具体内容..."
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__priority
+msgid "Priority"
+msgstr "优先级"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__purpose__followup
+msgid "Regular Follow-up"
+msgstr "定期回访"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_care_reminder__partner_id
+msgid "Related customer"
+msgstr "关联客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__reminder_date
+msgid "Reminder Date"
+msgstr "提醒时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__name
+msgid "Reminder Title"
+msgstr "提醒标题"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__reminder_type
+msgid "Reminder Type"
+msgstr "提醒类型"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__user_id
+msgid "Responsible"
+msgstr "负责人"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__purpose__sales
+msgid "Sales Visit"
+msgstr "销售拜访"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_visit_record__user_id
+msgid "Sales person who performed the visit"
+msgstr "执行回访的业务员"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Schedule Next Visit"
+msgstr "安排下次回访"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Search Visit Customers"
+msgstr "搜索待回访客户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__res_partner__birthday_month__09
+msgid "September"
+msgstr "9月"
+
+#. module: simple_customer_care
+#: model:ir.model,name:simple_customer_care.model_simple_customer_care
+msgid "Simple Customer Care"
+msgstr "客户关怀"
+
+#. module: simple_customer_care
+#: model:ir.model,name:simple_customer_care.model_simple_customer_care_reminder
+msgid "Simple Customer Care Reminder"
+msgstr "客户关怀提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_care_reminder__reminder_date
+msgid "Specific date and time for the reminder"
+msgstr "提醒的具体时间"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care_reminder__state
+msgid "Status"
+msgstr "状态"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_visit_record__result__success
+msgid "Success"
+msgstr "待处理提醒"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_care_reminder__name
+msgid "Title of the care reminder"
+msgstr "关怀提醒标题"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_care__today_birthdays_count
+msgid "Today Birthdays Count"
+msgstr "今日生日数量"
+
+#. module: simple_customer_care
+#: model:ir.model.fields.selection,name:simple_customer_care.selection__simple_customer_care_reminder__priority__urgent
+msgid "Urgent"
+msgstr "紧急"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,help:simple_customer_care.field_simple_customer_care_reminder__user_id
+msgid "User responsible for handling this reminder"
+msgstr "负责处理此提醒的用户"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__content
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Visit Content"
+msgstr "回访内容"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__visit_date
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "Visit Date"
+msgstr "回访时间"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Visit Details"
+msgstr "回访详细情况"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+msgid "Visit Management"
+msgstr "回访管理"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__purpose
+msgid "Visit Purpose"
+msgstr "回访目的"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__name
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_form
+msgid "Visit Record"
+msgstr "回访记录"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_partner__visit_record_ids
+#: model:ir.model.fields,field_description:simple_customer_care.field_res_users__visit_record_ids
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_form_customer_care
+msgid "Visit Records"
+msgstr "回访记录"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__result
+msgid "Visit Result"
+msgstr "回访结果"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__visit_type
+msgid "Visit Type"
+msgstr "回访类型"
+
+#. module: simple_customer_care
+#: model:ir.model.fields,field_description:simple_customer_care.field_simple_customer_visit_record__user_id
+msgid "Visitor"
+msgstr "回访人员"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "Welcome to Customer Care Management Platform"
+msgstr "欢迎使用客户关怀管理平台"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "✅ Automatic birthday reminder function"
+msgstr "✅ 自动生日提醒功能"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid ""
+"✅ Automatic visit calculation (based on visit records + visit intervals)"
+msgstr "✅ 自动回访计算（基于访问记录 + 回访间隔）"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid ""
+"✅ Flexible birthday management (for individual customers only, supports "
+"month and day only)"
+msgstr "✅ 灵活的生日管理（只针对个人客户，支持只填月日）"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "✅ Real-time data statistics display"
+msgstr "✅ 实时数据统计显示"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "✅ Salesperson customer allocation"
+msgstr "✅ 业务员客户分配"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "✅ Visit record management (salesperson check-in records)"
+msgstr "✅ 访问记录管理（业务员签到式记录）"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "✍️ Create Visit Record"
+msgstr "✍️ 创建访问记录"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "➕ Create Reminder"
+msgstr "➕ 创建提醒"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "上门拜访"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "今日到期"
+msgstr ""
+
+#. module: simple_customer_care
+#: model:ir.actions.act_window,name:simple_customer_care.action_today_birthday_customers
+msgid "今日生日客户"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "优先级"
+msgstr ""
+
+#. module: simple_customer_care
+#: model:ir.actions.act_window,name:simple_customer_care.action_customer_care_reminder
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_list
+msgid "关怀提醒"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.actions.act_window,help:simple_customer_care.action_customer_care_reminder
+msgid "关怀提醒帮助您跟踪客户的重要日期和回访计划。"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "分组"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.actions.act_window,help:simple_customer_care.action_visit_record
+msgid "创建您的第一个访问记录"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.actions.act_window,help:simple_customer_care.action_customer_care_reminder
+msgid "创建第一个关怀提醒"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "回访提醒"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "客户"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "已完成"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "待处理"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "成功"
+msgstr "待处理提醒"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "我的提醒"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "我的记录"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "提醒类型"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "搜索关怀提醒"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "搜索访问记录"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "本周"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "本月"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "状态"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "电话访问"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "访问方式"
+msgstr "访问内容"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "访问日期"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "访问结果"
+msgstr "访问目的"
+
+#. module: simple_customer_care
+#: model:ir.actions.act_window,name:simple_customer_care.action_visit_record
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_list
+msgid "访问记录"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.actions.act_window,help:simple_customer_care.action_visit_record
+msgid ""
+"访问记录帮助您跟踪与客户的每次互动，\n"
+"                    并自动计算下次回访时间。"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_partner_followup_search
+msgid "负责业务员"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_customer_care_reminder_search
+msgid "负责人"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_visit_record_search
+msgid "需要跟进"
+msgstr ""
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "🎂 Birthday Today"
+msgstr "🎂 今日生日"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "🎯 Customer Care System"
+msgstr "🎯 客户关怀管理"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "👥 My Customers"
+msgstr "👥 我的客户"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "💡 Key Features"
+msgstr "💡 功能特色"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "📋 Pending Reminders"
+msgstr "📋 待处理提醒"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "📋 Visit Records"
+msgstr "📋 访问记录"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "📞 Pending Visit Customers"
+msgstr "📞 待回访客户"
+
+#. module: simple_customer_care
+#: model_terms:ir.ui.view,arch_db:simple_customer_care.view_simple_customer_care_form_dynamic
+msgid "🚀 Quick Actions"
+msgstr "🚀 快速操作"

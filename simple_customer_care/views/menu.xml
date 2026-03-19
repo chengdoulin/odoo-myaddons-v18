@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Application Menu -->
+    <menuitem id="menu_simple_customer_care_root"
+              name="Customer Care"
+              action="action_simple_customer_care_dashboard"
+              web_icon="simple_customer_care,static/description/icon2.png"
+              sequence="10"/>
+</odoo>

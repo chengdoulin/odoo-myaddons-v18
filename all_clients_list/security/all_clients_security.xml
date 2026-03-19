@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Group for All Clients List access - can see all companies' clients -->
+        <record id="group_all_clients_viewer" model="res.groups">
+            <field name="name">All Clients Viewer</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Record Rule: Allow All Clients Viewer to see all company clients -->
+        <!-- This rule overrides the default res_partner_rule for this group -->
+        <record id="rule_res_partner_all_clients_viewer" model="ir.rule">
+            <field name="name">res.partner: All Clients Viewer - see all companies</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="groups" eval="[(4, ref('group_all_clients_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

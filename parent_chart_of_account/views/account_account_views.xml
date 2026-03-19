@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend Account Form View -->
+    <record id="view_account_account_form_inherit" model="ir.ui.view">
+        <field name="name">account.account.form.inherit</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Parent Account field in the Accounting tab -->
+            <xpath expr="//field[@name='group_id']" position="after">
+                <field name="parent_id" domain="[('company_ids', 'in', company_ids)]"/>
+                <field name="is_detailed" string="Is Detailed Account"/>
+                <field name="hierarchical_balance" string="Hierarchical Balance" readonly="1"/>
+            </xpath>
+            
+            <!-- Add Child Accounts section -->
+            <xpath expr="//page[@name='mapping']" position="after">
+                <page string="Child Accounts" name="child_accounts">
+                    <field name="child_count" invisible="1"/>
+                    <group>
+                        <button name="action_view_child_accounts" type="object" string="View Child Accounts" class="oe_highlight" invisible="child_count == 0"/>
+                        <field name="child_ids" nolabel="1">
+                            <list string="Child Accounts" editable="bottom" create="true">
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="account_type"/>
+                                <field name="hierarchical_balance"/>
+                                <field name="deprecated"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Extend Account Tree View -->
+    <record id="view_account_account_tree_inherit" model="ir.ui.view">
+        <field name="name">account.account.tree.inherit</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list"/>
+        <field name="arch" type="xml">
+            <!-- Add Parent Account and Child Count columns -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="parent_id" optional="hide"/>
+                <field name="is_detailed" optional="hide" string="Detailed"/>
+                <field name="child_count" optional="hide" widget="badge"/>
+            </xpath>
+            
+            <!-- Add Hierarchical Balance columns -->
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="hierarchical_balance" string="Hierarchical Balance" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Add Hierarchical Balance to Search View -->
+    <record id="view_account_account_search_inherit" model="ir.ui.view">
+        <field name="name">account.account.search.inherit</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='assetsacc']" position="after">
+                <filter name="has_children" string="Has Children" domain="[('child_count', '>', 0)]"/>
+                <filter name="is_detailed" string="Detailed Accounts" domain="[('is_detailed', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Extend Journal Item Tree View to limit account selection to detailed accounts -->
+    <record id="view_move_line_tree_inherit" model="ir.ui.view">
+        <field name="name">account.move.line.tree.inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <!-- Modify account_id domain to only allow detailed accounts -->
+            <xpath expr="//field[@name='account_id']" position="attributes">
+                <attribute name="domain">[('deprecated', '=', False), ('company_ids', 'parent_of', company_id), ('is_detailed', '=', True)]</attribute>
+            </xpath>
+        </field>
+    </record>
+    
+    <!-- Extend Journal Item Form View to limit account selection to detailed accounts -->
+    <record id="view_move_line_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.line.form.inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_form"/>
+        <field name="arch" type="xml">
+            <!-- Modify account_id domain to only allow detailed accounts -->
+            <xpath expr="//field[@name='account_id']" position="attributes">
+                <attribute name="domain">[('deprecated', '=', False), ('company_ids', 'parent_of', company_id), ('is_detailed', '=', True)]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

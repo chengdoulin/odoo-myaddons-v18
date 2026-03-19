@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_partner_individual_manager,access.partner.individual.manager,base.model_res_partner,group_individual_contact_manager,1,1,1,1
+access_partner_company_manager,access.partner.company.manager,base.model_res_partner,group_company_contact_manager,1,1,1,1
+access_partner_all_manager,access.partner.all.manager,base.model_res_partner,group_all_contact_manager,1,1,1,1

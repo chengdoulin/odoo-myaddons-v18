@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View: Add sequence buttons -->
+    <record id="view_partner_form_sequence_buttons" model="ir.ui.view">
+        <field name="name">res.partner.form.sequence.buttons</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Add vendor type field after is_vendor checkbox -->
+            <xpath expr="//field[@name='is_vendor']" position="after">
+                <field name="vendor_type" 
+                       invisible="not is_vendor"
+                       required="is_vendor"
+                       placeholder="选择供应商类型"/>
+            </xpath>
+            
+            <!-- Add buttons near the ref field -->
+            <xpath expr="//field[@name='ref']" position="after">
+                <!-- Sequence generation buttons -->
+                <div class="o_row">
+                    <button name="action_generate_customer_code" 
+                            type="object" 
+                            string="生成客户编号" 
+                            class="btn-secondary"
+                            icon="fa-magic"
+                            invisible="not is_customer"
+                            help="点击生成客户编号并填入参考字段"/>
+                    <button name="action_generate_vendor_code" 
+                            type="object" 
+                            string="生成供应商编号" 
+                            class="btn-secondary"
+                            icon="fa-magic"
+                            invisible="not is_vendor"
+                            help="点击生成供应商编号并填入参考字段（需先选择供应商类型）"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tree View: Add optional columns for ref and vendor_type -->
+    <record id="view_partner_tree_sequence_columns" model="ir.ui.view">
+        <field name="name">res.partner.tree.sequence.columns</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <!-- Add ref and vendor_type fields as optional columns after phone -->
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="ref" string="编号" optional="hide"/>
+                <field name="vendor_type" string="供应商类型" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

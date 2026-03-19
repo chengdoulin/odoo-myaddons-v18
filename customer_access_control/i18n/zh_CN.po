@@ -1,0 +1,169 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* customer_access_control
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20251204\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-22 06:47+0000\n"
+"PO-Revision-Date: 2026-01-22 15:09+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.8\n"
+
+#. module: customer_access_control
+#: model:res.groups,name:customer_access_control.group_access_all_restricted
+msgid "Access All Restricted Contacts"
+msgstr "访问所有受限制的联系"
+
+#. module: customer_access_control
+#: model:ir.model.fields,field_description:customer_access_control.field_res_partner__team_ids
+#: model:ir.model.fields,field_description:customer_access_control.field_res_users__team_ids
+msgid "Authorized Sales Teams"
+msgstr "授权销售团队"
+
+#. module: customer_access_control
+#: model:ir.model,name:customer_access_control.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设定"
+
+#. module: customer_access_control
+#: model:ir.model,name:customer_access_control.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: customer_access_control
+#: model:ir.module.category,name:customer_access_control.module_category_customer_access_control
+msgid "Customer Access Control"
+msgstr "客户资料访问控制"
+
+#. module: customer_access_control
+#: model:ir.model.fields,help:customer_access_control.field_res_partner__is_restricted
+#: model:ir.model.fields,help:customer_access_control.field_res_users__is_restricted
+msgid ""
+"Enable access control for this contact.\n"
+"\n"
+"When enabled, only the following users can access this contact:\n"
+"• Creator (you)\n"
+"• Members of assigned sales teams\n"
+"• Users with \"Access All Restricted Contacts\" permission\n"
+"• System administrators\n"
+"\n"
+"When disabled, all users can access this contact (default Odoo behavior)."
+msgstr ""
+"启用此联系人的访问控制.\n"
+"\n"
+"启用后，仅以下用户可访问此联系人:\n"
+"• Creator (you)\n"
+"• 已分配销售团队的成员\n"
+"• 拥有“访问所有受限联系人”权限的用户\n"
+"• 当系统管理员\n"
+"\n"
+"禁用时, 所有用户均可访问此联系人 (Odoo默认行为)."
+
+#. module: customer_access_control
+#: model:ir.module.category,description:customer_access_control.module_category_customer_access_control
+msgid "Manage access to restricted contacts"
+msgstr "管理受限联系人的访问权限"
+
+#. module: customer_access_control
+#: model:ir.model.fields,help:customer_access_control.field_res_partner__team_ids
+#: model:ir.model.fields,help:customer_access_control.field_res_users__team_ids
+msgid ""
+"Members of these sales teams can access this contact.\n"
+"Only effective when \"Restricted Access\" is enabled."
+msgstr "这些销售团队的成员可以访问此联系人。仅在启用\"受限访问\"时生效。"
+
+#. module: customer_access_control
+#. odoo-python
+#: code:addons/customer_access_control/models/res_partner.py:0
+msgid "New Contact"
+msgstr "新联系人"
+
+#. module: customer_access_control
+#: model:ir.model.fields,field_description:customer_access_control.field_res_config_settings__restrict_team_selection
+msgid "Restrict Team Selection to User Teams"
+msgstr "限制团队选择仅限用户团队"
+
+#. module: customer_access_control
+#: model:ir.model.fields,field_description:customer_access_control.field_res_partner__is_restricted
+#: model:ir.model.fields,field_description:customer_access_control.field_res_users__is_restricted
+#: model_terms:ir.ui.view,arch_db:customer_access_control.view_partner_search_inherit_access_control
+msgid "Restricted Access"
+msgstr "限制访问"
+
+#. module: customer_access_control
+#. odoo-python
+#: code:addons/customer_access_control/models/res_partner.py:0
+msgid ""
+"Restricted Access is enabled for \"%s\".\n"
+"\n"
+"You must assign at least one Authorized Sales Team to allow team members to access "
+"this contact.\n"
+"\n"
+"Please select one or more sales teams, or disable Restricted Access."
+msgstr ""
+"已为“%s”启用限制访问.\n"
+"\n"
+"您必须至少指定一个授权销售团队，以便团队成员能够访问该联系人。\n"
+"\n"
+"请选择一个或多个销售团队，或禁用受限访问."
+
+#. module: customer_access_control
+#: model_terms:ir.ui.view,arch_db:customer_access_control.view_partner_search_inherit_access_control
+msgid "Unrestricted"
+msgstr "无限制"
+
+#. module: customer_access_control
+#: model:res.groups,comment:customer_access_control.group_access_all_restricted
+msgid ""
+"Users in this group can access all contacts, including those marked as restricted. "
+"Typically assigned to headquarters staff or senior management."
+msgstr ""
+"该组用户可访问所有联系人，包括标记为受限的联系人。通常分配给总部员工或高级管理人"
+"员。"
+
+#. module: customer_access_control
+#: model:ir.model.fields,help:customer_access_control.field_res_config_settings__restrict_team_selection
+msgid ""
+"When enabled, users can only select sales teams they belong to when assigning "
+"Authorized Sales Teams.\n"
+"When disabled, users can select any sales team (useful during initial setup phase)."
+msgstr ""
+"启用此功能后，用户在分配授权销售团队时只能选择其所属的销售团队。禁用此功能时，用户"
+"可选择任意销售团队（在初始设置阶段尤为实用）。"
+
+#. module: customer_access_control
+#: model_terms:ir.ui.view,arch_db:customer_access_control.res_config_settings_view_form
+msgid ""
+"启用后，用户在分配\"授权销售团队\"时只能选择自己所属的团队。\n"
+"                                    <br/>\n"
+"                                    禁用后，用户可以选择任意销售团队（适用于初期上"
+"线阶段）。"
+msgstr ""
+
+#. module: customer_access_control
+#: model_terms:ir.ui.view,arch_db:customer_access_control.res_config_settings_view_form
+msgid "客户访问控制"
+msgstr ""
+
+#. module: customer_access_control
+#: model_terms:ir.ui.view,arch_db:customer_access_control.res_config_settings_view_form
+msgid "控制用户在分配授权销售团队时的选择范围"
+msgstr ""
+
+#. module: customer_access_control
+#: model_terms:ir.ui.view,arch_db:customer_access_control.res_config_settings_view_form
+msgid "销售团队选择控制"
+msgstr ""
+
+#. module: customer_access_control
+#: model_terms:ir.ui.view,arch_db:customer_access_control.res_config_settings_view_form
+msgid "限制团队选择到用户团队"
+msgstr ""

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Contact Permission Security Groups -->
+    <record id="contact_permissions_category" model="ir.module.category">
+        <field name="name">Contact Permissions</field>
+        <field name="description">Contact creation and management permissions</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Individual Contact Permission Group -->
+    <record id="group_individual_contact_manager" model="res.groups">
+        <field name="name">Individual Contact Manager</field>
+        <field name="category_id" ref="contact_permissions_category"/>
+        <field name="comment">Users in this group can only create and manage individual contacts (persons)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Company Contact Permission Group -->
+    <record id="group_company_contact_manager" model="res.groups">
+        <field name="name">Company Contact Manager</field>
+        <field name="category_id" ref="contact_permissions_category"/>
+        <field name="comment">Users in this group can only create and manage company contacts</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- All Contact Permission Group (for users who need both) -->
+    <record id="group_all_contact_manager" model="res.groups">
+        <field name="name">All Contact Manager</field>
+        <field name="category_id" ref="contact_permissions_category"/>
+        <field name="comment">Users in this group can create and manage both individual and company contacts</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- 
+    注意：记录规则已被注释掉，以避免与 kian_customer_acl 模块冲突
+    contact_permissions 模块现在只通过 Python 代码进行权限验证
+    这样可以与基于销售团队的访问控制兼容
+    -->
+    
+    <!-- Record Rules for Individual Contacts - DISABLED to avoid conflict with kian_customer_acl -->
+    <!--
+    <record id="partner_individual_rule" model="ir.rule">
+        <field name="name">Individual Contact Access Rule</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">['|', ('is_company', '=', False), ('id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_individual_contact_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    -->
+
+    <!-- Record Rules for Company Contacts - DISABLED to avoid conflict with kian_customer_acl -->
+    <!--
+    <record id="partner_company_rule" model="ir.rule">
+        <field name="name">Company Contact Access Rule</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">['|', ('is_company', '=', True), ('id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_company_contact_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    -->
+
+    <!-- Record Rules for All Contact Managers - DISABLED to avoid conflict with kian_customer_acl -->
+    <!--
+    <record id="partner_all_access_rule" model="ir.rule">
+        <field name="name">All Contact Access Rule</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_all_contact_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    -->
+</odoo>

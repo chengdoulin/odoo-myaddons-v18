@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="templates" xml:space="preserve">
+        <t t-name="PartnerExcelImport.Templates">
+        </t>
+    </template>
+</odoo>

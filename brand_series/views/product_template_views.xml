@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product Template Form View Inherit -->
+    <record id="view_product_template_form_inherit_brand" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.brand</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- 在基本信息部分添加品牌和系列字段 -->
+            <group name="group_general" position="inside">
+                <field name="brand_id" string="品牌" placeholder="选择品牌..." 
+                       options="{'no_create_edit': False, 'no_open': False}"/>
+                <field name="series_id" string="系列" placeholder="选择系列..." 
+                       domain="[('brand_id', '=', brand_id)]"
+                       options="{'no_create_edit': False, 'no_open': False}"
+                       context="{'default_brand_id': brand_id}"/>
+                <field name="brand_code" string="品牌编号" readonly="1" invisible="not brand_id"/>
+                <field name="series_code" string="系列编号" readonly="1" invisible="not series_id"/>
+            </group>
+        </field>
+    </record>
+
+    <!-- Product Template List View Inherit -->
+    <record id="view_product_template_list_inherit_brand" model="ir.ui.view">
+        <field name="name">product.template.list.inherit.brand</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="brand_id" string="品牌" optional="show"/>
+                <field name="series_id" string="系列" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Product Template Search View Inherit -->
+    <record id="view_product_template_search_inherit_brand" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.brand</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="brand_id" string="品牌"/>
+                <field name="series_id" string="系列"/>
+            </field>
+            <filter name="categ_id" position="after">
+                <filter string="品牌" name="group_brand" context="{'group_by': 'brand_id'}"/>
+                <filter string="系列" name="group_series" context="{'group_by': 'series_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

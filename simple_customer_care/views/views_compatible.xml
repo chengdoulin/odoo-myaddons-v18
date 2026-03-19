@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Simple Customer Care Form View - Compatible Version -->
+    <record id="view_simple_customer_care_form" model="ir.ui.view">
+        <field name="name">simple.customer.care.form</field>
+        <field name="model">simple.customer.care</field>
+        <field name="arch" type="xml">
+            <form string="Customer Care Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>🎯 客户关怀系统</h1>
+                        <h3>欢迎使用客户关怀管理平台</h3>
+                    </div>
+                    
+                    <!-- Dashboard Cards -->
+                    <div class="row mt-4">
+                        <div class="col-md-3">
+                            <div class="card text-center bg-primary text-white">
+                                <div class="card-body">
+                                    <h2>👥</h2>
+                                    <h4>客户管理</h4>
+                                    <p>我的客户</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center bg-success text-white">
+                                <div class="card-body">
+                                    <h2>🎂</h2>
+                                    <h4>生日提醒</h4>
+                                    <p>今日生日</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center bg-warning text-white">
+                                <div class="card-body">
+                                    <h2>📞</h2>
+                                    <h4>客户回访</h4>
+                                    <p>待回访客户</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center bg-info text-white">
+                                <div class="card-body">
+                                    <h2>📋</h2>
+                                    <h4>提醒管理</h4>
+                                    <p>待处理提醒</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions - Simplified without method calls -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h3>🚀 快速操作</h3>
+                            <div class="alert alert-info" role="alert">
+                                <h4>💡 功能模块</h4>
+                                <ul>
+                                    <li>✅ 客户管理 - 通过联系人菜单访问</li>
+                                    <li>✅ 生日管理 - 在客户资料中设置生日信息</li>
+                                    <li>✅ 回访管理 - 在客户关怀标签页管理</li>
+                                    <li>✅ 提醒系统 - 通过提醒菜单创建和管理</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Info -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-success" role="alert">
+                                <h4>🎯 客户关怀系统特色</h4>
+                                <ul>
+                                    <li>✅ 灵活的生日管理（支持只填月日）</li>
+                                    <li>✅ 自动生日提醒功能</li>
+                                    <li>✅ 客户回访跟踪管理</li>
+                                    <li>✅ 业务员客户分配</li>
+                                    <li>✅ 个性化数据统计</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <group invisible="1">
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Simple Customer Care List View -->
+    <record id="view_simple_customer_care_list" model="ir.ui.view">
+        <field name="name">simple.customer.care.list</field>
+        <field name="model">simple.customer.care</field>
+        <field name="arch" type="xml">
+            <list string="Customer Care">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Simple Customer Care Action -->
+    <record id="action_simple_customer_care" model="ir.actions.act_window">
+        <field name="name">Customer Care</field>
+        <field name="res_model">simple.customer.care</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+    
+    <!-- Default Dashboard Record -->
+    <record id="default_dashboard_record" model="simple.customer.care">
+        <field name="name">Customer Care Dashboard</field>
+        <field name="description">欢迎使用客户关怀系统</field>
+    </record>
+    
+    <!-- Updated Action with Default Record -->
+    <record id="action_simple_customer_care_dashboard" model="ir.actions.act_window">
+        <field name="name">Customer Care Dashboard</field>
+        <field name="res_model">simple.customer.care</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="res_id" ref="default_dashboard_record"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+    
+</odoo>

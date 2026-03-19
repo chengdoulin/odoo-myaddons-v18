@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+        Add context to partner creation from different modules
+        to auto-set is_customer or is_vendor based on the source
+    -->
+    
+    <!-- CRM: Auto-set is_customer when creating partner from CRM -->
+    <record id="crm_partner_action_customer" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_customer', '=', True)]</field>
+        <field name="context">{
+            'default_is_customer': True,
+            'search_default_customer': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new client
+            </p>
+        </field>
+    </record>
+
+    <!-- Sales: Auto-set is_customer when creating partner from Sales -->
+    <record id="sale_partner_action_customer" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_customer', '=', True)]</field>
+        <field name="context">{
+            'default_is_customer': True,
+            'search_default_customer': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new client
+            </p>
+        </field>
+    </record>
+
+    <!-- Purchase: Auto-set is_vendor when creating partner from Purchase -->
+    <record id="purchase_partner_action_vendor" model="ir.actions.act_window">
+        <field name="name">Suppliers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_vendor', '=', True)]</field>
+        <field name="context">{
+            'default_is_vendor': True,
+            'search_default_supplier': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new supplier
+            </p>
+        </field>
+    </record>
+
+    <!-- Add menu items for easy access -->
+    <!-- CRM: Add Clients under CRM > Sales, right after the original Customers menu -->
+    <menuitem
+        id="menu_crm_partner_customer"
+        name="Clients"
+        parent="crm.crm_menu_sales"
+        action="crm_partner_action_customer"
+        sequence="8"
+    />
+
+    <!-- Sales: Add Clients under Sales > Orders, after the original Customers menu -->
+    <menuitem
+        id="menu_sale_partner_customer"
+        name="Clients"
+        parent="sale.sale_order_menu"
+        action="sale_partner_action_customer"
+        sequence="41"
+    />
+
+    <!-- Purchase: Add Suppliers under Purchase > Orders > Vendors -->
+    <menuitem
+        id="menu_purchase_partner_vendor"
+        name="Suppliers"
+        parent="purchase.menu_procurement_management"
+        action="purchase_partner_action_vendor"
+        sequence="16"
+    />
+
+</odoo>

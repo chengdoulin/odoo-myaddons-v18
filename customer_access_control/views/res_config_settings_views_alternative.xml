@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 备用方案：创建独立的配置菜单 -->
+        
+        <!-- 配置向导 -->
+        <record id="customer_access_control_config_settings" model="ir.ui.view">
+            <field name="name">customer.access.control.config.settings</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="100"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app string="客户访问控制" name="customer_access_control" groups="base.group_system">
+                        <block title="销售团队选择控制">
+                            <setting help="控制用户在分配授权销售团队时的选择范围">
+                                <field name="restrict_team_selection" class="o_light_label"/>
+                                <label for="restrict_team_selection" string="限制团队选择到用户团队"/>
+                                <div class="text-muted">
+                                    启用后，用户在分配"授权销售团队"时只能选择自己所属的团队。
+                                    <br/>
+                                    禁用后，用户可以选择任意销售团队（适用于初期上线阶段）。
+                                </div>
+                            </setting>
+                        </block>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- 配置菜单 -->
+        <record id="customer_access_control_config_action" model="ir.actions.act_window">
+            <field name="name">客户访问控制设置</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module': 'customer_access_control'}</field>
+        </record>
+        
+        <menuitem id="customer_access_control_config_menu"
+                  name="客户访问控制"
+                  parent="base.menu_administration"
+                  action="customer_access_control_config_action"
+                  sequence="100"
+                  groups="base.group_system"/>
+    </data>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- CRM Team Views -->
+    <record id="view_crm_team_form_inherited" model="ir.ui.view">
+        <field name="name">crm.team.form.inherited</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <!-- 添加团队经理字段 -->
+            <group name="right" position="inside">
+                <group string="销售团队管理员" groups="sales_team.group_sale_manager">
+                    <field name="crm_team_manager_ids" widget="many2many_tags" placeholder="选择团队管理员"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="view_crm_team_tree_inherited" model="ir.ui.view">
+        <field name="name">crm.team.tree.inherited</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="crm_team_manager_ids" widget="many2many_tags" optional="hide" groups="sales_team.group_sale_manager"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- CRM Lead Views -->
+    <record id="view_crm_lead_form_inherited" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherited</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_tree_inherited" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherited</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="team_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

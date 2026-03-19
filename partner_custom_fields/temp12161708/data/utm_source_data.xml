@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- 创建"介绍"UTM来源 -->
+        <record id="utm_source_referral" model="utm.source">
+            <field name="name">介绍</field>
+        </record>
+        
+        <!-- 创建"其他"UTM来源 -->
+        <record id="utm_source_other" model="utm.source">
+            <field name="name">其他</field>
+        </record>
+        
+    </data>
+</odoo>

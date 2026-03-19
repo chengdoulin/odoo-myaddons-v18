@@ -1,0 +1,920 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_custom_fields
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20251204\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-22 09:05+0000\n"
+"PO-Revision-Date: 2026-02-11 09:57+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.7\n"
+
+#. module: partner_custom_fields
+#: model:ir.module.category,description:partner_custom_fields.module_category_partner_custom_fields
+msgid "Access rights for Partner Custom Fields tabs"
+msgstr "合作伙伴自定义字段选项卡的访问权限"
+
+#. module: partner_custom_fields
+#: model:res.groups,comment:partner_custom_fields.group_partner_custom_fields_manager
+msgid "Access to Credit & Risk Monitoring tab and configuration menus"
+msgstr "访问信用和风险监控选项卡和配置菜单"
+
+#. module: partner_custom_fields
+#: model:res.groups,comment:partner_custom_fields.group_credit_risk_monitoring_access
+msgid "Access to Credit & Risk Monitoring tab in partner form"
+msgstr "访问合作伙伴表单中的信用和风险监控选项卡"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Account & Decision Mapping"
+msgstr "会计和决策映射"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__email2
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__email2
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_child_contacts
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_simple_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_tree_inherited
+msgid "Alternate Email"
+msgstr "备用邮箱"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_crm_lead__partner_email2
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__email2
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__email2
+msgid "Alternate email address"
+msgstr "备用电子邮箱"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__opportunities_products
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__sales_pipeline_forecast
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__opportunities_products
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__sales_pipeline_forecast
+msgid "Always write the latest content at the top of the feed/list"
+msgstr "始终将最新内容写在提要/列表的顶部"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Approval Process Within the Company"
+msgstr "公司内部审批流程"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__approval_process
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__approval_process
+msgid "Approval Process(if applicable)"
+msgstr "审批流程（如适用）"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__credit_documents
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__credit_documents
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Attachment(s)"
+msgstr "附件"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Business Information"
+msgstr "商业信息"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__registered_address
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__registered_address
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "Registered Address"
+msgstr "注册地址"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__registered_address
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__registered_address
+msgid "Official registered address of the company"
+msgstr "公司官方注册地址"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__business_registration_no
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__business_registration_no
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "Business Registration No"
+msgstr "商业注册号码"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__business_registration_no
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__business_registration_no
+msgid "Business registration number of the company"
+msgstr "公司商业登记号"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_buying_pattern_option
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__buying_pattern
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__buying_pattern
+#: model:ir.ui.menu,name:partner_custom_fields.menu_buying_pattern_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Buying Pattern"
+msgstr "购买模式"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_buying_pattern_option_form
+msgid "Buying Pattern Option"
+msgstr "购买模式操作"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_buying_pattern_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_buying_pattern_option_tree
+msgid "Buying Pattern Options"
+msgstr "购买模式操作"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__buying_preference
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__buying_preference
+msgid "Buying Preference (Legacy)"
+msgstr "购买偏好（Legacy）"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__years_in_operation
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__years_in_operation
+msgid "Calculated years in operation based on current year minus opening year"
+msgstr "根据当年减去年初计算的运营年数"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__opportunities_closing_stage
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__opportunities_closing_stage
+msgid "Closing Stage (Legacy)"
+msgstr "收尾阶段"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor Background"
+msgstr "竞争对手背景"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_backgroud
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_backgroud
+msgid "Competitor Background (Legacy)"
+msgstr "竞争对手背景（Legacy）"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor Information"
+msgstr "竞争对手信息"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor Name"
+msgstr "竞争对手公司名称"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_name
+msgid "Competitor Name (Legacy)"
+msgstr "竞争对手公司名称(Legacy)"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_name1
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_name1
+msgid "Competitor Name1"
+msgstr "竞争对手名称1"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_name2
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_name2
+msgid "Competitor Name2"
+msgstr "竞争对手名称2"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_name3
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_name3
+msgid "Competitor Name3"
+msgstr "竞争对手名称3"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor Store Visit"
+msgstr "竞争对手店铺参观"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_store_visit1
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_store_visit1
+msgid "Competitor Store Visit1"
+msgstr "竞争对手店铺参观1"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_store_visit2
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_store_visit2
+msgid "Competitor Store Visit2"
+msgstr "竞争对手店铺参观2"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_store_visit3
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_store_visit3
+msgid "Competitor Store Visit3"
+msgstr "竞争对手店铺参观3"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_background1
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_background1
+msgid "Competitor background1"
+msgstr "竞争对手背景1"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_background2
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_background2
+msgid "Competitor background2"
+msgstr "竞争对手背景2"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__competitor_background3
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__competitor_background3
+msgid "Competitor background3"
+msgstr "竞争对手背景3"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor1"
+msgstr "竞争对手1"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor2"
+msgstr "竞争对手2"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Competitor3"
+msgstr "竞争对手3"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_res_partner
+msgid "Contact"
+msgstr "联系人"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__create_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__create_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Credit & Risk Monitoring"
+msgstr "信用和风险监控"
+
+#. module: partner_custom_fields
+#: model:res.groups,name:partner_custom_fields.group_credit_risk_monitoring_access
+msgid "Credit & Risk Monitoring Access"
+msgstr "信用和风险监控访问"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__credit_assess_summary
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__credit_assess_summary
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Credit Assess Summary"
+msgstr "信用评估总结"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__credit_assess_summary
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__credit_assess_summary
+msgid "Credit assessment summary"
+msgstr "信用评估总结"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields.selection,name:partner_custom_fields.selection__res_partner__risk_level__critical
+msgid "Critical Risk"
+msgstr "重大风险"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__customer_behavior
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__customer_behavior
+msgid "Customer Behavior (Legacy)"
+msgstr "客户行为 (Legacy)"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Customer Pain Point"
+msgstr "客户痛点"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__pain_points
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__pain_points
+msgid "Customer Pain Points"
+msgstr "客户痛点"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Customer Profiling & Behavior Analysis"
+msgstr "客户分析和行为分析"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__decision_maker_mapping
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__decision_maker_mapping
+msgid "Decision-maker Mapping (Legacy)"
+msgstr "决策者映射(Legacy)"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Delivery & Service Management"
+msgstr "交付和服务管理"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_last_mile_option
+#: model:ir.model,name:partner_custom_fields.model_last_mile_option
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__last_mile
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__last_mile
+#: model:ir.ui.menu,name:partner_custom_fields.menu_last_mile_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_delivery_method_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_delivery_method_tree
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Delivery Method"
+msgstr "交付方法"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_crm_lead__partner_department_id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__department_id
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_crm_lead_form_inherited_partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_child_contacts
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_simple_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_tree_inherited
+msgid "Department"
+msgstr "部门"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__name
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_department_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_department_tree
+msgid "Department Name"
+msgstr "部门名称"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__opportunities_closing_stage
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__opportunities_value
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__potential_growth
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__quotation_details_history
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__opportunities_closing_stage
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__opportunities_value
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__potential_growth
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__quotation_details_history
+msgid "Deprecated: Field removed in v1.5.0"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__buying_preference
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__customer_behavior
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__decision_maker_mapping
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__payment_status_aging
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__pricing_history
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__buying_preference
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__customer_behavior
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__decision_maker_mapping
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__payment_status_aging
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__pricing_history
+msgid "Deprecated: Field removed in v1.6.0"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__competitor_backgroud
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__competitor_backgroud
+msgid "Deprecated: Use competitor_background1 instead"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__competitor_name
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__competitor_name
+msgid "Deprecated: Use competitor_name1 instead"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__store_visit_date
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__store_visit_date
+msgid "Deprecated: Use competitor_store_visit1 instead"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__risk_level
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__risk_level
+msgid "Deprecated: Use credit_assess_summary instead"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__existingbrand
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__existingbrand
+msgid "Deprecated: Use existingbrand_ids instead"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__description
+msgid "Description"
+msgstr "描述"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__leadsource_other_detail
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__leadsource_other_detail
+msgid "Details about other lead source"
+msgstr "其他潜在客户来源的详细信息"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__discounts_negotiations
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__discounts_negotiations
+msgid "Discount and negotiation history"
+msgstr "折扣和谈判历史"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__discounts_negotiations
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__discounts_negotiations
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Discounts or Negotiations"
+msgstr "折扣和谈判"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__display_name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_crm_lead__partner_email2
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_crm_lead_form_inherited_partner_custom_fields
+msgid "Email2"
+msgstr "备用电子邮件"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__existingbrand
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__existingbrand
+msgid "Existing Brand / Client Serving (Old)"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_crm_lead__partner_existingbrand_ids
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__existingbrand_ids
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__existingbrand_ids
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_crm_lead_form_inherited_partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_simple_form_inherited
+msgid "Existing Brand Serving"
+msgstr "现有品牌服务"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields.selection,name:partner_custom_fields.selection__res_partner__risk_level__high
+msgid "High Risk"
+msgstr "高风险"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__id
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__id
+msgid "ID"
+msgstr "ID"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "In-House Facilities"
+msgstr "门店内设施"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__write_uid
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_partner_department__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__write_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_lead_source_option
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__leadsources
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__leadsources
+#: model:ir.ui.menu,name:partner_custom_fields.menu_lead_source_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Lead Source"
+msgstr "线索来源"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_lead_source_option_form
+msgid "Lead Source Option"
+msgstr "线索来源操作"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_lead_source_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_lead_source_option_tree
+msgid "Lead Source Options"
+msgstr "线索来源操作"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__lead_time_exp
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__lead_time_exp
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Lead Time Expectation"
+msgstr "交付周期预期"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_crm_lead
+msgid "Lead/Opportunity"
+msgstr "线索/商机"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_simple_form_inherited
+msgid "Legal Business Name"
+msgstr "法定商业名称"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields.selection,name:partner_custom_fields.selection__res_partner__risk_level__low
+msgid "Low Risk"
+msgstr "低风险"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__market_listed_quote
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__market_listed_quote
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__market_listed_quote
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__market_listed_quote
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "Market listed and trading quote (if applicable)"
+msgstr "上市和交易报价（如适用）"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields.selection,name:partner_custom_fields.selection__res_partner__risk_level__medium
+msgid "Medium Risk"
+msgstr "中等风险"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__leadsource_introducer
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__leadsource_introducer
+msgid "Name of the person who referred the lead"
+msgstr "推荐线索的人的姓名"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__open_for_business
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__open_for_business
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "Open For Business"
+msgstr "开始商务活动信息"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__opportunities_products
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__opportunities_products
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Opportunities"
+msgstr "商机"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__opportunities_value
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__opportunities_value
+msgid "Opportunities Value (Legacy)"
+msgstr "商机价值(Legacy)"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Opportunity Management"
+msgstr "商机管理"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_buying_pattern_option__name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_decides_spec_option__name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_last_mile_option__name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_lead_source_option__name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_pricing_expectation_option__name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_quality_expectation_option__name
+#: model:ir.model.fields,field_description:partner_custom_fields.field_store_type_trend_option__name
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_buying_pattern_option_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_decides_spec_option_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_delivery_method_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_lead_source_option_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_pricing_expectation_option_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_quality_expectation_option_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_store_type_trend_option_form
+msgid "Option Name"
+msgstr "选项名称"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__leadsource_other_detail
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__leadsource_other_detail
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Other Source Detail"
+msgstr "其他来源详情"
+
+#. module: partner_custom_fields
+#: model:ir.ui.menu,name:partner_custom_fields.menu_partner_config_other
+msgid "Others"
+msgstr "其他"
+
+#. module: partner_custom_fields
+#: model:ir.module.category,name:partner_custom_fields.module_category_partner_custom_fields
+msgid "Partner Custom Fields"
+msgstr "合作伙作自定义字段"
+
+#. module: partner_custom_fields
+#: model:res.groups,name:partner_custom_fields.group_partner_custom_fields_manager
+msgid "Partner Custom Fields Manager"
+msgstr "合作伙伴自定义字段管理"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_partner_department
+#: model:ir.model.fields,help:partner_custom_fields.field_crm_lead__partner_department_id
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__department_id
+#: model:ir.ui.menu,name:partner_custom_fields.menu_partner_department
+msgid "Partner Department"
+msgstr "联系人所在部门"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_department_form
+msgid "Partner Department Option"
+msgstr "联系人所在部门操作"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_partner_department
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_department_tree
+msgid "Partner Department Options"
+msgstr "联系人所在部门操作"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__payment_status_aging
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__payment_status_aging
+msgid "Payment Status & Aging (Legacy)"
+msgstr "付款状态和账龄(Legacy)"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__potential_growth
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__potential_growth
+msgid "Potential Growth Opportunities (Legacy)"
+msgstr "潜在增长机会 (Legacy)"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Pricing & Terms Management"
+msgstr "定价和条款管理"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_pricing_expectation_option
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__pricing_exp
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__pricing_exp
+#: model:ir.ui.menu,name:partner_custom_fields.menu_pricing_expectation_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Pricing Expectation"
+msgstr "定价预期"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_pricing_expectation_option_form
+msgid "Pricing Expectation Option"
+msgstr "定价预期操作"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_pricing_expectation_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_pricing_expectation_option_tree
+msgid "Pricing Expectation Options"
+msgstr "定价预期操作"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__pricing_history
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__pricing_history
+msgid "Pricing History (Legacy)"
+msgstr "定价历史 (Legacy)"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_quality_expectation_option
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__quality_exp
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__quality_exp
+#: model:ir.ui.menu,name:partner_custom_fields.menu_quality_expectation_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Quality Expectation"
+msgstr "质量期望"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_quality_expectation_option_form
+msgid "Quality Expectation Option"
+msgstr "质量期望操作"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_quality_expectation_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_quality_expectation_option_tree
+msgid "Quality Expectation Options"
+msgstr "质量期望操作"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__quotation_details_history
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__quotation_details_history
+msgid "Quotation Details & History (Legacy)"
+msgstr "报价详情和历史报价详情和历史"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__leadsource_introducer
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__leadsource_introducer
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Referred By"
+msgstr "推荐人"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__risk_level
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__risk_level
+msgid "Risk Level (Legacy)"
+msgstr "风险级别 (Legacy)"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__sales_pipeline_forecast
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__sales_pipeline_forecast
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Sales Pipeline Forecast"
+msgstr "销售渠道预测"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__buying_pattern
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__buying_pattern
+msgid "Select buying pattern"
+msgstr "选择购买模式"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__last_mile
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__last_mile
+msgid "Select delivery method"
+msgstr "选择交付方式"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_crm_lead__partner_existingbrand_ids
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__existingbrand_ids
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__existingbrand_ids
+msgid "Select existing brands being served"
+msgstr "选择正在服务的现有品牌"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__leadsources
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__leadsources
+msgid "Select lead source"
+msgstr "选择线索来源"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__pricing_exp
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__pricing_exp
+msgid "Select pricing expectation"
+msgstr "选择定价预期"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__quality_exp
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__quality_exp
+msgid "Select quality expectation"
+msgstr "选择质量期望"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__store_type_trend
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__store_type_trend
+msgid "Select the store type trend"
+msgstr "选择店铺类型趋势"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__decides_spec
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__decides_spec
+msgid "Select who decides in specification"
+msgstr "选择谁是规范决策者"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_selection_option_mixin
+msgid "Selection Option Mixin"
+msgstr "选择最小操作"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_decides_spec_option
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__decides_spec
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__decides_spec
+#: model:ir.ui.menu,name:partner_custom_fields.menu_decides_spec_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_decides_spec_option_form
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_decides_spec_option_tree
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Specification Decision Maker"
+msgstr "规范决策者"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__store_type_trend
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__store_type_trend
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_tabs
+msgid "Store Type Trend"
+msgstr "店铺类型趋势"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_store_type_trend_option_form
+msgid "Store Type Trend Option"
+msgstr "店铺类型趋势操作"
+
+#. module: partner_custom_fields
+#: model:ir.actions.act_window,name:partner_custom_fields.action_store_type_trend_option
+#: model:ir.model,name:partner_custom_fields.model_store_type_trend_option
+#: model:ir.ui.menu,name:partner_custom_fields.menu_store_type_trend_option
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_store_type_trend_option_tree
+msgid "Store Type Trend Options"
+msgstr "店铺类型趋势操作"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__store_visit_date
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__store_visit_date
+msgid "Store Visit Date (Legacy)"
+msgstr "到店参观日(Legacy)"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__credit_documents
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__credit_documents
+msgid "Upload Documents"
+msgstr "上传文件"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__store_facilities
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__store_facilities
+msgid "What in house facility do they have"
+msgstr "他们有什么内部设施"
+
+#. module: partner_custom_fields
+#: model:ir.model,name:partner_custom_fields.model_decides_spec_option
+msgid "Who Decides Specification Options"
+msgstr "谁决定规格选项"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "Year Established"
+msgstr "公司开业年度"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__open_for_business
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__open_for_business
+msgid "Year of company opening"
+msgstr "公司开业年份"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__years_in_operation
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__years_in_operation
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "Years in Operation"
+msgstr "营运年数"
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+msgid "e.g. https://www.odoo.com"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_crm_lead_form_inherited_partner_custom_fields
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited_child_contacts
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_simple_form_inherited
+msgid "partner@example.com"
+msgstr ""
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_partner__port_of_discharge
+#: model:ir.model.fields,field_description:partner_custom_fields.field_res_users__port_of_discharge
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_form_inherited
+#: model_terms:ir.ui.view,arch_db:partner_custom_fields.view_partner_simple_form_inherited
+msgid "Port of Discharge"
+msgstr "目的港"
+
+#. module: partner_custom_fields
+#: model:ir.model.fields,help:partner_custom_fields.field_res_partner__port_of_discharge
+#: model:ir.model.fields,help:partner_custom_fields.field_res_users__port_of_discharge
+msgid "Port where goods arrive at destination"
+msgstr "货物到达目的港口"

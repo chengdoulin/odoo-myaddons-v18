@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Group for managing export access controls -->
+        <record id="group_export_access_manager" model="res.groups">
+            <field name="name">Export Access Manager</field>
+            <field name="category_id" ref="base.module_category_security"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+        
+        <!-- Access rights for export access control model -->
+        <record id="access_export_access_control_manager" model="ir.model.access">
+            <field name="name">Export Access Control Manager</field>
+            <field name="model_id" ref="model_export_access_control"/>
+            <field name="group_id" ref="group_export_access_manager"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+        
+        <!-- Access rights for export audit log model -->
+        <record id="access_export_audit_log_manager" model="ir.model.access">
+            <field name="name">Export Audit Log Manager</field>
+            <field name="model_id" ref="model_export_audit_log"/>
+            <field name="group_id" ref="group_export_access_manager"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+    </data>
+</odoo>

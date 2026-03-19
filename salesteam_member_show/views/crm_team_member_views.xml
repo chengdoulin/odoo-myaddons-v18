@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_team_member_view_tree_readonly" model="ir.ui.view">
+        <field name="name">crm.team.member.tree.readonly</field>
+        <field name="model">crm.team.member</field>
+        <field name="arch" type="xml">
+            <list string="团队成员" create="false">
+                <field name="user_id"/>
+                <field name="crm_team_id"/>
+                <field name="active" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_team_member_view_form_readonly" model="ir.ui.view">
+        <field name="name">crm.team.member.form.readonly</field>
+        <field name="model">crm.team.member</field>
+        <field name="inherit_id" ref="sales_team.crm_team_member_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="create">false</attribute>
+                <attribute name="edit">false</attribute>
+                <attribute name="delete">false</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_team_member_view_search" model="ir.ui.view">
+        <field name="name">crm.team.member.search</field>
+        <field name="model">crm.team.member</field>
+        <field name="arch" type="xml">
+            <search string="搜索团队成员">
+                <field name="user_id"/>
+                <field name="crm_team_id"/>
+                <filter string="活跃" name="active" domain="[('active', '=', True)]"/>
+                <filter string="非活跃" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="分组">
+                    <filter string="销售团队" name="group_team" context="{'group_by': 'crm_team_id'}"/>
+                    <filter string="用户" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="crm_team_member_action" model="ir.actions.act_window">
+        <field name="name">团队成员</field>
+        <field name="res_model">crm.team.member</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="crm_team_member_view_tree_readonly"/>
+        <field name="search_view_id" ref="crm_team_member_view_search"/>
+        <field name="context">{'default_active': True}</field>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                查看销售团队成员
+            </p>
+            <p>
+                这里显示所有销售团队的成员信息。
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_crm_team_member"
+              name="团队成员"
+              parent="crm.crm_menu_sales"
+              action="crm_team_member_action"
+              sequence="4"/>
+
+    <menuitem id="menu_sale_team_member"
+              name="团队成员"
+              parent="sale.sale_order_menu"
+              action="crm_team_member_action"
+              sequence="35"/>
+</odoo>

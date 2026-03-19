@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_chart_export_wizard,chart.export.wizard,model_chart_export_wizard,account.group_account_manager,1,1,1,1
+access_chart_import_wizard,chart.import.wizard,model_chart_import_wizard,account.group_account_manager,1,1,1,1

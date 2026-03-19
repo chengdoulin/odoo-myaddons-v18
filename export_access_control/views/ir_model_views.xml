@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend ir.model form view to add export access control button -->
+    <record id="view_ir_model_form_inherit_export_access_control" model="ir.ui.view">
+        <field name="name">ir.model.form.inherit.export.access.control</field>
+        <field name="model">ir.model</field>
+        <field name="inherit_id" ref="base.view_model_form"/>
+        <field name="arch" type="xml">
+            <!-- Add export access control button to the sheet -->
+            <sheet position="inside">
+                <group position="after">
+                    <button name="action_open_export_access_control" 
+                            string="Export Access Control" 
+                            type="object" 
+                            class="oe_stat_button"
+                            icon="fa-lock"
+                            groups="export_access_control.group_export_access_manager"/>
+                </group>
+            </sheet>
+            
+            <!-- Add export access control section to the form -->
+            <page name="record_rules" position="after">
+                <page string="Export Access Control" groups="export_access_control.group_export_access_manager">
+                    <field name="export_access_control_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="group_id"/>
+                            <field name="allow_export" widget="boolean_toggle"/>
+                            <field name="require_audit" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Lead Source Option List View -->
+        <record id="lead_source_option_list_view" model="ir.ui.view">
+            <field name="name">lead.source.option.list</field>
+            <field name="model">lead.source.option</field>
+            <field name="arch" type="xml">
+                <list string="Lead Source Options" editable="bottom">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- Lead Source Option Form View -->
+        <record id="lead_source_option_form_view" model="ir.ui.view">
+            <field name="name">lead.source.option.form</field>
+            <field name="model">lead.source.option</field>
+            <field name="arch" type="xml">
+                <form string="Lead Source Option">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Lead Source Option Action -->
+        <record id="lead_source_option_action" model="ir.actions.act_window">
+            <field name="name">Lead Sources</field>
+            <field name="res_model">lead.source.option</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first lead source option!
+                </p>
+                <p>
+                    Lead source options are used to categorize where your leads come from.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Menu Item -->
+        <menuitem id="lead_source_option_menu"
+                  name="Lead Sources"
+                  parent="contacts.res_partner_menu_config"
+                  action="lead_source_option_action"
+                  sequence="30"/>
+        
+    </data>
+</odoo>

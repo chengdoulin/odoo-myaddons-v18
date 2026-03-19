@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Default Lead Source Options -->
+        <record id="lead_source_introduce" model="lead.source.option">
+            <field name="name">Referral</field>
+        </record>
+        
+        <record id="lead_source_other" model="lead.source.option">
+            <field name="name">Other</field>
+        </record>
+        
+    </data>
+</odoo>

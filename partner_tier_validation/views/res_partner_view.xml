@@ -1,0 +1,70 @@
+<!-- Copyright 2019 Open Source Integrators
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+    <record id="partner_form_tier" model="ir.ui.view">
+        <field name="name">partner.form.tier</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="partner_stage.view_partner_form" />
+        <field name="arch" type="xml">
+
+            <!-- Remove stage statusbar from header -->
+            <field name="stage_id" position="replace" />
+
+            <!-- Add state field and validation status in header -->
+            <header position="inside">
+                <field name="state" invisible="1" />
+                <field
+                    name="validation_status"
+                    widget="badge"
+                    decoration-info="validation_status == 'pending'"
+                    decoration-danger="validation_status == 'rejected'"
+                    decoration-success="validation_status == 'validated'"
+                    readonly="1"
+                />
+            </header>
+
+            <!-- Move stage_id statusbar to top right (before button_box) -->
+            <div name="button_box" position="before">
+                <field
+                    name="stage_id"
+                    widget="statusbar"
+                    options="{'clickable': '0', 'fold_field': 'fold'}"
+                    statusbar_visible="draft,confirmed"
+                    class="oe_right"
+                />
+            </div>
+
+        </field>
+    </record>
+
+    <record id="partner_form_tier_filter" model="ir.ui.view">
+        <field name="name">partner.form.tier.filter</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter
+                    name="needs_review"
+                    string="Needs my Approval"
+                    domain="[('reviewer_ids', 'in', uid), ('state', '=', 'draft')]"
+                    help="Partner(s) to Approve"
+                />
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_partner_simple_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.simplified.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="review_ids" invisible="1" />
+            </field>
+        </field>
+    </record>
+
+
+
+</odoo>

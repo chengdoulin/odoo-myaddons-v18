@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- 扩展CRM Lead表单视图 -->
+    <record id="crm_lead_view_form_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.pipeline.extension</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- 增强 Expected Closing 字段，设置为必填并启用跟踪 -->
+            <xpath expr="//field[@name='date_deadline']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+
+            <!-- 在销售员字段后面添加 Probability 字段 -->
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="probability_level" required="1"/>
+            </xpath>
+
+            <!-- 在Extra Information标签页添加日期变更历史 -->
+            <xpath expr="//page[@name='extra']" position="inside">
+                <group string="Expected Closing变更历史" name="date_deadline_history">
+                    <field name="previous_date_deadline" readonly="1"/>
+                    <field name="date_deadline_revision_date" readonly="1" widget="date"/>
+                </group>
+                <group string="关闭信息" name="closed_info">
+                    <field name="date_closed" readonly="1" widget="date"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- 扩展CRM Lead树视图 -->
+    <record id="crm_lead_view_tree_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.tree.inherit.pipeline.extension</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            
+            <!-- 确保 Expected Closing 列显示 -->
+            <xpath expr="//field[@name='date_deadline']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- 扩展CRM Lead Kanban视图 - 在卡片上显示日期信息 -->
+    <record id="crm_lead_view_kanban_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.inherit.pipeline.extension</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            
+            <!-- 添加字段到kanban -->
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="create_date_display"/>
+                <field name="date_deadline_revision_date_display"/>
+                <field name="date_closed_display"/>
+                <field name="probability"/>
+                <field name="probability_level"/>
+            </xpath>
+
+            <!-- 在卡片内容中显示日期信息 - 在partner_id后面 -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <div class="text-muted small mt-1">
+                    <div t-if="record.create_date_display.raw_value">
+                        <i class="fa fa-calendar-plus-o" title="创建日期"/> 
+                        <strong>创建日期: </strong>
+                        <field name="create_date_display"/>
+                    </div>
+                    <div t-if="record.date_deadline.raw_value">
+                        <i class="fa fa-calendar" title="Expected Closing"/>
+                        <strong>Expected Closing: </strong>
+                        <field name="date_deadline"/>
+                    </div>
+                    <div t-if="record.probability_level.raw_value">
+                        <i class="fa fa-percent" title="机率"/>
+                        <strong>机率: </strong>
+                        <field name="probability_level"/>
+                    </div>
+                    <div t-if="record.date_deadline_revision_date_display.raw_value">
+                        <i class="fa fa-edit" title="最后修订"/> 
+                        <strong>最后修订: </strong>
+                        <field name="date_deadline_revision_date_display"/>
+                    </div>
+                    <!-- 根据商机状态显示不同颜色的关闭日期 -->
+                    <div t-if="record.date_closed_display.raw_value and record.probability.raw_value == 100" class="text-success">
+                        <i class="fa fa-check-circle" title="赢得日期"/> 
+                        <strong>赢得日期: </strong>
+                        <field name="date_closed_display"/>
+                    </div>
+                    <div t-if="record.date_closed_display.raw_value and record.probability.raw_value == 0" class="text-danger">
+                        <i class="fa fa-times-circle" title="丢失日期"/> 
+                        <strong>丢失日期: </strong>
+                        <field name="date_closed_display"/>
+                    </div>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- 添加过期商机的筛选器 -->
+    <record id="crm_lead_view_search_inherit" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.pipeline.extension</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//filter[@name='filter_lost']" position="after">
+                <separator/>
+                <filter string="已过期" 
+                        name="overdue" 
+                        domain="[('date_deadline', '&lt;', context_today().strftime('%Y-%m-%d')), ('probability', 'not in', [0, 100])]"
+                        help="显示已超过Expected Closing的商机"/>
+                <filter string="即将过期" 
+                        name="due_soon" 
+                        domain="[('date_deadline', '&lt;=', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d')), ('date_deadline', '&gt;=', context_today().strftime('%Y-%m-%d')), ('probability', 'not in', [0, 100])]"
+                        help="显示7天内到期的商机"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu Items -->
+    <menuitem 
+        id="menu_brand_series_root"
+        name="品牌系列"
+        parent="stock.menu_stock_config_settings"
+        sequence="15"/>
+
+    <menuitem 
+        id="menu_product_brand"
+        name="品牌"
+        parent="menu_brand_series_root"
+        action="action_product_brand"
+        sequence="10"/>
+
+    <menuitem 
+        id="menu_product_series"
+        name="系列"
+        parent="menu_brand_series_root"
+        action="action_product_series"
+        sequence="20"/>
+</odoo>

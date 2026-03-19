@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Inherit partner form view to add sync fields and readonly logic -->
+    <record id="view_partner_form_sync_fields" model="ir.ui.view">
+        <field name="name">res.partner.form.sync.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add sync fields in a new group -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Sync Information" invisible="x_source != 'central_hub'">
+                    <group>
+                        <group string="Synchronization Details">
+                            <field name="x_source" readonly="1"/>
+                            <field name="x_hub_id" readonly="1"/>
+                            <field name="x_last_sync_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <p><strong>This partner is synchronized from the central hub.</strong></p>
+                        <p>Key fields (name, vat, phone, email) are readonly and can only be updated through synchronization.</p>
+                        <p>Last synchronized: <field name="x_last_sync_date" readonly="1" nolabel="1"/></p>
+                    </div>
+                </page>
+            </xpath>
+            
+            <!-- Make key fields readonly for synced partners -->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">x_source == 'central_hub'</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='vat']" position="attributes">
+                <attribute name="readonly">x_source == 'central_hub'</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="readonly">x_source == 'central_hub'</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='email']" position="attributes">
+                <attribute name="readonly">x_source == 'central_hub'</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+    
+    <!-- Add x_last_sync_date to partner tree view -->
+    <record id="view_partner_tree_sync_date" model="ir.ui.view">
+        <field name="name">res.partner.tree.sync.date</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="email" position="after">
+                <field name="x_last_sync_date" optional="hide"/>
+            </field>
+        </field>
+    </record>
+    
+    <!-- Add sync date filters to partner search view -->
+    <record id="view_partner_search_sync_date" model="ir.ui.view">
+        <field name="name">res.partner.search.sync.date</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="customer" position="after">
+                <separator/>
+                <filter string="Synced from Hub" name="synced_from_hub" 
+                        domain="[('x_source', '=', 'central_hub')]"/>
+                <filter string="Synced Today" name="synced_today" 
+                        domain="[('x_last_sync_date', '&gt;=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <filter string="Synced This Week" name="synced_week" 
+                        domain="[('x_last_sync_date', '&gt;=', (context_today() - relativedelta(weeks=1)).strftime('%Y-%m-%d'))]"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

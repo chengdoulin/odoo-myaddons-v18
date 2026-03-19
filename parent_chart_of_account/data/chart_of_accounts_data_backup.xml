@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    Chart of Accounts Data Placeholder
+    
+    This file will be replaced with actual chart of accounts data when you run the export tool.
+    
+    To generate your chart of accounts data:
+    1. Install this module in your source environment
+    2. Configure your chart of accounts with parent-child relationships
+    3. Use the export wizard: Accounting > Configuration > Export Chart of Accounts
+    4. Or run the generation script in Odoo shell:
+       exec(open('myaddons/parent_chart_of_account/tools/generate_chart_data.py').read())
+    5. The generated data will replace this placeholder file
+    -->
+    <data noupdate="1">
+        <!-- Placeholder - will be replaced with actual account data -->
+    </data>
+</odoo>

@@ -1,0 +1,220 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* crm_pipeline_extension
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260302\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-06 02:27+0000\n"
+"PO-Revision-Date: 2026-03-06 10:49+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.8\n"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_kanban_inherit
+msgid ""
+"<i class=\"fa fa-calendar\" title=\"Expected Closing\"/>\n"
+"                        <strong>Expected Closing: </strong>"
+msgstr ""
+"<i class=\"fa fa-calendar\" title=\"Expected Closing\"/>\n"
+"                        <strong>Expected Closing: </strong>"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_kanban_inherit
+msgid ""
+"<i class=\"fa fa-calendar-plus-o\" title=\"创建日期\"/> \n"
+"                        <strong>创建日期: </strong>"
+msgstr ""
+"<i class=\"fa fa-calendar-plus-o\" title=\"创建日期\"/> \n"
+"                        <strong>Creation Date: </strong>"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_kanban_inherit
+msgid ""
+"<i class=\"fa fa-check-circle\" title=\"赢得日期\"/> \n"
+"                        <strong>赢得日期: </strong>"
+msgstr ""
+"<i class=\"fa fa-check-circle\" title=\"赢得日期\"/> \n"
+"                        <strong>Won Date: </strong>"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_kanban_inherit
+msgid ""
+"<i class=\"fa fa-edit\" title=\"最后修订\"/> \n"
+"                        <strong>最后修订: </strong>"
+msgstr ""
+"<i class=\"fa fa-edit\" title=\"最后修订\"/> \n"
+"                        <strong>Last Revision: </strong>"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_kanban_inherit
+msgid ""
+"<i class=\"fa fa-times-circle\" title=\"丢失日期\"/> \n"
+"                        <strong>丢失日期: </strong>"
+msgstr ""
+"<i class=\"fa fa-times-circle\" title=\"丢失日期\"/> \n"
+"                        <strong>Lost Date: </strong>"
+
+#. module: crm_pipeline_extension
+#: model:ir.model,name:crm_pipeline_extension.model_crm_stage
+msgid "CRM Stages"
+msgstr "CRM Stages"
+
+#. module: crm_pipeline_extension
+#: model:ir.actions.server,name:crm_pipeline_extension.ir_cron_check_overdue_leads_ir_actions_server
+msgid "CRM: Check Overdue Leads"
+msgstr "CRM: Check Overdue Leads"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_lead__date_closed_display
+msgid "Closed Date Display"
+msgstr "Closed Date Display"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_lead__create_date_display
+msgid "Create Date Display"
+msgstr "Create Date Display"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,help:crm_pipeline_extension.field_crm_lead__date_deadline_revision_date
+msgid "Date and time when Expected Closing was last modified"
+msgstr "Date and time when Expected Closing was last modified"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_lead__date_deadline
+msgid "Expected Closing"
+msgstr "Expected Closing"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_lead__date_deadline_revision_date
+msgid "Expected Closing Revision Date"
+msgstr "Expected Closing Revision Date"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_form_inherit
+msgid "Expected Closing变更历史"
+msgstr "Expected Closing Change History"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,help:crm_pipeline_extension.field_crm_lead__date_deadline
+msgid "Expected closing date. The system will track changes to this date."
+msgstr "Expected closing date. The system will track changes to this date."
+
+#. module: crm_pipeline_extension
+#: model:crm.stage,name:crm_pipeline_extension.crm_stage_overdue
+msgid "Expired Opportunities"
+msgstr "逾期商机"
+
+#. module: crm_pipeline_extension
+#: model:ir.model,name:crm_pipeline_extension.model_crm_lead_lost
+msgid "Get Lost Reason"
+msgstr "Get Lost Reason"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_stage__is_overdue_stage
+msgid "Is Overdue Stage"
+msgstr "Is Overdue Stage"
+
+#. module: crm_pipeline_extension
+#: model:ir.model,name:crm_pipeline_extension.model_crm_lead
+msgid "Lead/Opportunity"
+msgstr "Lead/Opportunity"
+
+#. module: crm_pipeline_extension
+#: model:crm.stage,name:crm_pipeline_extension.crm_stage_lost
+msgid "Lost"
+msgstr "Lost"
+
+#. module: crm_pipeline_extension
+#. odoo-python
+#: code:addons/crm_pipeline_extension/models/crm_lead.py:0
+msgid "Lost Reason"
+msgstr "Lost Reason"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_lead__previous_date_deadline
+msgid "Previous Expected Closing"
+msgstr "Previous Expected Closing"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,help:crm_pipeline_extension.field_crm_lead__previous_date_deadline
+msgid "Previous Expected Closing date, used to track date changes"
+msgstr "Previous Expected Closing date, used to track date changes"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,field_description:crm_pipeline_extension.field_crm_lead__date_deadline_revision_date_display
+msgid "Revision Date Display"
+msgstr "Revision Date Display"
+
+#. module: crm_pipeline_extension
+#: model:crm.lost.reason,name:crm_pipeline_extension.crm_lost_reason_price
+msgid "价格太高"
+msgstr "The price is too high"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_form_inherit
+msgid "关闭信息"
+msgstr "Close Information"
+
+#. module: crm_pipeline_extension
+#: model:crm.lost.reason,name:crm_pipeline_extension.crm_lost_reason_other
+msgid "其他原因"
+msgstr "Other Reasons"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_search_inherit
+msgid "即将过期"
+msgstr "Expiring soon"
+
+#. module: crm_pipeline_extension
+#: model:crm.lost.reason,name:crm_pipeline_extension.crm_lost_reason_no_response
+msgid "客户无响应"
+msgstr "Customer unresponsive"
+
+#. module: crm_pipeline_extension
+#: model:crm.lost.reason,name:crm_pipeline_extension.crm_lost_reason_no_budget
+msgid "客户没有预算"
+msgstr "The customer does not have a budget"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_search_inherit
+msgid "已过期"
+msgstr "Expired"
+
+#. module: crm_pipeline_extension
+#: model:crm.lost.reason,name:crm_pipeline_extension.crm_lost_reason_timing
+msgid "时机不对"
+msgstr "The timing is not right"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_search_inherit
+msgid "显示7天内到期的商机"
+msgstr "Display business opportunities that expire within 7 days"
+
+#. module: crm_pipeline_extension
+#: model_terms:ir.ui.view,arch_db:crm_pipeline_extension.crm_lead_view_search_inherit
+msgid "显示已超过Expected Closing的商机"
+msgstr "Display business opportunities that have exceeded Expected Closing"
+
+#. module: crm_pipeline_extension
+#: model:ir.model.fields,help:crm_pipeline_extension.field_crm_stage__is_overdue_stage
+msgid "标记此阶段为DueDate（过期）阶段"
+msgstr "Mark this stage as DueDate stage"
+
+#. module: crm_pipeline_extension
+#. odoo-python
+#: code:addons/crm_pipeline_extension/wizard/crm_lead_lost.py:0
+msgid "请选择丢单原因后再继续。"
+msgstr "Please select the reason for the lost order before continuing。"
+
+#. module: crm_pipeline_extension
+#: model:crm.lost.reason,name:crm_pipeline_extension.crm_lost_reason_competitor
+msgid "选择了竞争对手"
+msgstr "Selected competitors"

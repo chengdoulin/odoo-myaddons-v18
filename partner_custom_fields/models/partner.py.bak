@@ -1,0 +1,34 @@
+# -*- coding: utf-8 -*-
+from odoo import models, fields, api
+
+
+class ResPartner(models.Model):
+    _inherit = 'res.partner'
+
+    # Business Interest fields
+    pain_points = fields.Char(string='Customer Pain Points', translate=True)
+    pricing_exp = fields.Char(string='Pricing Expectation', translate=True)
+    lead_time_exp = fields.Date(string='Lead Time Expectation')
+    quality_exp = fields.Char(string='Quality Expectation', translate=True)
+    buying_pattern = fields.Char(string='Buying Pattern', translate=True)
+    buying_preference = fields.Char(string='Buying Preference', translate=True)
+    last_mile = fields.Selection([
+        ('need_local_service', 'Need Local service from Barela'),
+        ('need_self_pickup', 'NeedCan import and stock themselves')
+    ], string='Last Mile Delivery')
+    store_facilities = fields.Text(string='What in house facility do they have', translate=True)
+    store_type_trend = fields.Selection([
+        ('drive_through', 'Drive Through'),
+        ('in_line_stores', 'In Line Stores'),
+        ('stand_alone_store', 'Stand AloneStore')
+    ], string='Store Type Trend')
+    decides_spec = fields.Selection([
+        ('hq', 'HQ'),
+        ('franchise', 'Franchisee')
+    ], string='Who decides in specification')
+    approval_process = fields.Text(string='Approval Process(if applicable)', translate=True)
+
+    # Competitor Interest fields
+    competitor_name = fields.Char(string='Competitor Name', translate=True)
+    competitor_backgroud = fields.Char(string='Competitor Background', translate=True)
+    store_visit_date = fields.Date(string='Store Visit Date')

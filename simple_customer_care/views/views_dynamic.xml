@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Dynamic Customer Care Form View with Real-time Stats -->
+    <record id="view_simple_customer_care_form_dynamic" model="ir.ui.view">
+        <field name="name">simple.customer.care.form.dynamic</field>
+        <field name="model">simple.customer.care</field>
+        <field name="arch" type="xml">
+            <form string="Customer Care Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>🎯 客户关怀系统</h1>
+                        <h3>欢迎使用客户关怀管理平台</h3>
+                    </div>
+                    
+                    <!-- Dashboard Cards with Static Data -->
+                    <div class="row mt-4">
+                        <div class="col-md-3">
+                            <div class="card text-center bg-primary text-white">
+                                <div class="card-body">
+                                    <h2>👥</h2>
+                                    <h4><field name="my_customers_count"/></h4>
+                                    <p>我的客户</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center bg-success text-white">
+                                <div class="card-body">
+                                    <h2>🎂</h2>
+                                    <h4><field name="today_birthdays_count"/></h4>
+                                    <p>今日生日</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center bg-warning text-white">
+                                <div class="card-body">
+                                    <h2>📞</h2>
+                                    <h4><field name="pending_followups_count"/></h4>
+                                    <p>待回访客户</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center bg-info text-white">
+                                <div class="card-body">
+                                    <h2>📋</h2>
+                                    <h4><field name="pending_reminders_count"/></h4>
+                                    <p>待处理提醒</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions with Working Buttons -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h3>🚀 快速操作</h3>
+                            <div class="btn-group" role="group">
+                                <button type="object" name="action_view_customers" class="btn btn-primary btn-lg">
+                                    👥 我的客户
+                                </button>
+                                <button type="object" name="action_today_birthdays" class="btn btn-success btn-lg">
+                                    🎂 今日生日
+                                </button>
+                                <button type="object" name="action_pending_followups" class="btn btn-warning btn-lg">
+                                    📞 待回访客户
+                                </button>
+                                <button type="object" name="action_pending_reminders" class="btn btn-info btn-lg">
+                                    📋 待处理提醒
+                                </button>
+                                <button type="object" name="action_create_reminder" class="btn btn-success btn-lg">
+                                    ➕ 创建提醒
+                                </button>
+                                <button type="object" name="action_create_visit_record" class="btn btn-info btn-lg">
+                                    ✍️ 创建访问记录
+                                </button>
+                                <button type="object" name="action_view_visit_records" class="btn btn-secondary btn-lg">
+                                    📋 访问记录
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Info -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="alert alert-info" role="alert">
+                                <h4>💡 功能特色</h4>
+                                <ul>
+                                    <li>✅ 灵活的生日管理（只针对个人客户，支持只填月日）</li>
+                                    <li>✅ 自动生日提醒功能</li>
+                                    <li>✅ 访问记录管理（业务员签到式记录）</li>
+                                    <li>✅ 自动回访计算（基于访问记录 + 回访间隔）</li>
+                                    <li>✅ 业务员客户分配</li>
+                                    <li>✅ 实时数据统计显示</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <group invisible="1">
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Simple Customer Care List View -->
+    <record id="view_simple_customer_care_list" model="ir.ui.view">
+        <field name="name">simple.customer.care.list</field>
+        <field name="model">simple.customer.care</field>
+        <field name="arch" type="xml">
+            <list string="Customer Care">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Simple Customer Care Action -->
+    <record id="action_simple_customer_care" model="ir.actions.act_window">
+        <field name="name">Customer Care</field>
+        <field name="res_model">simple.customer.care</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+    
+    <!-- Default Dashboard Record -->
+    <record id="default_dashboard_record" model="simple.customer.care">
+        <field name="name">Customer Care Dashboard</field>
+        <field name="description">欢迎使用客户关怀系统</field>
+    </record>
+    
+    <!-- Updated Action with Default Record and Dynamic View -->
+    <record id="action_simple_customer_care_dashboard" model="ir.actions.act_window">
+        <field name="name">Customer Care Dashboard</field>
+        <field name="res_model">simple.customer.care</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="res_id" ref="default_dashboard_record"/>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+    
+</odoo>

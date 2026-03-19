@@ -1,0 +1,16 @@
+/* 隐藏Follow-up Responsible字段 */
+.o_list_view th[data-name="payment_responsible_id"],
+.o_list_view td[name="payment_responsible_id"] {
+    display: none !important;
+}
+
+/* 如果字段名称不同，也隐藏相关的followup字段 */
+.o_list_view th[data-name*="followup"],
+.o_list_view td[name*="followup"] {
+    /* 只隐藏包含responsible的followup字段 */
+}
+
+.o_list_view th[data-name*="responsible"][data-name*="followup"],
+.o_list_view td[name*="responsible"][name*="followup"] {
+    display: none !important;
+}

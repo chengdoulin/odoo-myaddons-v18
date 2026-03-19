@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Add menu item under CRM Configuration -->
+        <menuitem id="menu_partner_excel_import_config" 
+                  name="Customer Import" 
+                  parent="crm.crm_menu_config" 
+                  sequence="10" />
+        
+        <!-- Create a new action for Excel Import/Export -->
+        <record id="action_partner_excel_import" model="ir.actions.act_window">
+            <field name="name">Partner Excel Import/Export</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">partner.excel.import</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_export_mode': False}</field>
+        </record>
+        
+        <!-- Create a separate menu item for Export Template -->
+        <record id="action_partner_excel_export" model="ir.actions.act_window">
+            <field name="name">Export Excel Template</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">partner.excel.import</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_export_mode': True}</field>
+        </record>
+        
+        <!-- Create submenu items -->
+        <menuitem id="menu_partner_excel_import_export" 
+                  name="Import Data" 
+                  parent="menu_partner_excel_import_config" 
+                  action="action_partner_excel_import" 
+                  sequence="1" />
+        <menuitem id="menu_partner_excel_export_template" 
+                  name="Export Template" 
+                  parent="menu_partner_excel_import_config" 
+                  action="action_partner_excel_export" 
+                  sequence="2" />
+    </data>
+</odoo>

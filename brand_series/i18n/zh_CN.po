@@ -1,0 +1,391 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* brand_series
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20251204\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-22 07:44+0000\n"
+"PO-Revision-Date: 2026-01-22 15:45+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.8\n"
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+msgid "<span class=\"o_stat_text\">产品</span>"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+msgid "<span class=\"o_stat_text\">系列</span>"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__create_uid
+#: model:ir.model.fields,field_description:brand_series.field_product_series__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__create_date
+#: model:ir.model.fields,field_description:brand_series.field_product_series__create_date
+msgid "Created on"
+msgstr "创建时间"
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__display_name
+#: model:ir.model.fields,field_description:brand_series.field_product_series__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__id
+#: model:ir.model.fields,field_description:brand_series.field_product_series__id
+msgid "ID"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__write_uid
+#: model:ir.model.fields,field_description:brand_series.field_product_series__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__write_date
+#: model:ir.model.fields,field_description:brand_series.field_product_series__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model,name:brand_series.model_product_template
+msgid "Product"
+msgstr "产品"
+
+#. module: brand_series
+#: model:ir.model,name:brand_series.model_product_brand
+msgid "Product Brand"
+msgstr "产品品牌"
+
+#. module: brand_series
+#: model:ir.model,name:brand_series.model_product_series
+msgid "Product Series"
+msgstr "产品系列"
+
+#. module: brand_series
+#. odoo-python
+#: code:addons/brand_series/models/product_series.py:0
+msgid "{} (copy)"
+msgstr ""
+
+#. module: brand_series
+#. odoo-python
+#: code:addons/brand_series/models/product_brand.py:0
+#: code:addons/brand_series/models/product_series.py:0
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__product_ids
+#: model:ir.model.fields,field_description:brand_series.field_product_series__product_ids
+msgid "产品"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_product__brand_id
+#: model:ir.model.fields,help:brand_series.field_product_template__brand_id
+msgid "产品所属的品牌"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_product__series_id
+#: model:ir.model.fields,help:brand_series.field_product_template__series_id
+msgid "产品所属的系列"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__product_count
+#: model:ir.model.fields,field_description:brand_series.field_product_series__product_count
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+msgid "产品数量"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+msgid "例如：BRAND001"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+msgid "例如：SERIES001"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+msgid "分组"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.actions.act_window,help:brand_series.action_product_brand
+msgid "创建新的品牌"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.actions.act_window,help:brand_series.action_product_series
+msgid "创建新的系列"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_brand__active
+msgid "取消勾选将存档该品牌，存档的品牌不会显示在下拉选择中"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_series__active
+msgid "取消勾选将存档该系列，存档的系列不会显示在下拉选择中"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.constraint,message:brand_series.constraint_product_series_name_brand_uniq
+msgid "同一品牌下的系列名称必须唯一！"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+msgid "启用"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+msgid "启用状态"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.actions.act_window,name:brand_series.action_product_brand
+#: model:ir.model.fields,field_description:brand_series.field_product_product__brand_id
+#: model:ir.model.fields,field_description:brand_series.field_product_series__brand_id
+#: model:ir.model.fields,field_description:brand_series.field_product_template__brand_id
+#: model:ir.ui.menu,name:brand_series.menu_product_brand
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_form_inherit_brand
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_list_inherit_brand
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_search_inherit_brand
+msgid "品牌"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_brand__brand_image
+msgid "品牌logo或图片"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__name
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+msgid "品牌名称"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.constraint,message:brand_series.constraint_product_brand_name_uniq
+msgid "品牌名称必须唯一！"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__brand_image
+msgid "品牌图片"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_series__brand_code
+msgid "品牌的编号"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+msgid "品牌的详细描述..."
+msgstr ""
+
+#. module: brand_series
+#: model:ir.ui.menu,name:brand_series.menu_brand_series_root
+msgid "品牌系列"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__code
+#: model:ir.model.fields,field_description:brand_series.field_product_product__brand_code
+#: model:ir.model.fields,field_description:brand_series.field_product_series__brand_code
+#: model:ir.model.fields,field_description:brand_series.field_product_template__brand_code
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_form_inherit_brand
+msgid "品牌编号"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.constraint,message:brand_series.constraint_product_brand_code_uniq
+msgid "品牌编号必须唯一！"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+msgid "存档状态"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+msgid "已启用"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+msgid "已存档"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.actions.act_window,help:brand_series.action_product_brand
+msgid "您可以在这里管理产品的品牌信息，包括品牌编号和名称。"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.actions.act_window,help:brand_series.action_product_series
+msgid "您可以在这里管理产品的系列信息，包括系列编号、名称和所属品牌。"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__description
+#: model:ir.model.fields,field_description:brand_series.field_product_series__description
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+msgid "描述"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+msgid "未启用"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_search
+msgid "未存档"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__active
+#: model:ir.model.fields,field_description:brand_series.field_product_series__active
+msgid "激活"
+msgstr ""
+
+#. module: brand_series
+#. odoo-python
+#: code:addons/brand_series/models/product_brand.py:0
+#: model:ir.actions.act_window,name:brand_series.action_product_series
+#: model:ir.actions.act_window,name:brand_series.action_product_series_from_brand
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__series_ids
+#: model:ir.model.fields,field_description:brand_series.field_product_product__series_id
+#: model:ir.model.fields,field_description:brand_series.field_product_template__series_id
+#: model:ir.ui.menu,name:brand_series.menu_product_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_form_inherit_brand
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_list_inherit_brand
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_search_inherit_brand
+msgid "系列"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_series__name
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+msgid "系列名称"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_series__brand_id
+msgid "系列所属的品牌"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_brand__series_count
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_list
+msgid "系列数量"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_series__name
+msgid "系列的名称"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_product__series_code
+#: model:ir.model.fields,help:brand_series.field_product_series__code
+#: model:ir.model.fields,help:brand_series.field_product_template__series_code
+msgid "系列的唯一编号"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,help:brand_series.field_product_series__description
+msgid "系列的详细描述"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+msgid "系列的详细描述..."
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.fields,field_description:brand_series.field_product_product__series_code
+#: model:ir.model.fields,field_description:brand_series.field_product_series__code
+#: model:ir.model.fields,field_description:brand_series.field_product_template__series_code
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_list
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_search
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_form_inherit_brand
+msgid "系列编号"
+msgstr ""
+
+#. module: brand_series
+#: model:ir.model.constraint,message:brand_series.constraint_product_series_code_uniq
+msgid "系列编号必须唯一！"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_brand_form
+msgid "请输入品牌名称"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_series_form
+msgid "请输入系列名称"
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_form_inherit_brand
+msgid "选择品牌..."
+msgstr ""
+
+#. module: brand_series
+#: model_terms:ir.ui.view,arch_db:brand_series.view_product_template_form_inherit_brand
+msgid "选择系列..."
+msgstr ""

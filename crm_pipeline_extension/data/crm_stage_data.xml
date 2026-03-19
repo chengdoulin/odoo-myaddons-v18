@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Expired Opportunities（过期商机）阶段 -->
+        <record id="crm_stage_overdue" model="crm.stage">
+            <field name="name">Expired Opportunities</field>
+            <field name="sequence">85</field>
+            <field name="fold">False</field>
+            <field name="requirements">已超过预期完成日期</field>
+        </record>
+
+        <!-- Lost（丢单）阶段 -->
+        <record id="crm_stage_lost" model="crm.stage">
+            <field name="name">Lost</field>
+            <field name="sequence">90</field>
+            <field name="fold">True</field>
+            <field name="requirements">已丢失的商机</field>
+        </record>
+
+    </data>
+</odoo>

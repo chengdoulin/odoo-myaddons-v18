@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Series Search View -->
+    <record id="view_product_series_search" model="ir.ui.view">
+        <field name="name">product.series.search</field>
+        <field name="model">product.series</field>
+        <field name="arch" type="xml">
+            <search string="系列">
+                <field name="name" string="系列名称"/>
+                <field name="code" string="系列编号"/>
+                <field name="brand_id" string="品牌"/>
+                <field name="brand_code" string="品牌编号"/>
+                <filter string="未启用" name="active" domain="[('active', '=', False)]"/>
+                <filter string="已启用" name="inactive" domain="[('active', '=', True)]"/>
+                <separator/>
+                <group expand="0" string="分组">
+                    <filter string="品牌" name="group_brand" context="{'group_by': 'brand_id'}"/>
+                    <filter string="启用状态" name="group_active" context="{'group_by': 'active'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Series List View -->
+    <record id="view_product_series_list" model="ir.ui.view">
+        <field name="name">product.series.list</field>
+        <field name="model">product.series</field>
+        <field name="arch" type="xml">
+            <list string="系列" decoration-muted="active == True">
+                <field name="code" string="系列编号"/>
+                <field name="name" string="系列名称"/>
+                <field name="brand_code" string="品牌编号" optional="show"/>
+                <field name="brand_id" string="品牌"/>
+                <field name="product_count" string="产品数量" optional="show"/>
+                <field name="active" string="启用" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Series Form View -->
+    <record id="view_product_series_form" model="ir.ui.view">
+        <field name="name">product.series.form</field>
+        <field name="model">product.series</field>
+        <field name="arch" type="xml">
+            <form string="系列">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_products" 
+                                type="object" 
+                                class="oe_stat_button" 
+                                icon="fa-cubes">
+                            <div class="o_stat_info">
+                                <field name="product_count" class="o_stat_value"/>
+                                <span class="o_stat_text">产品</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="已启用" bg_color="bg-success" invisible="not active"/>
+                    <group>
+                        <group>
+                            <field name="code" string="系列编号" placeholder="例如：SERIES001"/>
+                            <field name="name" string="系列名称" placeholder="请输入系列名称"/>
+                        </group>
+                        <group>
+                            <field name="brand_id" string="品牌" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="brand_code" string="品牌编号" readonly="1"/>
+                            <field name="active" string="启用"/>
+                        </group>
+                    </group>
+                    <group string="描述">
+                        <field name="description" string="描述" nolabel="1" placeholder="系列的详细描述..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Series Action -->
+    <record id="action_product_series" model="ir.actions.act_window">
+        <field name="name">系列</field>
+        <field name="res_model">product.series</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_product_series_search"/>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                创建新的系列
+            </p><p>
+                您可以在这里管理产品的系列信息，包括系列编号、名称和所属品牌。
+            </p>
+        </field>
+    </record>
+
+    <!-- Series Action for Brand -->
+    <record id="action_product_series_from_brand" model="ir.actions.act_window">
+        <field name="name">系列</field>
+        <field name="res_model">product.series</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('brand_id', '=', active_id)]</field>
+        <field name="context">{'default_brand_id': active_id, 'active_test': False}</field>
+    </record>
+</odoo>

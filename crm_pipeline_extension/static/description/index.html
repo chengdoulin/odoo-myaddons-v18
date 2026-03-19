@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>CRM Pipeline Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #875a7b;
+            border-bottom: 2px solid #875a7b;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #875a7b;
+            margin-top: 30px;
+        }
+        .feature {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #875a7b;
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #875a7b;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #875a7b;
+            color: white;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CRM Pipeline Extension</h1>
+    
+    <p>
+        <span class="badge">Odoo 18</span>
+        <span class="badge">CRM</span>
+        <span class="badge">Pipeline</span>
+    </p>
+
+    <p>
+        增强CRM Pipeline的阶段管理和日期跟踪功能，提供Lost阶段管理、DueDate自动归类、日期变更历史记录等功能。
+    </p>
+
+    <h2>主要功能</h2>
+
+    <div class="feature">
+        <h3>🔴 Lost阶段管理</h3>
+        <ul>
+            <li>点击Lost按钮时强制填写丢单原因</li>
+            <li>自动归类到Lost阶段</li>
+            <li>预设常见丢单原因</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h3>⏰ DueDate阶段管理</h3>
+        <ul>
+            <li>自动检测过期商机</li>
+            <li>自动移动到DueDate (Overdue)阶段</li>
+            <li>显示过期天数提醒</li>
+            <li>定时任务自动更新</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h3>📅 Due Date字段</h3>
+        <ul>
+            <li>必填字段，确保每个商机都有截止日期</li>
+            <li>自动记录日期变更历史</li>
+            <li>保存上次日期和修订时间</li>
+            <li>自动计算过期状态和天数</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h3>📊 Pipeline卡片视图增强</h3>
+        <ul>
+            <li>显示创建日期</li>
+            <li>显示Expected Closing日期</li>
+            <li>显示Due Date（过期时红色标记）</li>
+            <li>显示最后修订日期</li>
+            <li>过期商机显示过期天数徽章</li>
+        </ul>
+    </div>
+
+    <div class="feature">
+        <h3>🔍 筛选器增强</h3>
+        <ul>
+            <li>已过期：快速查看所有过期商机</li>
+            <li>即将过期：显示7天内到期的商机</li>
+            <li>按Due Date分组</li>
+        </ul>
+    </div>
+
+    <h2>使用场景</h2>
+    <ul>
+        <li>销售团队需要严格跟踪商机的截止日期</li>
+        <li>管理层需要了解丢单原因进行分析</li>
+        <li>需要自动识别和管理过期商机</li>
+        <li>需要记录和审计日期变更历史</li>
+    </ul>
+
+    <h2>安装后配置</h2>
+    <ol>
+        <li>安装模块后，系统会自动创建Lost和DueDate阶段</li>
+        <li>可以在CRM → 配置 → Lost Reasons中管理丢单原因</li>
+        <li>所有现有商机需要手动设置Due Date</li>
+        <li>新建商机时Due Date为必填字段</li>
+    </ol>
+
+    <h2>技术信息</h2>
+    <ul>
+        <li><strong>版本：</strong>18.0.1.0.0</li>
+        <li><strong>依赖：</strong>crm</li>
+        <li><strong>许可证：</strong>LGPL-3</li>
+    </ul>
+
+</body>
+</html>

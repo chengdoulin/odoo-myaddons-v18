@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- 简化权限配置：所有用户都可以访问应用，但只能看到自己的数据 -->
+        
+        <!-- 提醒记录访问规则：用户只能访问自己的提醒 -->
+        <record id="simple_customer_care_reminder_user_rule" model="ir.rule">
+            <field name="name">Simple Customer Care Reminder: User Own Data Only</field>
+            <field name="model_id" ref="model_simple_customer_care_reminder"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <!-- 访问记录访问规则：用户只能访问自己的访问记录 -->
+        <record id="simple_customer_visit_record_user_rule" model="ir.rule">
+            <field name="name">Simple Customer Visit Record: User Own Data Only</field>
+            <field name="model_id" ref="model_simple_customer_visit_record"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+    </data>
+</odoo>
