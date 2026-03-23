@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend Company Form View to Add CRM Sync Configuration -->
+    <record id="view_company_form_crm_sync" model="ir.ui.view">
+        <field name="name">res.company.form.crm.sync</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="CRM Sync" name="crm_sync">
+                    <group string="同步账号配置">
+                        <field name="crm_sync_bot_user_id"/>
+                    </group>
+                    <group>
+                        <div class="alert alert-info" role="alert">
+                            <p><strong>使用说明：</strong></p>
+                            <ul>
+                                <li>为本公司指定一个 CRM Sync Bot 用户</li>
+                                <li>确保该用户的"允许的公司"仅包含本公司</li>
+                                <li>在 Spoke 端同步配置中填写该用户的登录名和 API Key</li>
+                                <li>并填写本公司在 Hub 端的公司 ID（打开公司记录，URL 末尾的数字即为 ID）</li>
+                                <li>这样 Spoke 端就只会拉取本公司的正式合作客户</li>
+                            </ul>
+                        </div>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+</odoo>

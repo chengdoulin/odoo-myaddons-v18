@@ -7,7 +7,7 @@
     "author": "Open Source Integrators, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/partner-contact",
     "category": "Sales/CRM",
-    "version": "18.0.1.6.7",
+    "version": "18.0.1.6.9",
     "license": "AGPL-3",
     "depends": ["contacts", "sale", "purchase", "stock", "account", "crm"],
     "data": [

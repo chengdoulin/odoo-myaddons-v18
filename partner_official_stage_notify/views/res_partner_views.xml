@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Extend Partner Form View to Add Official Cooperation Button and Status -->
+    <record id="view_partner_form_official_cooperation" model="ir.ui.view">
+        <field name="name">res.partner.form.official.cooperation</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Add status badge after name -->
+            <field name="name" position="after">
+                <div class="oe_title" invisible="not is_official_cooperation">
+                    <span class="badge badge-success">正式合作</span>
+                </div>
+            </field>
+            
+            <!-- Add button after name field -->
+            <field name="name" position="after">
+                <button name="action_set_official_cooperation" 
+                        string="设为正式合作" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="is_official_cooperation"
+                        help="点击此按钮将客户设置为正式合作状态"/>
+            </field>
+            
+            <!-- Add hidden fields for logic -->
+            <field name="category_id" position="after">
+                <field name="is_official_cooperation" invisible="1"/>
+                <field name="is_official_notification_sent" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Extend Partner List View to Add Cooperation Stage Column -->
+    <record id="view_partner_tree_cooperation_stage" model="ir.ui.view">
+        <field name="name">res.partner.tree.cooperation.stage</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="complete_name" position="after">
+                <field name="cooperation_stage" string="合作阶段" optional="show"/>
+            </field>
+        </field>
+    </record>
+    
+</odoo>

@@ -42,15 +42,17 @@ class ResPartner(models.Model):
         help='Follow-up interval in days, used to automatically calculate next follow-up date'
     )
     
-    # 负责CRM团队 - 支持多个团队
-    team_ids = fields.Many2many(
+    # 客户关怀团队 - 只读，由 customer_access_control 的 team_ids 自动同步写入此关系表
+    # 字段名用 care_team_ids 避免与 customer_access_control 的 team_ids 冲突
+    # 数据存储在 simple_customer_care_partner_team_rel，供 all_clients_list 模块使用
+    care_team_ids = fields.Many2many(
         comodel_name='crm.team',
         relation='simple_customer_care_partner_team_rel',
         column1='partner_id',
         column2='team_id',
         string='Authorized CRM Teams',
-        tracking=True,
-        help='CRM teams responsible for this customer, multiple teams can be selected'
+        readonly=True,
+        help='Auto-synced from Authorized Sales Teams in Sales & Purchase tab. Read-only.'
     )
     
     # 客户关怀附件

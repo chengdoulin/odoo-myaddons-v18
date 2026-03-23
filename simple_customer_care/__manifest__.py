@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Simple Customer Care',
-    'version': '18.0.1.4.0',
+    'version': '18.0.1.5.0',
     'category': 'Customer Relationship Management',
     'summary': 'Simple Customer Care Application',
     'description': """
@@ -28,6 +28,7 @@ Changelog
         'base',
         'contacts',
         'crm',
+        'customer_access_control',
     ],
     'data': [
         'security/security.xml',

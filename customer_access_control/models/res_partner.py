@@ -76,32 +76,90 @@ class ResPartner(models.Model):
         业务员可以自由选择任何团队来分配客户访问权限
         """
         return []
+
+    def _table_exists(self, table_name):
+        """检查数据库表是否存在"""
+        self.env.cr.execute(
+            "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = %s)",
+            (table_name,)
+        )
+        return self.env.cr.fetchone()[0]
+
+    def _sync_care_team_rel(self, partner_id, team_ids_list):
+        """同步到 simple_customer_care_partner_team_rel 表（如果存在）"""
+        if not self._table_exists('simple_customer_care_partner_team_rel'):
+            return
+        self.env.cr.execute(
+            "DELETE FROM simple_customer_care_partner_team_rel WHERE partner_id = %s",
+            (partner_id,)
+        )
+        if team_ids_list:
+            self.env.cr.executemany(
+                "INSERT INTO simple_customer_care_partner_team_rel (partner_id, team_id) "
+                "VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                [(partner_id, tid) for tid in team_ids_list]
+            )
     
     @api.model_create_multi
     def create(self, vals_list):
         """创建联系人时的处理（支持批量创建）"""
         ctx = self.env.context
-        
+
         for vals in vals_list:
             is_child_or_address = False
-            
+
             if vals.get('parent_id'):
                 is_child_or_address = True
             if ctx.get('default_parent_id'):
                 is_child_or_address = True
-            
+
             partner_type = vals.get('type', ctx.get('default_type', ''))
             if partner_type in ['contact', 'invoice', 'delivery', 'other']:
                 is_child_or_address = True
-            
-            if is_child_or_address and 'is_restricted' not in vals:
-                vals['is_restricted'] = False
+
+            if is_child_or_address:
+                # 子级联系人：继承父级的 team_ids，不单独设置 is_restricted
+                if 'is_restricted' not in vals:
+                    vals['is_restricted'] = False
+                parent_id = vals.get('parent_id') or ctx.get('default_parent_id')
+                if parent_id and 'team_ids' not in vals:
+                    parent = self.env['res.partner'].browse(parent_id)
+                    if parent.team_ids:
+                        vals['team_ids'] = [(6, 0, parent.team_ids.ids)]
             elif 'is_restricted' not in vals:
                 if self._get_default_is_restricted():
                     vals['is_restricted'] = True
-        
-        return super(ResPartner, self).create(vals_list)
+
+        partners = super(ResPartner, self).create(vals_list)
+
+        # 创建后同步 team_ids 到 simple_customer_care_partner_team_rel（如果该表存在）
+        for partner in partners:
+            if partner.team_ids:
+                self._sync_care_team_rel(partner.id, partner.team_ids.ids)
+
+        return partners
     
     def write(self, vals):
-        """更新联系人时的处理"""
-        return super(ResPartner, self).write(vals)
+        """更新联系人时的处理：当 team_ids 变化时，同步到子级联系人及 simple_customer_care 的关系表"""
+        result = super(ResPartner, self).write(vals)
+
+        # 跳过递归同步（子级联系人触发的 write 不再往下传播）
+        if self.env.context.get('skip_team_sync'):
+            return result
+
+        if 'team_ids' in vals:
+            for partner in self:
+                team_ids_list = partner.team_ids.ids
+
+                # 1. 同步到 simple_customer_care_partner_team_rel（供 all_clients_list 使用）
+                self._sync_care_team_rel(partner.id, team_ids_list)
+
+                # 2. 同步到子级联系人，让子级跟随父级的 team_ids
+                if partner.child_ids:
+                    partner.child_ids.with_context(skip_team_sync=True).write({
+                        'team_ids': [(6, 0, team_ids_list)]
+                    })
+                    for child in partner.child_ids:
+                        self._sync_care_team_rel(child.id, team_ids_list)
+
+        return result

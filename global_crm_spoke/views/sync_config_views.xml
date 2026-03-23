@@ -40,134 +40,39 @@
                             <field name="api_key"/>
                         </group>
                         <group string="Synchronization Settings">
+                            <field name="hub_company_id"
+                                   placeholder="0 = 同步所有可访问公司，填入 Hub 端公司 ID 则只同步该公司"/>
                             <field name="sync_interval"/>
                             <field name="last_sync_date" readonly="1"/>
-                            <field name="force_full_sync" 
-                                   help="Check this to sync all matching records, ignoring last sync date. Will be automatically unchecked after sync."/>
                         </group>
                     </group>
-                    
+                    <group string="Status Information" invisible="not last_error_message">
+                        <field name="last_error_date" readonly="1"/>
+                        <field name="last_error_message" readonly="1" widget="text"/>
+                    </group>
                     <notebook>
-                        <!-- Sync Filter Tab (Phase 2) -->
-                        <page string="Sync Filter" name="sync_filter">
-                            <group>
-                                <group string="Filter Configuration">
-                                    <field name="sync_filter_domain" widget="domain" 
-                                           options="{'model': 'res.partner', 'in_dialog': True}"
-                                           placeholder="[('customer_rank', '>', 0)]"/>
-                                </group>
-                            </group>
-                            <group>
-                                <group string="Filter Preview">
-                                    <div class="alert alert-info" role="alert">
-                                        <strong>Current Filter:</strong><br/>
-                                        <field name="sync_filter_display" readonly="1" nolabel="1"/>
-                                    </div>
-                                </group>
-                            </group>
-                            <group string="Quick Filter Presets">
-                                <div class="oe_button_box">
-                                    <button name="action_set_filter_confirmed_customers" 
-                                            string="Confirmed Customers Only" 
-                                            type="object" 
-                                            class="btn-primary"/>
-                                    <button name="action_set_filter_by_stage" 
-                                            string="Filter by Stage" 
-                                            type="object" 
-                                            class="btn-primary"/>
-                                    <button name="action_set_filter_by_team" 
-                                            string="Filter by Team" 
-                                            type="object" 
-                                            class="btn-primary"/>
-                                    <button name="action_set_filter_by_brand" 
-                                            string="Filter by Brand" 
-                                            type="object" 
-                                            class="btn-primary"/>
-                                </div>
-                            </group>
-                            <group string="Filter Examples">
-                                <div class="alert alert-secondary" role="alert">
-                                    <p><strong>Common Filter Patterns:</strong></p>
-                                    <ul>
-                                        <li><code>[('customer_rank', '>', 0)]</code> - Only customers</li>
-                                        <li><code>[('stage_id', '!=', False)]</code> - Partners with stage</li>
-                                        <li><code>[('x_brand_id', '=', 1)]</code> - Specific brand</li>
-                                        <li><code>['&amp;', ('customer_rank', '>', 0), ('state', '=', 'confirmed')]</code> - Multiple conditions (AND)</li>
-                                        <li><code>['|', ('phone', '!=', False), ('email', '!=', False)]</code> - Multiple conditions (OR)</li>
-                                    </ul>
-                                </div>
-                            </group>
-                        </page>
-                        
-                        <!-- Field Selection Tab -->
-                        <page string="Field Selection" name="field_selection">
-                            <group string="Field Mapping Configuration">
-                                <field name="use_default_fields"/>
-                            </group>
-                            
-                            <group string="Quick Field Selection" invisible="use_default_fields">
-                                <div class="oe_button_box">
-                                    <button name="action_select_basic_fields" 
-                                            string="Basic Fields" 
-                                            type="object" 
-                                            class="btn-primary"
-                                            help="Select core Odoo fields (name, email, phone, address, etc.)"/>
-                                    <button name="action_select_access_control_fields" 
-                                            string="+ Access Control" 
-                                            type="object" 
-                                            class="btn-secondary"
-                                            help="Add customer access control fields"/>
-                                    <button name="action_select_stage_fields" 
-                                            string="+ Stage" 
-                                            type="object" 
-                                            class="btn-secondary"
-                                            help="Add partner stage fields"/>
-                                    <button name="action_select_validation_fields" 
-                                            string="+ Validation" 
-                                            type="object" 
-                                            class="btn-secondary"
-                                            help="Add tier validation fields"/>
-                                    <button name="action_select_brand_fields" 
-                                            string="+ Brand" 
-                                            type="object" 
-                                            class="btn-secondary"
-                                            help="Add brand &amp; series fields"/>
-                                    <button name="action_select_all_fields" 
-                                            string="Select All" 
-                                            type="object" 
-                                            class="btn-warning"
-                                            help="Select all available fields"/>
-                                </div>
-                            </group>
-                            
-                            <group string="Selected Fields" invisible="use_default_fields">
-                                <field name="sync_field_ids" widget="many2many_tags" 
-                                       nolabel="1"
-                                       context="{'tree_view_ref': 'global_crm_spoke.view_sync_field_selection_tree'}"
-                                       options="{'no_create': True, 'no_open': True}"/>
-                            </group>
-                            
-                            <group string="Default Fields" invisible="not use_default_fields">
-                                <div class="alert alert-info" role="alert">
-                                    <p><strong>Default Fields Include:</strong></p>
-                                    <ul>
-                                        <li><strong>Basic:</strong> name, vat, phone, email, mobile, street, city, zip, country, state, website, comment</li>
-                                        <li><strong>Customer Access Control:</strong> x_access_restricted, x_authorized_team_ids</li>
-                                        <li><strong>Partner Stage:</strong> stage_id</li>
-                                        <li><strong>Tier Validation:</strong> validated, review_ids, reviewer_ids, validated_date</li>
-                                        <li><strong>Brand Series:</strong> x_brand_id, x_series_id</li>
-                                    </ul>
-                                    <p><em>Base filter: Only syncs confirmed customers (state='confirmed' AND customer_rank>0)</em></p>
-                                </div>
-                            </group>
-                        </page>
-                        
-                        <!-- Status & Logs Tab -->
-                        <page string="Status &amp; Logs" name="status_logs" invisible="not last_error_message">
-                            <group string="Error Information">
-                                <field name="last_error_date" readonly="1"/>
-                                <field name="last_error_message" readonly="1" widget="text"/>
-                            </group>
+                        <page string="Field Name Mapping" name="field_mapping">
+                            <div style="margin-bottom:8px;">
+                                <button name="action_auto_generate_mappings"
+                                        string="Auto Generate from Hub"
+                                        type="object"
+                                        class="btn btn-secondary"
+                                        invisible="not id or status != 'connected'"
+                                        help="Connect to Hub and auto-create mapping entries for all supported models. Existing entries are not overwritten."/>
+                                <span class="text-muted" style="margin-left:12px;">
+                                    点击后自动从 Hub 拉取所有记录并生成映射（Hub Name = Spoke Name）。如两端名称不同，手工修改 Spoke Name 即可。
+                                </span>
+                            </div>
+                            <field name="mapping_ids" nolabel="1">
+                                <list editable="bottom" decoration-muted="not active" decoration-warning="not is_name_match and active">
+                                    <field name="model_name"/>
+                                    <field name="hub_name" placeholder="Hub 端名称（完全一致）"/>
+                                    <field name="spoke_name" placeholder="Spoke 端对应名称"/>
+                                    <field name="is_name_match" widget="boolean" readonly="1" optional="show"/>
+                                    <field name="active" widget="boolean_toggle" optional="show"/>
+                                    <field name="notes" optional="hide"/>
+                                </list>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>
@@ -189,50 +94,6 @@
                 <field name="last_sync_date"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
-        </field>
-    </record>
-    
-    <!-- Field Selection Tree View (for better field selection) -->
-    <record id="view_sync_field_selection_tree" model="ir.ui.view">
-        <field name="name">ir.model.fields.sync.selection.tree</field>
-        <field name="model">ir.model.fields</field>
-        <field name="arch" type="xml">
-            <list string="Select Fields to Sync">
-                <field name="name"/>
-                <field name="field_description"/>
-                <field name="ttype"/>
-                <field name="model_id"/>
-            </list>
-        </field>
-    </record>
-    
-    <!-- Field Selection Search View (with module grouping) -->
-    <record id="view_sync_field_selection_search" model="ir.ui.view">
-        <field name="name">ir.model.fields.sync.selection.search</field>
-        <field name="model">ir.model.fields</field>
-        <field name="arch" type="xml">
-            <search string="Search Fields">
-                <field name="name"/>
-                <field name="field_description"/>
-                <field name="model_id"/>
-                <filter string="Basic Fields" name="basic" 
-                        domain="[('name', 'in', ['name', 'vat', 'phone', 'email', 'street', 'city', 'country_id'])]"/>
-                <filter string="Customer Access Control" name="access_control" 
-                        domain="[('name', 'in', ['x_access_restricted', 'x_authorized_team_ids'])]"/>
-                <filter string="Partner Stage" name="stage" 
-                        domain="[('name', '=', 'stage_id')]"/>
-                <filter string="Tier Validation" name="validation" 
-                        domain="[('name', 'in', ['validated', 'review_ids', 'reviewer_ids', 'validated_date'])]"/>
-                <filter string="Brand Series" name="brand" 
-                        domain="[('name', 'in', ['x_brand_id', 'x_series_id'])]"/>
-                <separator/>
-                <filter string="Char Fields" name="char" domain="[('ttype', '=', 'char')]"/>
-                <filter string="Many2one Fields" name="many2one" domain="[('ttype', '=', 'many2one')]"/>
-                <filter string="Many2many Fields" name="many2many" domain="[('ttype', '=', 'many2many')]"/>
-                <group expand="0" string="Group By">
-                    <filter string="Field Type" name="group_type" context="{'group_by': 'ttype'}"/>
-                </group>
-            </search>
         </field>
     </record>
     

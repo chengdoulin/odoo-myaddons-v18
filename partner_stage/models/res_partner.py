@@ -1,9 +1,9 @@
 # Copyright 2021 Open Source Integrators
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+import re
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
-from lxml import etree
 
 
 class Partner(models.Model):
@@ -428,50 +428,45 @@ class Partner(models.Model):
     @api.model
     def get_view(self, view_id=None, view_type='form', **options):
         """
-        Override to add visual markers for stage required fields
+        Override to add visual markers for stage required fields.
+        Uses string replacement instead of etree to avoid breaking view label rendering.
         """
         result = super().get_view(view_id, view_type, **options)
-        
-        # Only modify form view
+
         if view_type != 'form':
             return result
-        
-        # Get all required fields configuration
+
         required_fields = self.env['partner.required.field'].search([('active', '=', True)])
         if not required_fields:
             return result
-        
-        # Parse the view architecture
-        try:
-            doc = etree.XML(result['arch'])
-            
-            # Add CSS class and placeholder for each required field
-            for req_field in required_fields:
-                field_name = req_field.field_name
-                
-                # Find all field elements with this name
-                for field_elem in doc.xpath(f"//field[@name='{field_name}']"):
-                    # Add a special class for styling
-                    current_class = field_elem.get('class', '')
-                    if 'o_partner_stage_required_field' not in current_class:
-                        field_elem.set('class', f"{current_class} o_partner_stage_required_field".strip())
-                    
-                    # Add placeholder hint
-                    current_placeholder = field_elem.get('placeholder', '')
-                    if not current_placeholder:
-                        field_elem.set('placeholder', f"⚠ Mandatory field for approval stage")
-            
-            # Convert back to string
-            result['arch'] = etree.tostring(doc, encoding='unicode')
-        except Exception as e:
-            # If anything goes wrong, return original view
-            pass
-        
 
-        
+        arch = result['arch']
+        marker = 'o_partner_stage_required_field'
+        placeholder_text = '⚠ Mandatory field for approval stage'
+
+        for req_field in required_fields:
+            field_name = req_field.field_name
+
+            def add_attrs(m, fn=field_name):
+                tag_body = m.group(1)
+                closing = m.group(2)
+                if marker not in tag_body:
+                    if 'class="' in tag_body:
+                        tag_body = re.sub(r'class="([^"]*)"', rf'class="\1 {marker}"', tag_body, count=1)
+                    else:
+                        tag_body += f' class="{marker}"'
+                if 'placeholder=' not in tag_body:
+                    tag_body += f' placeholder="{placeholder_text}"'
+                return tag_body + closing
+
+            pattern = rf'(<field\s+name="{re.escape(field_name)}"[^>]*?)(/?>)'
+            arch = re.sub(pattern, add_attrs, arch)
+
+        result['arch'] = arch
+
         # Validate company contacts must have child contacts
         if not self.env.context.get('skip_child_contact_check'):
             for partner in self:
                 partner._check_company_has_child_contacts()
-        
+
         return result

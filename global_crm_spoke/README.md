@@ -1,439 +1,203 @@
-# Global CRM Spoke Module
+# Global CRM Spoke
 
-## Overview
+版本：18.0.2.4.0 | 作者：sander lin | 许可证：LGPL-3
 
-The Global CRM Spoke module is the branch office component of a Hub-and-Spoke global CRM synchronization system. This module should be installed on branch office servers to pull approved customer data from the central hub server.
+---
 
-## Architecture
+## 概述
+
+Hub-and-Spoke 全球 CRM 数据同步系统的**分支端模块**，安装在各分支机构的 Odoo 服务器上。通过 XML-RPC 定期从 Hub 服务器拉取"正式合作"客户数据，自动创建或更新本地客户记录。
+
+---
+
+## 系统架构
 
 ```
-┌─────────────────────────────────────┐
-│   Central Hub Server (HK/SG)        │
-│   - global_crm_hub Module           │
-│   - Approved Customer Data          │
-└─────────────────┬───────────────────┘
-                  │
-           HTTPS  │  XML-RPC
-                  │
-    ┌─────────────▼─────────────┐
-    │  Spoke Server (Branch)    │
-    │  ┌─────────────────────┐  │
-    │  │ global_crm_spoke    │  │
-    │  │ - Sync Config       │  │
-    │  │ - XML-RPC Client    │  │
-    │  │ - Deduplication     │  │
-    │  │ - Field Locking     │  │
-    │  └─────────────────────┘  │
-    └───────────────────────────┘
+Hub 服务器（总部）
+└── global_crm_hub
+    ├── crm_sync_bot 用户（只读）
+    └── Record Rule：仅正式合作客户可见
+              │
+              │  XML-RPC over HTTPS（单向，Hub → Spoke）
+              ▼
+Spoke 服务器（分支机构）
+└── global_crm_spoke
+    ├── sync.central.config   同步配置
+    ├── sync.field.mapping    字段名称映射表
+    └── sync.log              同步日志
 ```
 
-## Features
+---
 
-### 1. Sync Configuration Model
-- Store hub server connection parameters
-- Test connection before synchronization
-- Manual and automatic sync triggers
-- Status tracking and error reporting
-- **Configurable sync filters** (Phase 2)
-- **Module-grouped field selection** (Phase 3)
+## 功能说明
 
-### 2. XML-RPC Client
-- Secure HTTPS communication
-- 30-second connection timeout
-- 60-second query timeout
-- Retry mechanism with exponential backoff (3 attempts: 5s, 10s, 20s)
+### 1. 同步配置（sync.central.config）
+- 存储 Hub 服务器连接参数（URL、数据库名、用户名、API Key）
+- 支持手动触发同步（Sync Now）和定时自动同步（每小时）
+- `hub_company_id`：指定从 Hub 端哪家公司拉取数据，填 0 则同步所有可访问公司
+- 连接状态实时显示（Draft / Connected / Error）
 
-### 3. Intelligent Deduplication (Enhanced in Phase 1)
-- **5-Level Waterfall Matching Strategy**:
-  1. **x_hub_id** (most reliable - unique identifier)
-  2. **VAT** (tax number)
-  3. **Email** address
-  4. **Reference** code
-  5. **Name + Phone** combination
-- **Automatic x_hub_id backfill** when matching by other fields
-- **Multiple match handling** with warnings
-- **Detailed match logging** showing which strategy was used
+### 2. 同步字段范围
 
-### 4. Incremental Synchronization
-- Only sync partners modified since last sync
-- Pagination (100 records per request)
-- Efficient for large datasets
-- **Per-record timestamps** (x_last_sync_date) - Phase 1
+#### 公司类型客户
+| 字段 | 说明 |
+|------|------|
+| `name` | 客户名称 |
+| `is_company` | 是否公司类型 |
+| `vat` | 税号 |
+| `phone` / `email` / `mobile` | 联系方式 |
+| `street` / `street2` / `city` / `zip` | 地址 |
+| `country_id` / `state_id` | 国家/省份 |
+| `website` | 网站 |
+| `industry_id` | 行业 |
+| `company_id` | 所属 Odoo 公司（多公司归属） |
+| `is_official_cooperation` | 正式合作标记 |
+| `is_customer` | 是客户（partner_stage 模块字段） |
+| `is_restricted` | 限制访问（customer_access_control 模块字段） |
+| `team_ids` | 授权销售团队（Many2many） |
+| `vertical_ids` | Vertical（Many2many） |
+| `existingbrand_ids` | 现有品牌服务（Many2many） |
+| `email2` / `registered_address` / `business_registration_no` | 自定义字段（可选） |
+| `port_of_discharge` / `open_for_business` | 自定义字段（可选） |
 
-### 5. Configurable Sync Filters (Phase 2)
-- **Domain-based filtering** with visual editor
-- **Quick filter presets**: Confirmed Customers, By Stage, By Team, By Brand
-- **Safe domain parsing** with validation
-- **Human-readable filter descriptions**
-- **Filter examples** and help text
+#### 子级联系人
+| 字段 | 说明 |
+|------|------|
+| `name` | 联系人姓名 |
+| `title` | 称谓 |
+| `function` | 工作职位 |
+| `department_id` | 部门（Many2one，通过映射表解析） |
+| `email` / `phone` / `mobile` | 联系方式 |
+| `website` | Social Media Link |
+| `comment` | 备注 |
 
-### 6. Two-Stage Synchronization (Phase 3)
-- **Stage 1**: Sync parent partners (companies) first
-- **Stage 2**: Sync child contacts with proper parent mapping
-- **Smart parent_id handling**: Automatic hub-to-spoke ID conversion
-- **Comprehensive logging**: Separate logs for parents and children
+### 3. 动态字段检测
+所有可选字段在 fetch 前通过 `fields_get` 检查 Hub 端是否存在，避免因字段缺失导致整批同步失败。`is_customer`、`is_restricted`、`team_ids` 等模块扩展字段均采用此机制。
 
-### 7. Field Locking
-- Synchronized partners marked with `x_source='central_hub'`
-- Key fields made readonly: name, vat, phone, email, x_review_status
-- Prevents local modifications to hub-managed data
+### 4. 客户匹配策略（去重）
+优先级从高到低：
+1. `x_hub_id`：首次同步后最可靠，避免重复创建
+2. `vat`：税号唯一匹配
+3. `name + phone`：兜底匹配
 
-### 8. Error Handling
-- Connection retry with exponential backoff
-- Single record failures don't stop batch processing
-- Abort if >50% of records fail
-- **Categorized error types**: TIMEOUT, PERMISSION, AUTH, GENERAL (Phase 4)
-- Detailed error logging
+### 5. 字段名称映射表（sync.field.mapping）
+用于处理 Hub 和 Spoke 两端 Many2many / Many2one 字段的记录名称不一致问题。
 
-### 9. Scheduled Synchronization
-- Automatic sync via cron job (default: hourly)
-- Only active configurations are synchronized
-- Configurable sync interval per configuration
+支持的模型：
+- `crm.team`：授权销售团队
+- `vertical.option`：Vertical
+- `product.brand`：现有品牌服务
+- `partner.department`：部门（子级联系人）
 
-### 10. Performance Optimization (Phase 2)
-- **4 database indexes** for fast queries:
-  - `res_partner_x_hub_id_idx`
-  - `res_partner_x_source_idx`
-  - `res_partner_x_last_sync_date_idx`
-  - `res_partner_parent_source_idx`
-- Query performance improved by 50-80%
+操作方式：
+- 点击 **Auto Generate from Hub** 按钮，自动从 Hub 拉取所有记录生成映射（默认 Hub Name = Spoke Name）
+- 如两端名称不同，手工修改 Spoke Name 即可
+- 名称不一致的行橙色高亮提示
+- 可通过 `active` 字段停用某条映射而不删除
 
-## Installation
+### 6. 同步日志（sync.log）
+每次同步自动记录每条客户的操作结果：
+- 同步时间、配置名称
+- 客户名称、Hub Partner ID
+- 操作类型：新建（绿）/ 更新（蓝）/ 错误（红）
+- 所属公司
+- 错误信息（如有）
 
-### Prerequisites
+菜单位置：**CRM → 配置 → CRM Sync → Sync Log**
 
-1. **Odoo 18 Community Edition** installed and running
-2. **partner_custom_fields** module installed
-3. **Network access** to hub server via HTTPS
-4. **Hub server credentials** (URL, database name, username, API key)
+### 7. 多公司支持
+`company_id` 字段按公司名称匹配：Hub 端公司名称与 Spoke 端本地公司名称一致时自动对应。
 
-### Installation Steps
+---
 
-1. Copy the `global_crm_spoke` folder to your Odoo addons directory:
-   ```bash
-   cp -r global_crm_spoke /path/to/odoo/addons/
-   ```
+## 依赖模块
 
-2. Update the addons list:
-   ```bash
-   odoo-bin -c /path/to/odoo.conf -u all --stop-after-init
-   ```
+| 模块 | 说明 |
+|------|------|
+| `base` | Odoo 基础 |
+| `crm` | CRM 模块（提供 crm.team） |
 
-3. Install the module via Odoo UI:
-   - Go to **Apps**
-   - Remove the "Apps" filter
-   - Search for "Global CRM Spoke"
-   - Click **Install**
+以下模块为**可选依赖**，安装后自动同步对应字段，未安装则跳过：
 
-4. Verify installation:
-   - Go to **CRM > Configuration > CRM Sync > Central Hub Configuration**
-   - You should see an empty list ready for configuration
+| 模块 | 同步字段 |
+|------|---------|
+| `partner_official_stage_notify` | `is_official_cooperation` |
+| `partner_stage` | `is_customer` |
+| `customer_access_control` | `is_restricted`、`team_ids` |
+| `brand_series` | `existingbrand_ids` |
+| `partner_custom_fields` | `vertical_ids`、`email2`、`registered_address` 等 |
 
-## Configuration
+---
 
-### Step 1: Test Connection (Optional but Recommended)
-
-Before configuring in Odoo, test the connection using the command-line script:
+## 安装步骤
 
 ```bash
-cd /path/to/odoo/addons/global_crm_spoke/tests
-python test_sync_connection.py \
-    --url https://crm-hub.example.com \
-    --db odoo_production \
-    --username crm_sync_bot \
-    --api-key your_api_key_here
+python odoo-bin -c config/odoo18.conf -i global_crm_spoke -d <database> --stop-after-init
 ```
 
-If successful, you'll see:
-```
-✅ CONNECTION TEST SUCCESSFUL
-Summary:
-  - Authentication: ✅ Success
-  - Data Access: ✅ Success
-  - Approved Partners: 150
-```
+---
 
-### Step 2: Create Sync Configuration
+## 配置步骤
 
-1. Go to **CRM > Configuration > CRM Sync > Central Hub Configuration**
-2. Click **Create**
-3. Fill in the **Connection** tab:
-   - **Configuration Name**: e.g., "Hong Kong Central Hub"
-   - **Hub Server URL**: `https://crm-hub.example.com` (must be HTTPS)
-   - **Database Name**: Your hub database name
-   - **Username**: `crm_sync_bot` (or as provided by hub admin)
-   - **API Key**: The API key generated on the hub server
-   - **Sync Interval**: How often to sync (in minutes, default: 60)
-4. Configure **Sync Filter** (Phase 2):
-   - Go to **Sync Filter** tab
-   - Use quick presets or customize domain
-   - Default: `[('customer_rank', '>', 0)]` (only customers)
-5. Configure **Field Selection** (Phase 3):
-   - Go to **Field Selection** tab
-   - Use default fields or customize
-   - Quick buttons: Basic, + Access Control, + Stage, etc.
-6. Click **Save**
+1. 进入 **CRM → 配置 → CRM Sync → Central Hub Configuration**
+2. 新建配置，填入：
+   - Hub Server URL（支持 http:// 和 https://）
+   - Database Name
+   - Username（默认 `crm_sync_bot`）
+   - API Key（从 Hub 端生成）
+   - Hub Company ID（0 = 同步所有，填具体 ID 则只同步该公司）
+3. 点击 **Test Connection** 验证连接
+4. 连接成功后，点击 **Auto Generate from Hub** 生成字段映射表
+5. 检查映射表，如有橙色高亮行（名称不一致），手工修改 Spoke Name
+6. 点击 **Sync Now** 执行首次全量同步
 
-### Step 3: Test Connection
+> **首次同步提示**：如需重新全量同步，在数据库中将 `last_sync_date` 清空即可：
+> ```sql
+> UPDATE sync_central_config SET last_sync_date = NULL;
+> ```
 
-1. Click the **Test Connection** button
-2. If successful, you'll see:
-   - Status changes to "Connected"
-   - Notification: "Successfully connected to hub server. Found X approved partners."
-3. If failed, check:
-   - URL is correct and uses HTTPS
-   - Database name is correct
-   - Username and API key are valid
-   - Hub server is accessible from this network
+---
 
-### Step 4: Perform Initial Sync
+## 升级命令
 
-1. Click the **Sync Now** button
-2. Wait for the synchronization to complete
-3. You'll see a summary notification:
-   - Created: X partners
-   - Updated: Y partners
-   - Errors: Z partners
-4. Check the **Contacts** menu to see synchronized partners
-
-### Step 5: Enable Automatic Sync
-
-1. Ensure the **Active** checkbox is checked
-2. The scheduled task will automatically sync every hour (or as configured)
-3. Check **Last Sync Date** to see when the last sync occurred
-
-## Usage
-
-### Manual Synchronization
-
-To manually trigger synchronization:
-
-1. Go to **CRM > Configuration > CRM Sync > Central Hub Configuration**
-2. Open your configuration
-3. Click **Sync Now**
-4. Wait for completion and review the summary
-
-### Viewing Synchronized Partners
-
-Synchronized partners are marked with:
-- **Data Source**: "Central Hub"
-- **Hub Record ID**: The ID from the hub server
-
-To find synchronized partners:
-
-1. Go to **Contacts**
-2. Add a custom filter:
-   - Field: "Data Source"
-   - Operator: "="
-   - Value: "Central Hub"
-
-### Field Locking
-
-For partners synchronized from the hub, the following fields are readonly:
-- Name
-- VAT
-- Phone
-- Email
-- Review Status
-
-Other fields can still be edited locally (e.g., notes, tags, internal references).
-
-### Monitoring Synchronization
-
-Check synchronization status:
-
-1. Go to **CRM > Configuration > CRM Sync > Central Hub Configuration**
-2. Review the list view:
-   - **Status**: Connected (green), Error (red), Draft (gray)
-   - **Last Sync Date**: When the last sync occurred
-3. Open a configuration to see:
-   - **Last Error Message**: Details of any errors
-   - **Last Error Date**: When the error occurred
-
-## Troubleshooting
-
-### Connection Test Fails
-
-**Symptom**: "Connection timeout" or "Connection refused"
-
-**Solutions**:
-1. Verify hub server URL is correct
-2. Check network connectivity: `ping crm-hub.example.com`
-3. Verify firewall allows HTTPS traffic
-4. Check hub server is running
-
-**Symptom**: "Authentication failed: Invalid credentials"
-
-**Solutions**:
-1. Verify database name is correct
-2. Check username (should be `crm_sync_bot`)
-3. Verify API key is correct and not expired
-4. Ensure sync bot user is active on hub server
-
-**Symptom**: "SSL Error"
-
-**Solutions**:
-1. Verify hub server has valid SSL certificate
-2. Check certificate is not expired
-3. For self-signed certificates, add to trusted certificates
-
-### No Partners Synchronized
-
-**Symptom**: Sync completes but no partners created/updated
-
-**Possible Causes**:
-1. No partners have `x_review_status='approved'` on hub
-2. All partners already synchronized (check Last Sync Date)
-3. Record rule on hub is too restrictive
-
-**Solutions**:
-1. Check hub server for approved partners
-2. Manually set Last Sync Date to earlier time to re-sync
-3. Contact hub administrator
-
-### Synchronization Errors
-
-**Symptom**: "More than 50% of records failed"
-
-**Possible Causes**:
-1. Data validation errors (missing required fields)
-2. Country references don't exist locally
-3. Network issues during sync
-
-**Solutions**:
-1. Check error logs: **Settings > Technical > Logging**
-2. Review Last Error Message in configuration
-3. Fix data issues on hub server
-4. Retry synchronization
-
-### Field Locking Not Working
-
-**Symptom**: Can still edit name/vat/phone on synchronized partners
-
-**Possible Causes**:
-1. Partner's `x_source` field is not set to 'central_hub'
-2. View customization overriding readonly attrs
-
-**Solutions**:
-1. Check partner's Data Source field
-2. Re-sync the partner
-3. Check for view customizations
-
-## Advanced Configuration
-
-### Adjusting Sync Interval
-
-The default sync interval is 60 minutes. To change:
-
-1. Open your sync configuration
-2. Modify **Sync Interval (minutes)**
-3. Save
-
-Note: The cron job runs hourly, but respects each configuration's interval.
-
-### Disabling Automatic Sync
-
-To disable automatic synchronization:
-
-1. Open your sync configuration
-2. Uncheck **Active**
-3. Save
-
-You can still trigger manual syncs with the **Sync Now** button.
-
-### Multiple Hub Configurations
-
-You can create multiple sync configurations to pull data from different hubs:
-
-1. Create a new configuration for each hub
-2. Each configuration can have different sync intervals
-3. All active configurations will sync automatically
-
-## Security Considerations
-
-### Network Security
-- **HTTPS Required**: All connections must use HTTPS
-- **Firewall**: Configure firewall to allow outbound HTTPS to hub server
-- **VPN**: Consider using VPN for additional security
-
-### Data Security
-- **API Key**: Keep API key secure, don't share
-- **Read-Only**: Spoke server has read-only access to hub
-- **Field Locking**: Prevents accidental local modifications
-
-### Access Control
-- Only users with appropriate permissions can:
-  - Create/modify sync configurations
-  - Trigger manual synchronization
-  - View API keys
-
-## Uninstallation
-
-When uninstalling the module:
-
-1. **Scheduled task** will be removed
-2. **Sync configurations** will be preserved (for audit)
-3. **Partner records** will be preserved
-4. **Field locking** will be removed (all fields editable again)
-
-To completely remove sync configurations:
-```python
-# In Odoo shell
-configs = env['sync.central.config'].search([])
-configs.unlink()
+```bash
+python odoo-bin -c config/odoo18.conf -u global_crm_spoke -d <database> --stop-after-init
 ```
 
-## Support
+---
 
-For issues or questions:
-- **Email**: support@kian.com.cn
-- **Website**: https://www.kian.com.cn
-- **Documentation**: See the `global_crm_hub` module for hub server setup
+## 版本历史
 
-## License
+### 18.0.2.4.0 (2026-03-23)
+- 新增同步 `company_id` 字段（多公司归属），按公司名称匹配本地公司
+- 新增 `sync.log` 同步日志模型，记录每次同步的操作明细
+- 新增 Sync Log 菜单，支持按配置、操作类型、公司、日期分组筛选
 
-LGPL-3
+### 18.0.2.3.1 (2026-03-23)
+- 修复 `is_customer` 同步失败：将其从 core fetch 字段移至 optional 字段，通过 `fields_get` 动态检测 Hub 端是否存在
 
-## Version History
+### 18.0.2.3.0 (2026-03-23)
+- 新增同步 `is_customer`（是客户）、`is_restricted`（限制访问）、`team_ids`（授权销售团队）
+- 新增 `sync.field.mapping` 字段名称映射表，支持 Hub/Spoke 两端名称不一致的处理
+- 新增 **Auto Generate from Hub** 按钮，一键从 Hub 拉取所有记录生成映射
+- 映射表加入 `active`、`notes`、`is_name_match` 字段，名称不一致行橙色高亮
+- 新增 `vertical_ids`（Vertical）、`existingbrand_ids`（现有品牌服务）同步
+- 子级联系人新增 `department_id` 同步
+- 所有 Many2many / Many2one 字段通过映射表解析，支持名称差异容错
 
-### 18.0.3.0.0 (Phase 3)
-- Two-stage synchronization (parents → children)
-- Child contact synchronization with parent mapping
-- Module-grouped field selection with quick buttons
-- Enhanced UI with field selection quick actions
-- Smart parent_id handling for child contacts
+### 18.0.2.0.0 (2026-03-15)
+- 新增多公司支持：`hub_company_id` 字段，可精确指定从 Hub 哪家公司拉取数据
 
-### 18.0.2.0.0 (Phase 2)
-- Configurable sync filters with domain support
-- Sync filter UI with quick presets
-- Per-record timestamp tracking (x_last_sync_date)
-- Database migration hooks (pre_init_hook, post_init_hook)
-- 4 performance indexes for optimized queries
-- Enhanced logging with match strategy tracking
+### 18.0.1.1.0 (2026-03-15)
+- 同步触发条件从 `partner_tier_validation`（`state='confirmed'`）改为 `partner_official_stage_notify`（`is_official_cooperation=True`）
+- 新增子级联系人同步
+- 公司客户同步字段从 9 个扩展至 17 个
+- 新增 `x_hub_id` 优先匹配策略，避免重复创建
+- 所有可选字段通过 `fields_get` 动态检测，避免因字段缺失导致整批同步失败
 
-### 18.0.1.0.0 (Phase 1)
-- Enhanced 5-level matching algorithm
-- Automatic x_hub_id backfill
-- Detailed match logging
-- Critical fields enforcement
-- Fixed update mechanism bug (no more duplicates)
-
-### 18.0.0.1.0 (Initial Release)
-- Sync configuration model with connection parameters
-- XML-RPC client with timeout and retry mechanisms
-- Intelligent partner matching and deduplication (VAT, name+phone)
-- Incremental synchronization with pagination (100 records/page)
-- Scheduled and manual sync triggers
-- Field locking for synchronized records
-- Comprehensive logging and error handling
-- Command-line test script for connection testing
-- Detailed documentation and troubleshooting guide
-
-## Documentation
-
-- **CHANGELOG.md**: Detailed version history and changes
-- **UPGRADE_GUIDE.md**: Complete upgrade procedures for all versions
-- **PHASE1_TESTING_GUIDE.md**: Testing guide for Phase 1 features
-- **PHASE2_TESTING_GUIDE.md**: Testing guide for Phase 2 features
-- **PHASE3_QUICK_REFERENCE.md**: Quick reference for Phase 3 features
-- **Test files**: `tests/test_phase*.py` for automated testing
+### 18.0.1.0.0
+- 初始版本
+- 同步配置模型、XML-RPC 客户端
+- 基础客户匹配（VAT / name+phone）
+- 增量同步（基于 write_date）
+- 定时任务 + 手动触发

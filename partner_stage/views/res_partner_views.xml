@@ -4,9 +4,11 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form" />
         <field name="arch" type="xml">
+            <!-- stage_id statusbar hidden - using partner_official_stage_notify cooperation_stage instead -->
+            <!-- To re-enable: remove invisible="1" from the field below -->
+            <!--
             <sheet position="before">
                 <header>
-                    <!-- Statusbar - read-only display, use batch actions to change stage -->
                     <field
                         name="stage_id"
                         widget="statusbar"
@@ -15,6 +17,7 @@
                     />
                 </header>
             </sheet>
+            -->
             <!-- Add is_customer field in Sales section -->
             <xpath expr="//notebook/page[2]/group/group[1]" position="inside">
                 <field name="is_customer"/>
@@ -51,7 +54,8 @@
         </field>
     </record>
 
-    <!-- Add stage_id to tree view -->
+    <!-- stage_id list badge hidden - using partner_official_stage_notify cooperation_stage instead -->
+    <!-- To re-enable: change optional="hide" back to optional="show" -->
     <record id="view_partner_tree" model="ir.ui.view">
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_tree" />
@@ -60,23 +64,25 @@
                 <field
                     name="stage_id"
                     widget="badge"
-                    optional="show"
+                    optional="hide"
                     decoration-info="state == 'draft'"
                     decoration-success="state == 'confirmed'"
                     decoration-muted="state == 'cancel'"
+                    column_invisible="1"
                 />
             </xpath>
         </field>
     </record>
 
-    <!-- Add stage_id to kanban view -->
+    <!-- stage_id kanban fields hidden - using partner_official_stage_notify cooperation_stage instead -->
+    <!-- To re-enable: remove invisible="1" attributes below -->
     <record id="view_partner_kanban" model="ir.ui.view">
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.res_partner_kanban_view" />
         <field name="arch" type="xml">
             <kanban position="inside">
-                <field name="stage_id" />
-                <field name="state" />
+                <field name="stage_id" invisible="1"/>
+                <field name="state" invisible="1"/>
             </kanban>
         </field>
     </record>
@@ -85,6 +91,9 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_res_partner_filter" />
         <field name="arch" type="xml">
+            <!-- Stage group-by filter hidden - using partner_official_stage_notify cooperation_stage instead -->
+            <!-- To re-enable: uncomment the filter below -->
+            <!--
             <filter name="group_country" position="after">
                 <filter
                     name="group_stage"
@@ -92,6 +101,7 @@
                     context="{'group_by': 'stage_id'}"
                 />
             </filter>
+            -->
             <!-- Add filters for customer and vendor -->
             <xpath expr="//filter[@name='inactive']" position="before">
                 <filter string="Is a Customer" name="is_customer" domain="[('is_customer','=', True)]"/>

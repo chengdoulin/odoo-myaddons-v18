@@ -1,3 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_sync_central_config_user,access_sync_central_config_user,model_sync_central_config,base.group_user,1,1,1,1
 access_sync_central_config_manager,access_sync_central_config_manager,model_sync_central_config,base.group_system,1,1,1,1
+access_sync_field_mapping_user,access_sync_field_mapping_user,model_sync_field_mapping,base.group_user,1,1,1,1
+access_sync_field_mapping_manager,access_sync_field_mapping_manager,model_sync_field_mapping,base.group_system,1,1,1,1
+access_sync_log_user,access_sync_log_user,model_sync_log,base.group_user,1,0,0,0
+access_sync_log_manager,access_sync_log_manager,model_sync_log,base.group_system,1,1,1,1

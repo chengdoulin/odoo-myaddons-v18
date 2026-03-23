@@ -12,7 +12,10 @@
                     <page string="Customer Care" name="customer_care">
                         <group>
                             <group string="Basic Information">
-                                <field name="team_ids" widget="many2many_tags"/>
+                                <field name="care_team_ids" widget="many2many_tags" readonly="1"/>
+                                <div class="alert alert-info" role="alert" style="margin-top:4px;">
+                                    授权销售团队由「销售与采购」页签统一设置，此处只读显示。
+                                </div>
                                 <field name="care_attachments" widget="many2many_binary" invisible="not is_company"/>
                                 <!-- <field name="user_id" string="Salesperson"/> -->
                             </group>

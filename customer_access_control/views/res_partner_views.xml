@@ -38,41 +38,23 @@
             </field>
         </record>
         
-        <!-- 继承主表单视图中的子联系人内联表单，添加访问控制字段 -->
+        <!-- 继承主表单视图中的子联系人内联表单，移除访问控制字段（子级跟随父级，无需手动设置） -->
         <record id="view_partner_form_child_inherit_access_control" model="ir.ui.view">
             <field name="name">res.partner.form.child.inherit.access.control</field>
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_partner_form"/>
             <field name="arch" type="xml">
-                <!-- 在子联系人内联表单中添加访问控制字段 -->
-                <!-- 找到 child_ids 字段中的 mobile 字段并在其后添加 -->
-                <xpath expr="//field[@name='child_ids']//form//field[@name='mobile']" position="after">
-                    <field name="is_restricted" widget="boolean_toggle"/>
-                    <field name="team_ids" 
-                           widget="many2many_tags" 
-                           context="{'default_team_type': 'sales'}"
-                           options="{'no_create': True}"
-                           invisible="is_restricted == False"/>
-                </xpath>
+                <xpath expr="//field[@name='child_ids']//form//field[@name='mobile']" position="after"/>
             </field>
         </record>
         
-        <!-- 继承子联系人表单视图，添加访问控制字段 -->
+        <!-- 继承子联系人表单视图，移除访问控制字段（子级跟随父级，无需手动设置） -->
         <record id="view_partner_address_form_inherit_access_control" model="ir.ui.view">
             <field name="name">res.partner.address.form.inherit.access.control</field>
             <field name="model">res.partner</field>
             <field name="inherit_id" ref="base.view_partner_address_form"/>
             <field name="arch" type="xml">
-                <!-- 在子联系人表单中添加访问控制字段 -->
-                <!-- 在 website 字段后面添加 -->
-                <field name="website" position="after">
-                    <field name="is_restricted" widget="boolean_toggle"/>
-                    <field name="team_ids" 
-                           widget="many2many_tags" 
-                           context="{'default_team_type': 'sales'}"
-                           options="{'no_create': True}"
-                           invisible="is_restricted == False"/>
-                </field>
+                <xpath expr="//field[@name='website']" position="after"/>
             </field>
         </record>
         

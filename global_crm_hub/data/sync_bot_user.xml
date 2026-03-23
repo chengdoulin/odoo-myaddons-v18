@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!--
+            CRM Sync Bot Users - One per company for isolated data access.
+
+            Multi-company design:
+            - Each bot user is restricted to its own company only
+            - Odoo's built-in multi-company record rules ensure each bot
+              can only read partners belonging to its assigned company
+            - Spoke servers use different credentials per sync config
+              to pull data from specific companies independently
+
+            To add a new company bot:
+            1. Copy one of the records below
+            2. Change id, name, login, and company_id / company_ids
+            3. Upgrade the module: -u global_crm_hub
+            4. Generate an API key for the new user in Settings > Users
+            5. Create a new sync config on the target Spoke server
+        -->
+
+        <!-- Default bot (main company) - kept for backward compatibility -->
+        <record id="user_crm_sync_bot" model="res.users">
+            <field name="name">CRM Sync Bot</field>
+            <field name="login">crm_sync_bot</field>
+            <field name="active" eval="True"/>
+            <field name="groups_id" eval="[(6, 0, [
+                ref('base.group_user'),
+            ])]"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="company_ids" eval="[(6, 0, [ref('base.main_company')])]"/>
+        </record>
+
+        <!--
+            Per-company bot template (uncomment and fill in after creating companies):
+
+            <record id="user_crm_sync_bot_khk" model="res.users">
+                <field name="name">CRM Sync Bot - KHK</field>
+                <field name="login">crm_sync_bot_khk</field>
+                <field name="active" eval="True"/>
+                <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+                <field name="company_id" ref="YOUR_KHK_COMPANY_XML_ID"/>
+                <field name="company_ids" eval="[(6, 0, [ref('YOUR_KHK_COMPANY_XML_ID')])]"/>
+            </record>
+
+            <record id="user_crm_sync_bot_kchk" model="res.users">
+                <field name="name">CRM Sync Bot - KCHK</field>
+                <field name="login">crm_sync_bot_kchk</field>
+                <field name="active" eval="True"/>
+                <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+                <field name="company_id" ref="YOUR_KCHK_COMPANY_XML_ID"/>
+                <field name="company_ids" eval="[(6, 0, [ref('YOUR_KCHK_COMPANY_XML_ID')])]"/>
+            </record>
+
+            <record id="user_crm_sync_bot_gm" model="res.users">
+                <field name="name">CRM Sync Bot - GM</field>
+                <field name="login">crm_sync_bot_gm</field>
+                <field name="active" eval="True"/>
+                <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+                <field name="company_id" ref="YOUR_GM_COMPANY_XML_ID"/>
+                <field name="company_ids" eval="[(6, 0, [ref('YOUR_GM_COMPANY_XML_ID')])]"/>
+            </record>
+        -->
+
+    </data>
+</odoo>

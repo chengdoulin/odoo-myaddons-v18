@@ -2,7 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## [18.0.1.6.7] - 2025-02-10
+## [18.0.1.6.8] - 2026-03-20
+
+### Fixed
+- **重要修复**: 修复卸载 `base_tier_validation` / `partner_tier_validation` / `partner_validation_required_fields` 三个模块后，客户表单中 `registered_address`、`business_registration_no`、`open_for_business`、`years_in_operation`、`market_listed_quote` 五个字段的字段名（label）不显示的问题
+
+### Technical
+- 重构 `get_view` 方法中对视图 arch 的修改方式
+- 原实现使用 `lxml.etree.XML()` 解析 + `etree.tostring()` 重新序列化整个视图 arch，导致 Odoo 视图继承合并后字段的 label 渲染上下文被破坏
+- 新实现改用 Python `re` 正则字符串替换，直接在匹配到的 `<field>` tag 上追加 `class` 和 `placeholder` 属性，不重新序列化 arch，完全保留原有视图结构
+- 移除 `from lxml import etree` 依赖，改为 `import re`
+
+
 
 ### Changed
 - **重要改进**: 优化公司联系人子联系人验证逻辑

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Customer Access Control',
-    'version': '18.0.1.2.3',
+    'version': '18.0.1.3.0',
     'summary': '选择性联系人访问控制 - 灵活的多销售团队权限管理',
     'description': '''
     灵活的联系人访问控制模块

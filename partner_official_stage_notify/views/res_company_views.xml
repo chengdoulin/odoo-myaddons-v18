@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Extend Company Form View to Add Partner Official Cooperation Configuration -->
+    <record id="view_company_form_partner_official_config" model="ir.ui.view">
+        <field name="name">res.company.form.partner.official.config</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Partner Official Cooperation" name="partner_official_cooperation">
+                    <group>
+                        <group string="Finance Notification Contacts">
+                            <field name="finance_notification_partner_ids" 
+                                   widget="many2many_tags" 
+                                   nolabel="1"
+                                   context="{'default_is_company': False}"
+                                   placeholder="Select finance team members to receive notifications..."/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Required Fields for Official Cooperation">
+                            <field name="partner_official_required_field_ids" 
+                                   widget="many2many_tags" 
+                                   nolabel="1"
+                                   placeholder="Select fields that must be filled..."/>
+                        </group>
+                    </group>
+                    <group>
+                        <div class="alert alert-info" role="alert">
+                            <p><strong>About Partner Official Cooperation:</strong></p>
+                            <p>When a partner is set to "Official Cooperation" status:</p>
+                            <ul>
+                                <li>The system will validate that all required fields are filled</li>
+                                <li>The selected finance team members will receive an email notification</li>
+                                <li>Make sure the selected partners have valid email addresses configured</li>
+                            </ul>
+                        </div>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    
+</odoo>

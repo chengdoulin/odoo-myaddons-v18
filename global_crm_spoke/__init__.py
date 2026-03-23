@@ -5,4 +5,4 @@ Provides data synchronization from central hub to branch office servers.
 """
 
 from . import models
-from .hooks import pre_init_hook, post_init_hook
+from .hooks import post_init_hook

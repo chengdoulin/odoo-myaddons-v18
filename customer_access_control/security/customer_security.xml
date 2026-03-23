@@ -17,14 +17,17 @@
     
     <!-- 普通用户规则：限制访问标记为"受限"的联系人 -->
     <!-- 应用于所有普通用户（不包括管理员和特权用户） -->
+    <!-- 子级联系人（有 parent_id）跟随父级的 is_restricted 和 team_ids -->
     <record id="rule_partner_restricted_user" model="ir.rule">
         <field name="name">Restricted Contact Access Control (Users)</field>
         <field name="model_id" ref="base.model_res_partner"/>
         <field name="domain_force">[
-            '|', '|',
+            '|', '|', '|',
                 ('is_restricted', '=', False),
                 ('create_uid', '=', user.id),
-                ('team_ids.member_ids', '=', user.id)
+                ('team_ids.member_ids', '=', user.id),
+                '&amp;', ('parent_id', '!=', False),
+                     ('parent_id.team_ids.member_ids', '=', user.id)
         ]</field>
         <field name="groups" eval="[(4, ref('base.group_user'))]"/>
         <field name="perm_read" eval="True"/>

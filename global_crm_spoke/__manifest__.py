@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Global CRM Spoke',
-    'version': '18.0.3.0.0',
+    'version': '18.0.2.4.0',
     'category': 'Customer Relationship Management',
     'summary': 'Branch office module for global CRM data synchronization',
     'description': '''
@@ -15,10 +15,8 @@ Features:
 ---------
 * Configuration model to store hub server connection details
 * XML-RPC client for secure communication with hub server
-* Intelligent deduplication using 5-level matching strategy
+* Intelligent deduplication using VAT and name+phone matching
 * Incremental synchronization based on write_date timestamps
-* Configurable sync filters with domain support (Phase 2)
-* Per-record timestamp tracking (Phase 1)
 * Automatic scheduled synchronization tasks
 * Manual sync trigger with progress indicators
 * Field locking for synchronized records
@@ -35,14 +33,12 @@ Synchronization Logic:
 ----------------------
 1. Connect to hub server using XML-RPC over HTTPS
 2. Authenticate using API key
-3. Apply custom sync filter (configurable domain)
-4. Query approved partners modified since last sync
-5. Match partners using 5-level strategy: x_hub_id → VAT → email → ref → name+phone
-6. Create new partners or update existing ones
-7. Mark synchronized partners with x_source='central_hub'
-8. Set x_last_sync_date timestamp for each record
-9. Lock key fields to prevent local modifications
-10. Update last sync timestamp
+3. Query approved partners modified since last sync
+4. Match partners using VAT (priority) or name+phone (fallback)
+5. Create new partners or update existing ones
+6. Mark synchronized partners with x_source='central_hub'
+7. Lock key fields to prevent local modifications
+8. Update last sync timestamp
 
 Security:
 ---------
@@ -61,24 +57,6 @@ Requirements:
 
 Version History:
 ----------------
-18.0.3.0.0 (Phase 3):
-    - Added two-stage synchronization (parents first, then children)
-    - Added child contact synchronization with parent mapping
-    - Added module-grouped field selection with quick buttons
-    - Enhanced UI with field selection quick actions
-    - Improved parent_id handling for child contacts
-    - Added comprehensive logging for child sync operations
-
-18.0.2.0.0 (Phase 2):
-    - Added configurable sync filters with domain support
-    - Added sync filter UI with quick presets
-    - Added per-record timestamp tracking (x_last_sync_date)
-    - Enhanced matching algorithm with 5-level strategy
-    - Fixed update mechanism bug (no more duplicates)
-    - Added database migration hooks
-    - Added performance indexes
-    - Improved logging with match strategy tracking
-
 18.0.1.0.0:
     - Initial release
     - Sync configuration model with connection parameters
@@ -95,14 +73,12 @@ Version History:
     'depends': [
         'base',
         'crm',
-        'partner_tier_validation',
     ],
     'data': [
         'security/ir.model.access.csv',
-        'views/res_partner_views.xml',
         'views/sync_config_views.xml',
+        'views/sync_log_views.xml',
     ],
-    'pre_init_hook': 'pre_init_hook',
     'post_init_hook': 'post_init_hook',
     'installable': True,
     'application': False,

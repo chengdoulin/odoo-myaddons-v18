@@ -13,33 +13,6 @@ from odoo.exceptions import ValidationError, UserError
 _logger = logging.getLogger(__name__)
 
 
-# Module Field Mapping (Phase 3)
-MODULE_FIELD_MAPPING = {
-    'base': [
-        'name', 'vat', 'phone', 'email', 'mobile',
-        'street', 'street2', 'city', 'zip',
-        'country_id', 'state_id', 'website', 'comment', 'ref',
-        'customer_rank', 'supplier_rank', 'is_company', 'company_type',
-        'parent_id', 'user_id', 'function', 'title',
-    ],
-    'customer_access_control': [
-        'is_restricted', 'team_ids',
-    ],
-    'partner_stage': [
-        'stage_id',
-    ],
-    'partner_tier_validation': [
-        'validated', 'review_ids', 'reviewer_ids',
-        'can_review', 'has_comment', 'need_validation',
-        'rejected', 'validated_date',
-    ],
-    'brand_series': [
-        # Note: existingbrand_ids is Many2many and not supported by sync
-        # These fields may not exist in all installations
-    ],
-}
-
-
 class SyncCentralConfig(models.Model):
     """
     Configuration model for synchronizing with central CRM hub server.
@@ -130,43 +103,92 @@ class SyncCentralConfig(models.Model):
         help='Timestamp of the last error'
     )
     
-    # Field Mapping Configuration
-    sync_field_ids = fields.Many2many(
-        'ir.model.fields',
-        'sync_config_field_rel',
+    hub_company_id = fields.Integer(
+        string='Hub Company ID',
+        default=0,
+        help=(
+            'The company ID on the Hub server to sync from. '
+            'Leave 0 to sync all companies accessible to the bot user. '
+            'Set to a specific company ID to sync only that company\'s customers. '
+            'Find the ID in Hub > Settings > Companies > open the company, check the URL.'
+        )
+    )
+
+    mapping_ids = fields.One2many(
+        'sync.field.mapping',
         'config_id',
-        'field_id',
-        string='Fields to Sync',
-        domain="[('model', '=', 'res.partner'), ('store', '=', True), ('name', 'not in', ['id', 'create_date', 'create_uid', 'write_date', 'write_uid', '__last_update', 'display_name'])]",
-        help='Select which fields to synchronize from hub server. Leave empty to use default fields.'
+        string='Field Name Mappings',
+        help='Configure name mappings for relational fields where Hub and Spoke use different names.'
     )
-    
-    use_default_fields = fields.Boolean(
-        string='Use Default Fields',
-        default=True,
-        help='If checked, use the default recommended field list. Uncheck to customize.'
-    )
-    
-    # Sync Filter Configuration (Phase 2)
-    sync_filter_domain = fields.Text(
-        string='Sync Filter Domain',
-        default="[('customer_rank', '>', 0)]",
-        help='Domain filter to apply when fetching partners from hub. Example: [(\'customer_rank\', \'>\', 0)]'
-    )
-    
-    sync_filter_display = fields.Text(
-        string='Filter Description',
-        compute='_compute_sync_filter_display',
-        store=False,
-        help='Human-readable description of the sync filter'
-    )
-    
-    force_full_sync = fields.Boolean(
-        string='Force Full Sync',
-        default=False,
-        help='If checked, next sync will ignore last_sync_date and sync all matching records. '
-             'This will be automatically unchecked after sync completes.'
-    )
+
+    def action_auto_generate_mappings(self):
+        """
+        Connect to Hub, fetch all records for each supported model,
+        and create mapping entries with hub_name = spoke_name (if not already existing).
+        This gives a complete list that users can then edit for name differences.
+        """
+        self.ensure_one()
+        uid, hub_models = self._connect_to_hub()
+
+        SUPPORTED_MODELS = [
+            'crm.team',
+            'vertical.option',
+            'product.brand',
+            'partner.department',
+        ]
+
+        created_count = 0
+        skipped_count = 0
+
+        for model_name in SUPPORTED_MODELS:
+            # Check if model exists on Hub
+            try:
+                hub_records = hub_models.execute_kw(
+                    self.db_name, uid, self.api_key,
+                    model_name, 'search_read',
+                    [[]],
+                    {'fields': ['id', 'name']}
+                )
+            except Exception as e:
+                _logger.warning(f"[AUTO MAP] Model '{model_name}' not found on Hub: {e}")
+                continue
+
+            for hr in hub_records:
+                hub_name = hr['name']
+                if isinstance(hub_name, dict):
+                    hub_name = hub_name.get('en_US') or next(iter(hub_name.values()), '')
+                if not hub_name:
+                    continue
+
+                # Skip if already exists
+                existing = self.env['sync.field.mapping'].search([
+                    ('config_id', '=', self.id),
+                    ('model_name', '=', model_name),
+                    ('hub_name', '=', hub_name),
+                ], limit=1)
+
+                if existing:
+                    skipped_count += 1
+                    continue
+
+                self.env['sync.field.mapping'].create({
+                    'config_id': self.id,
+                    'model_name': model_name,
+                    'hub_name': hub_name,
+                    'spoke_name': hub_name,  # default: same name
+                })
+                created_count += 1
+
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Auto-Generate Complete'),
+                'message': _('Created: %d new mappings, Skipped: %d existing.') % (created_count, skipped_count),
+                'type': 'success',
+                'sticky': False,
+            }
+        }
     
     # ========== SQL Constraints ==========
     
@@ -188,358 +210,7 @@ class SyncCentralConfig(models.Model):
                 if record.url.startswith('http://') and not self.env.context.get('skip_https_warning'):
                     _logger.warning(f"[SECURITY] Using HTTP connection for {record.name}. Use HTTPS in production!")
     
-    def _get_sync_fields(self):
-        """
-        Get list of fields to synchronize.
-        
-        Returns:
-            list: Field names to fetch from hub server
-        """
-        self.ensure_one()
-        
-        # Critical fields that must always be included
-        critical_fields = ['id', 'name', 'write_date']
-        
-        # Default fields - Basic Odoo fields
-        default_fields = [
-            # Core fields (including critical fields)
-            'id', 'name', 'vat', 'phone', 'email', 'mobile',
-            'street', 'street2', 'city', 'zip', 
-            'country_id', 'state_id',
-            'website', 'comment', 'ref',
-            'state', 'write_date',
-            'customer_rank', 'supplier_rank',
-            'is_company', 'company_type',
-            
-            # Note: The following fields are from custom modules
-            # They will be automatically filtered out if not available on Hub server
-            
-            # Custom module fields - customer_access_control
-            'is_restricted', 'team_ids',
-            
-            # Custom module fields - partner_stage
-            'stage_id',
-            
-            # Custom module fields - partner_tier_validation
-            'validated', 'review_ids', 'reviewer_ids',
-            'can_review', 'has_comment', 'need_validation',
-            'rejected', 'validated_date',
-            
-            # Note: brand_series fields (existingbrand_ids) are Many2many and not supported
-            # Note: x_series_id field may not exist in all installations
-            
-            # Other common custom fields
-            'x_registration_address', 'x_source', 'x_hub_id',
-        ]
-        
-        # Fields that typically require special permissions (excluded by default)
-        restricted_fields = [
-            'credit_limit',      # Requires Accounting permissions
-            'employee_ids',      # Requires HR permissions
-            'property_account_receivable_id',  # Accounting
-            'property_account_payable_id',     # Accounting
-            'property_payment_term_id',        # Accounting
-            'property_supplier_payment_term_id',  # Accounting
-        ]
-        
-        if self.use_default_fields or not self.sync_field_ids:
-            return default_fields
-        
-        # Use custom selected fields, but always include critical fields
-        selected_fields = self.sync_field_ids.mapped('name')
-        custom_fields = list(set(critical_fields + selected_fields))
-        
-        # Filter out restricted fields and warn user
-        for field_name in selected_fields:
-            if field_name in restricted_fields:
-                _logger.warning(
-                    f"[SYNC CONFIG] Field '{field_name}' may require special permissions. "
-                    f"Ensure sync bot user has appropriate access rights."
-                )
-            custom_fields.append(field_name)
-        
-        # Remove duplicates and return
-        return list(set(custom_fields))
-    
-    # ========== Sync Filter Methods (Phase 2) ==========
-    
-    @api.depends('sync_filter_domain')
-    def _compute_sync_filter_display(self):
-        """Compute human-readable description of sync filter."""
-        for record in self:
-            try:
-                record.sync_filter_display = record._pretty_print_filter()
-            except Exception as e:
-                record.sync_filter_display = f"Invalid filter: {str(e)}"
-    
-    def _parse_sync_filter(self):
-        """
-        Parse and validate sync filter domain.
-        
-        Returns:
-            list: Parsed domain as list of tuples
-            
-        Raises:
-            ValidationError: If domain is invalid
-        """
-        self.ensure_one()
-        
-        if not self.sync_filter_domain or self.sync_filter_domain.strip() == '':
-            return []
-        
-        try:
-            # Use safe_eval to parse domain string
-            from odoo.tools.safe_eval import safe_eval
-            domain = safe_eval(self.sync_filter_domain.strip())
-            
-            # Validate domain structure
-            if not isinstance(domain, list):
-                raise ValidationError(_('Domain must be a list'))
-            
-            # Limit domain length to prevent DoS
-            if len(str(domain)) > 1000:
-                raise ValidationError(_('Domain is too long (max 1000 characters)'))
-            
-            # Validate each clause
-            allowed_operators = ['=', '!=', '>', '<', '>=', '<=', 'in', 'not in', 'like', 'ilike', '=like', '=ilike']
-            for clause in domain:
-                if isinstance(clause, (list, tuple)) and len(clause) == 3:
-                    field, operator, value = clause
-                    if operator not in allowed_operators:
-                        raise ValidationError(_(f'Operator "{operator}" is not allowed'))
-                elif clause not in ['&', '|', '!']:
-                    # Allow logical operators
-                    pass
-            
-            return domain
-            
-        except Exception as e:
-            raise ValidationError(_(f'Invalid domain syntax: {str(e)}'))
-    
-    def _pretty_print_filter(self):
-        """
-        Convert domain to human-readable text.
-        
-        Returns:
-            str: Human-readable filter description
-        """
-        self.ensure_one()
-        
-        if not self.sync_filter_domain or self.sync_filter_domain.strip() == '':
-            return 'No filter (sync all partners)'
-        
-        try:
-            domain = self._parse_sync_filter()
-            if not domain:
-                return 'No filter (sync all partners)'
-            
-            # Operator translations
-            operator_map = {
-                '=': 'equals',
-                '!=': 'not equals',
-                '>': 'greater than',
-                '<': 'less than',
-                '>=': 'greater or equal',
-                '<=': 'less or equal',
-                'in': 'in',
-                'not in': 'not in',
-                'like': 'contains',
-                'ilike': 'contains (case-insensitive)',
-            }
-            
-            parts = []
-            for clause in domain:
-                if isinstance(clause, (list, tuple)) and len(clause) == 3:
-                    field, operator, value = clause
-                    op_text = operator_map.get(operator, operator)
-                    parts.append(f"{field} {op_text} {value}")
-                elif clause == '&':
-                    parts.append('AND')
-                elif clause == '|':
-                    parts.append('OR')
-                elif clause == '!':
-                    parts.append('NOT')
-            
-            return ' '.join(parts)
-            
-        except Exception as e:
-            return f'Invalid filter: {str(e)}'
-    
-    def action_set_filter_confirmed_customers(self):
-        """Set filter to sync only confirmed customers."""
-        self.ensure_one()
-        self.sync_filter_domain = "[('customer_rank', '>', 0)]"
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': 'Filter set to: Confirmed Customers Only', 'type': 'success'}}
-    
-    def action_set_filter_by_stage(self):
-        """Set filter to sync partners by stage."""
-        self.ensure_one()
-        self.sync_filter_domain = "[('stage_id', '!=', False)]"
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': 'Filter set to: Partners with Stage', 'type': 'success'}}
-    
-    def action_set_filter_by_team(self):
-        """Set filter to sync partners by team."""
-        self.ensure_one()
-        self.sync_filter_domain = "[('team_ids', '!=', False)]"
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': 'Filter set to: Partners with Team Assignment', 'type': 'success'}}
-    
-    def action_set_filter_by_brand(self):
-        """Set filter to sync partners by brand."""
-        self.ensure_one()
-        self.sync_filter_domain = "[('existingbrand_ids', '!=', False)]"
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': 'Filter set to: Partners with Brand', 'type': 'success'}}
-    
-    # ========== Module Field Selection Methods (Phase 3) ==========
-    
-    def _get_field_module(self, field_name: str) -> str:
-        """
-        Get module name for a field.
-        
-        Args:
-            field_name: Field name to lookup
-            
-        Returns:
-            Module key or 'other'
-        """
-        for module_key, field_list in MODULE_FIELD_MAPPING.items():
-            if field_name in field_list:
-                return module_key
-        return 'other'
-    
-    def _get_module_display_name(self, module_key: str) -> str:
-        """
-        Get user-friendly module display name.
-        
-        Args:
-            module_key: Module key from MODULE_FIELD_MAPPING
-            
-        Returns:
-            Display name
-        """
-        display_names = {
-            'base': 'Basic Odoo Fields',
-            'customer_access_control': 'Customer Access Control',
-            'partner_stage': 'Partner Stage',
-            'partner_tier_validation': 'Tier Validation',
-            'brand_series': 'Brand & Series',
-            'other': 'Other Fields',
-        }
-        return display_names.get(module_key, module_key)
-    
-    def action_select_basic_fields(self):
-        """Select basic Odoo fields."""
-        self.ensure_one()
-        field_names = MODULE_FIELD_MAPPING.get('base', [])
-        fields_to_select = self.env['ir.model.fields'].search([
-            ('model', '=', 'res.partner'),
-            ('name', 'in', field_names),
-            ('store', '=', True),
-        ])
-        self.sync_field_ids = [(6, 0, fields_to_select.ids)]
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': f'Selected {len(fields_to_select)} basic fields', 'type': 'success'}}
-    
-    def action_select_access_control_fields(self):
-        """Select customer access control fields."""
-        self.ensure_one()
-        field_names = MODULE_FIELD_MAPPING.get('customer_access_control', [])
-        fields_to_select = self.env['ir.model.fields'].search([
-            ('model', '=', 'res.partner'),
-            ('name', 'in', field_names),
-            ('store', '=', True),
-        ])
-        self.sync_field_ids = [(4, fid) for fid in fields_to_select.ids]  # Add to existing
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': f'Added {len(fields_to_select)} access control fields', 'type': 'success'}}
-    
-    def action_select_stage_fields(self):
-        """Select partner stage fields."""
-        self.ensure_one()
-        field_names = MODULE_FIELD_MAPPING.get('partner_stage', [])
-        fields_to_select = self.env['ir.model.fields'].search([
-            ('model', '=', 'res.partner'),
-            ('name', 'in', field_names),
-            ('store', '=', True),
-        ])
-        self.sync_field_ids = [(4, fid) for fid in fields_to_select.ids]  # Add to existing
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': f'Added {len(fields_to_select)} stage fields', 'type': 'success'}}
-    
-    def action_select_validation_fields(self):
-        """Select tier validation fields."""
-        self.ensure_one()
-        field_names = MODULE_FIELD_MAPPING.get('partner_tier_validation', [])
-        fields_to_select = self.env['ir.model.fields'].search([
-            ('model', '=', 'res.partner'),
-            ('name', 'in', field_names),
-            ('store', '=', True),
-        ])
-        self.sync_field_ids = [(4, fid) for fid in fields_to_select.ids]  # Add to existing
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': f'Added {len(fields_to_select)} validation fields', 'type': 'success'}}
-    
-    def action_select_brand_fields(self):
-        """Select brand & series fields."""
-        self.ensure_one()
-        field_names = MODULE_FIELD_MAPPING.get('brand_series', [])
-        fields_to_select = self.env['ir.model.fields'].search([
-            ('model', '=', 'res.partner'),
-            ('name', 'in', field_names),
-            ('store', '=', True),
-        ])
-        self.sync_field_ids = [(4, fid) for fid in fields_to_select.ids]  # Add to existing
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': f'Added {len(fields_to_select)} brand fields', 'type': 'success'}}
-    
-    def action_select_all_fields(self):
-        """Select all available fields from all modules."""
-        self.ensure_one()
-        all_field_names = []
-        for field_list in MODULE_FIELD_MAPPING.values():
-            all_field_names.extend(field_list)
-        
-        fields_to_select = self.env['ir.model.fields'].search([
-            ('model', '=', 'res.partner'),
-            ('name', 'in', all_field_names),
-            ('store', '=', True),
-        ])
-        self.sync_field_ids = [(6, 0, fields_to_select.ids)]
-        return {'type': 'ir.actions.client', 'tag': 'display_notification',
-                'params': {'message': f'Selected all {len(fields_to_select)} fields', 'type': 'success'}}
-    
     # ========== Connection Methods ==========
-    
-    def _handle_sync_failure(self, error: Exception, error_type: str = 'GENERAL'):
-        """
-        Handle sync failure with categorized error types (Phase 4).
-        
-        Args:
-            error: Exception that occurred
-            error_type: Type of error (TIMEOUT, PERMISSION, AUTH, GENERAL)
-        """
-        self.ensure_one()
-        
-        error_msg = str(error)
-        error_details = {
-            'TIMEOUT': 'Connection or query timeout. Check network connectivity and hub server status.',
-            'PERMISSION': 'Permission denied. Verify sync bot user has required access rights.',
-            'AUTH': 'Authentication failed. Check username and API key.',
-            'GENERAL': 'Unexpected error occurred during synchronization.',
-        }
-        
-        detailed_msg = f"[{error_type}] {error_details.get(error_type, error_details['GENERAL'])}\nError: {error_msg}"
-        
-        _logger.error(f"[SYNC FAILURE] Config: {self.name}, Type: {error_type}, Error: {error_msg}")
-        
-        self.write({
-            'status': 'error',
-            'last_error_message': detailed_msg,
-            'last_error_date': fields.Datetime.now(),
-        })
     
     def action_test_connection(self):
         """
@@ -559,11 +230,11 @@ class SyncCentralConfig(models.Model):
             # Attempt connection
             uid, models = self._connect_to_hub()
             
-            # Test a simple query
+            # Test a simple query - count official cooperation partners
             partner_count = models.execute_kw(
                 self.db_name, uid, self.api_key,
                 'res.partner', 'search_count',
-                [[('state', '=', 'confirmed')]]
+                [[('is_official_cooperation', '=', True)]]
             )
             
             # Update status
@@ -580,7 +251,7 @@ class SyncCentralConfig(models.Model):
                 'tag': 'display_notification',
                 'params': {
                     'title': _('Connection Successful'),
-                    'message': _('Successfully connected to hub server. Found %d approved partners.') % partner_count,
+                    'message': _('Successfully connected to hub server. Found %d official cooperation partners.') % partner_count,
                     'type': 'success',
                     'sticky': False,
                 }
@@ -790,48 +461,112 @@ class SyncCentralConfig(models.Model):
             # 1. Connect to hub
             uid, models = self._connect_with_retry()
             
-            # 2. Build query domain
-            # Base domain: only sync confirmed customers
-            domain = [
-                ('state', '=', 'confirmed'),  # Must be confirmed/validated
-                ('customer_rank', '>', 0),     # Must be a customer
-            ]
-            
-            # Apply custom sync filter (Phase 2)
-            try:
-                custom_filter = self._parse_sync_filter()
-                if custom_filter:
-                    # Merge custom filter with base domain using AND logic
-                    domain = ['&'] * len(custom_filter) + domain + custom_filter
-                    _logger.info(f"[SYNC] Applied custom filter: {self.sync_filter_display}")
-            except Exception as e:
-                _logger.warning(f"[SYNC] Failed to parse sync filter, using base domain only: {str(e)}")
-            
-            # Add incremental sync filter (unless force_full_sync is enabled)
-            if self.last_sync_date and not self.force_full_sync:
+            # 2. Pre-build name mapping for all relational fields
+            # Maps: {model_name: {hub_record_id: local_record_id}}
+            field_id_maps = {}
+
+            # Helper: build map for one model using SyncFieldMapping table
+            def _build_map(hub_model, local_model, hub_uid, hub_models_proxy):
+                """
+                Fetch all records of hub_model from hub, then resolve local IDs
+                using SyncFieldMapping entries (name override) or direct name match.
+                """
+                id_map = {}
+                try:
+                    hub_records = hub_models_proxy.execute_kw(
+                        self.db_name, hub_uid, self.api_key,
+                        hub_model, 'search_read',
+                        [[]],
+                        {'fields': ['id', 'name']}
+                    )
+                    # Load name overrides from mapping table for this model (active only)
+                    overrides = {
+                        m.hub_name: m.spoke_name
+                        for m in self.env['sync.field.mapping'].search([
+                            ('config_id', '=', self.id),
+                            ('model_name', '=', hub_model),
+                            ('active', '=', True),
+                        ])
+                    }
+                    for hr in hub_records:
+                        hub_name = hr['name']
+                        if isinstance(hub_name, dict):
+                            hub_name = hub_name.get('en_US') or next(iter(hub_name.values()), '')
+                        spoke_name = overrides.get(hub_name, hub_name)
+                        local = self.env[local_model].search([('name', '=', spoke_name)], limit=1)
+                        if local:
+                            id_map[hr['id']] = local.id
+                        else:
+                            _logger.debug(f"[SYNC MAP] {hub_model} '{hub_name}' → '{spoke_name}' not found locally")
+                except Exception as e:
+                    _logger.warning(f"[SYNC MAP] Could not build map for {hub_model}: {e}")
+                return id_map
+
+            # Build maps for all supported relational fields (only if field exists locally)
+            partner_fields = self.env['res.partner']._fields
+
+            if 'team_ids' in partner_fields:
+                field_id_maps['crm.team'] = _build_map('crm.team', 'crm.team', uid, models)
+                _logger.info(f"[SYNC] team map: {len(field_id_maps['crm.team'])} entries")
+
+            if 'vertical_ids' in partner_fields:
+                field_id_maps['vertical.option'] = _build_map('vertical.option', 'vertical.option', uid, models)
+                _logger.info(f"[SYNC] vertical map: {len(field_id_maps['vertical.option'])} entries")
+
+            if 'existingbrand_ids' in partner_fields:
+                field_id_maps['product.brand'] = _build_map('product.brand', 'product.brand', uid, models)
+                _logger.info(f"[SYNC] brand map: {len(field_id_maps['product.brand'])} entries")
+
+            if 'department_id' in partner_fields:
+                field_id_maps['partner.department'] = _build_map('partner.department', 'partner.department', uid, models)
+                _logger.info(f"[SYNC] department map: {len(field_id_maps['partner.department'])} entries")
+
+            # 3. Build query domain - only official cooperation partners
+            domain = [('is_official_cooperation', '=', True)]
+            if self.hub_company_id:
+                domain.append(('company_id', '=', self.hub_company_id))
+            if self.last_sync_date:
                 domain.append(('write_date', '>', self.last_sync_date.strftime('%Y-%m-%d %H:%M:%S')))
-                _logger.info(f"[SYNC] Incremental sync from: {self.last_sync_date}")
-            elif self.force_full_sync:
-                _logger.info("[SYNC] Force full sync enabled - syncing all matching records")
-            else:
-                _logger.info("[SYNC] First sync - syncing all matching records")
             
             _logger.info(f"[SYNC] Query domain: {domain}")
             
-            # Get fields to sync
-            sync_fields = self._get_sync_fields()
-            _logger.info(f"[SYNC] Syncing fields: {sync_fields}")
-            
-            # Phase 3: Two-stage sync - parents first, then children
-            parent_mapping = {}  # Maps hub_id to spoke partner record
-            
-            # ========== STAGE 1: Sync Parent Partners ==========
-            _logger.info("[SYNC STAGE 1] Syncing parent partners (companies)")
-            
-            # Add parent_id filter to get only parent partners
-            parent_domain = domain + [('parent_id', '=', False)]
-            
-            # 3. Fetch parent partners with pagination
+            # 4. Fetch partners with pagination
+            # Build fetch fields list dynamically - only request fields that exist on Hub
+            # Core fields always fetched
+            fetch_fields = [
+                'id', 'name', 'is_company', 'company_type',
+                'vat',
+                'phone', 'email', 'mobile',
+                'street', 'street2', 'city', 'zip', 'country_id', 'state_id',
+                'website', 'industry_id',
+                'is_official_cooperation',
+                'company_id',
+                'write_date',
+            ]
+            # Optional fields - check existence on Hub first
+            # is_customer is optional because it's defined in partner_stage module (may not exist on Hub)
+            optional_hub_fields = [
+                'email2', 'registered_address', 'business_registration_no',
+                'port_of_discharge', 'open_for_business',
+                'is_customer', 'is_restricted', 'team_ids',
+                'vertical_ids', 'existingbrand_ids',
+            ]
+            try:
+                hub_partner_fields_info = models.execute_kw(
+                    self.db_name, uid, self.api_key,
+                    'res.partner', 'fields_get',
+                    [], {'attributes': ['string']}
+                )
+                for f in optional_hub_fields:
+                    if f in hub_partner_fields_info:
+                        fetch_fields.append(f)
+                    else:
+                        _logger.debug(f"[SYNC] Hub does not have field '{f}', skipping")
+            except Exception as e:
+                _logger.warning(f"[SYNC] Could not check hub fields, using core fields only: {e}")
+
+            _logger.info(f"[SYNC] Fetching fields: {fetch_fields}")
+
             offset = 0
             limit = 100
             
@@ -840,34 +575,14 @@ class SyncCentralConfig(models.Model):
                     partners = models.execute_kw(
                         self.db_name, uid, self.api_key,
                         'res.partner', 'search_read',
-                        [parent_domain],
+                        [domain],
                         {
-                            'fields': sync_fields,
+                            'fields': fetch_fields,
                             'offset': offset,
                             'limit': limit,
                             'order': 'write_date asc'
                         }
                     )
-                except xmlrpc.client.Fault as e:
-                    # Handle permission errors - try to identify restricted fields
-                    if 'access' in str(e).lower() or 'permission' in str(e).lower():
-                        _logger.warning(f"[SYNC] Permission error, some fields may be restricted: {str(e)}")
-                        # Try again with minimal fields
-                        minimal_fields = ['id', 'name', 'write_date']
-                        _logger.info(f"[SYNC] Retrying with minimal fields: {minimal_fields}")
-                        partners = models.execute_kw(
-                            self.db_name, uid, self.api_key,
-                            'res.partner', 'search_read',
-                            [parent_domain],
-                            {
-                                'fields': minimal_fields,
-                                'offset': offset,
-                                'limit': limit,
-                                'order': 'write_date asc'
-                            }
-                        )
-                    else:
-                        raise
                 except socket.timeout:
                     _logger.error(f"[SYNC] Query timeout after 60 seconds (offset={offset})")
                     raise ValidationError(_('Query execution timeout'))
@@ -875,28 +590,53 @@ class SyncCentralConfig(models.Model):
                 if not partners:
                     break
                 
-                _logger.info(f"[SYNC] Processing parent batch: offset={offset}, count={len(partners)}")
+                _logger.info(f"[SYNC] Processing batch: offset={offset}, count={len(partners)}")
                 
-                # 4. Process each parent partner
+                # 5. Process each partner (company-level only, children handled separately)
+                sync_date_now = fields.Datetime.now()
                 for partner_data in partners:
                     try:
-                        hub_id = partner_data.get('id')
-                        result, spoke_partner = self._match_or_create_partner(partner_data, return_partner=True)
-                        
-                        # Build parent mapping for child sync
-                        if spoke_partner and hub_id:
-                            parent_mapping[hub_id] = spoke_partner
-                        
+                        result, local_partner = self._match_or_create_partner(partner_data, field_id_maps)
                         if result == 'created':
                             total_created += 1
                         elif result == 'updated':
                             total_updated += 1
+
+                        # Write sync log
+                        self.env['sync.log'].create({
+                            'config_id': self.id,
+                            'sync_date': sync_date_now,
+                            'partner_id': local_partner.id if local_partner else False,
+                            'partner_name': partner_data.get('name', ''),
+                            'hub_partner_id': partner_data.get('id', 0),
+                            'operation': result,
+                            'is_company': partner_data.get('is_company', False),
+                            'company_id': local_partner.company_id.id if local_partner and local_partner.company_id else False,
+                        })
+
+                        # 4b. Sync child contacts if this is a company
+                        if partner_data.get('is_company') and partner_data.get('id'):
+                            child_results = self._sync_child_contacts(uid, models, partner_data, field_id_maps)
+                            total_created += child_results.get('created', 0)
+                            total_updated += child_results.get('updated', 0)
+                            total_errors += child_results.get('errors', 0)
+
                     except Exception as e:
                         error_detail = f"Partner: {partner_data.get('name')} (ID: {partner_data.get('id')}), Error: {str(e)}"
                         _logger.error(f"[SYNC ERROR] {error_detail}", exc_info=True)
                         total_errors += 1
+                        # Log the error
+                        self.env['sync.log'].create({
+                            'config_id': self.id,
+                            'sync_date': sync_date_now,
+                            'partner_name': partner_data.get('name', ''),
+                            'hub_partner_id': partner_data.get('id', 0),
+                            'operation': 'error',
+                            'is_company': partner_data.get('is_company', False),
+                            'error_message': str(e),
+                        })
                 
-                # 5. Check error rate
+                # 6. Check error rate
                 total_processed = total_created + total_updated + total_errors
                 if total_errors > total_processed * 0.5:
                     error_msg = f"More than 50% of records failed ({total_errors}/{total_processed})"
@@ -910,32 +650,13 @@ class SyncCentralConfig(models.Model):
                 
                 offset += limit
             
-            _logger.info(f"[SYNC STAGE 1 COMPLETE] Parents synced: {len(parent_mapping)}")
-            
-            # ========== STAGE 2: Sync Child Contacts ==========
-            if parent_mapping:
-                _logger.info("[SYNC STAGE 2] Syncing child contacts")
-                child_created, child_updated, child_errors = self._sync_child_contacts(
-                    uid, models, parent_mapping, sync_fields
-                )
-                total_created += child_created
-                total_updated += child_updated
-                total_errors += child_errors
-                _logger.info(
-                    f"[SYNC STAGE 2 COMPLETE] Children synced - "
-                    f"Created: {child_created}, Updated: {child_updated}, Errors: {child_errors}"
-                )
-            else:
-                _logger.info("[SYNC STAGE 2] Skipped - no parent partners to sync children for")
-            
-            # 6. Update sync status
+            # 7. Update sync status
             duration = time.time() - start_time
             self.write({
                 'last_sync_date': fields.Datetime.now(),
                 'status': 'connected',
                 'last_error_message': False,
                 'last_error_date': False,
-                'force_full_sync': False,  # Reset force_full_sync after successful sync
             })
             
             _logger.info(
@@ -960,469 +681,330 @@ class SyncCentralConfig(models.Model):
             })
             raise
     
-    def _sync_child_contacts(
-        self, 
-        uid: int, 
-        models: Any, 
-        parent_mapping: Dict[int, Any],
-        sync_fields: List[str]
-    ) -> Tuple[int, int, int]:
-        """
-        Sync child contacts for parent partners (Phase 3).
-        
-        Args:
-            uid: Authenticated user ID
-            models: XML-RPC models proxy
-            parent_mapping: Dictionary mapping hub parent_id to spoke partner record
-            sync_fields: List of fields to sync
-            
-        Returns:
-            Tuple of (created_count, updated_count, error_count)
-        """
-        created = 0
-        updated = 0
-        errors = 0
-        
-        if not parent_mapping:
-            return created, updated, errors
-        
-        # Get hub IDs of parents
-        parent_hub_ids = list(parent_mapping.keys())
-        
-        # Build domain for child contacts
-        child_domain = [
-            ('parent_id', 'in', parent_hub_ids),
-            ('is_company', '=', False),  # Only contacts, not companies
-        ]
-        
-        _logger.info(f"[SYNC CHILDREN] Fetching children for {len(parent_hub_ids)} parents")
-        
-        # Fetch children with pagination
-        offset = 0
-        limit = 100
-        
-        while True:
-            try:
-                children = models.execute_kw(
-                    self.db_name, uid, self.api_key,
-                    'res.partner', 'search_read',
-                    [child_domain],
-                    {
-                        'fields': sync_fields + ['parent_id'],  # Ensure parent_id is included
-                        'offset': offset,
-                        'limit': limit,
-                        'order': 'id asc'
-                    }
-                )
-            except Exception as e:
-                _logger.error(f"[SYNC CHILDREN] Failed to fetch children: {str(e)}")
-                errors += 1
-                break
-            
-            if not children:
-                break
-            
-            _logger.info(f"[SYNC CHILDREN] Processing batch: offset={offset}, count={len(children)}")
-            
-            # Process each child
-            for child_data in children:
-                try:
-                    # Get parent_id from hub data
-                    parent_id_data = child_data.get('parent_id')
-                    if not parent_id_data:
-                        _logger.warning(f"[SYNC CHILDREN] Child {child_data.get('name')} has no parent_id, skipping")
-                        errors += 1
-                        continue
-                    
-                    # Extract hub parent ID (parent_id is [id, name] format)
-                    hub_parent_id = parent_id_data[0] if isinstance(parent_id_data, (list, tuple)) else parent_id_data
-                    
-                    # Check if parent exists in mapping
-                    if hub_parent_id not in parent_mapping:
-                        _logger.warning(
-                            f"[SYNC CHILDREN] Parent {hub_parent_id} not found in mapping for child "
-                            f"{child_data.get('name')}, skipping"
-                        )
-                        errors += 1
-                        continue
-                    
-                    # Get spoke parent record
-                    spoke_parent = parent_mapping[hub_parent_id]
-                    
-                    # Replace parent_id with spoke ID
-                    child_data['parent_id'] = spoke_parent.id
-                    
-                    # Match or create child
-                    result = self._match_or_create_partner(child_data, is_child=True)
-                    
-                    if result == 'created':
-                        created += 1
-                        _logger.info(
-                            f"[SYNC CHILDREN] Created child '{child_data.get('name')}' "
-                            f"for parent '{spoke_parent.name}'"
-                        )
-                    elif result == 'updated':
-                        updated += 1
-                        _logger.info(
-                            f"[SYNC CHILDREN] Updated child '{child_data.get('name')}' "
-                            f"for parent '{spoke_parent.name}'"
-                        )
-                        
-                except Exception as e:
-                    error_detail = f"Child: {child_data.get('name')} (ID: {child_data.get('id')}), Error: {str(e)}"
-                    _logger.error(f"[SYNC CHILDREN ERROR] {error_detail}", exc_info=True)
-                    errors += 1
-            
-            offset += limit
-        
-        return created, updated, errors
-    
     # ========== Partner Matching Methods ==========
     
-    def _update_partner(
-        self, 
-        partner, 
-        partner_data: Dict[str, Any], 
-        match_strategy: str,
-        is_child: bool = False
-    ) -> str:
+    def _match_or_create_partner(self, partner_data: Dict[str, Any], field_id_maps: Dict[str, Dict] = None) -> Tuple[str, Any]:
         """
-        Helper method to update partner and log the operation.
-        
-        Args:
-            partner: Existing partner record to update
-            partner_data: Partner data from hub server
-            match_strategy: Strategy used to match (e.g., 'x_hub_id', 'VAT', 'email')
-            is_child: If True, this is a child contact (affects logging)
-            
+        Match or create partner record.
+
         Returns:
-            'updated'
-        """
-        self.ensure_one()
-        hub_id = partner_data.get('id')
-        partner_name = partner_data.get('name', 'Unknown')
-        old_sync_date = partner.x_last_sync_date
-        log_prefix = "[SYNC CHILDREN]" if is_child else "[SYNC]"
-        
-        vals = self._prepare_partner_vals(partner_data)
-        if vals:
-            partner.write(vals)
-            new_sync_date = partner.x_last_sync_date
-            
-            _logger.info(
-                f"{log_prefix} Partner '{partner_name}' (Hub ID: {hub_id}) "
-                f"- updated (matched by {match_strategy}), "
-                f"previous sync: {old_sync_date}, new sync: {new_sync_date}"
-            )
-        else:
-            _logger.warning(f"{log_prefix} No values to update for partner '{partner_name}' (Hub ID: {hub_id})")
-        
-        return 'updated'
-    
-    def _match_or_create_partner(
-        self, 
-        partner_data: Dict[str, Any], 
-        return_partner: bool = False,
-        is_child: bool = False
-    ):
-        """
-        Match or create partner record using enhanced 5-level waterfall strategy.
-        
-        Matching strategy priority:
-        1. x_hub_id (most reliable)
-        2. VAT
-        3. email
-        4. ref
-        5. name + phone
-        
-        Args:
-            partner_data: Partner data from hub server
-            return_partner: If True, return tuple (result, partner_record)
-            is_child: If True, this is a child contact (affects logging)
-            
-        Returns:
-            If return_partner=False: 'created' or 'updated'
-            If return_partner=True: tuple ('created'|'updated', partner_record)
+            Tuple of ('created'|'updated', partner_record)
         """
         self.ensure_one()
         Partner = self.env['res.partner']
-        
+
         # Use context to skip stage validation during sync
-        Partner = Partner.with_context(skip_required_field_check=True)
-        
-        hub_id = partner_data.get('id')
-        partner_name = partner_data.get('name', 'Unknown')
-        log_prefix = "[SYNC CHILDREN]" if is_child else "[SYNC]"
-        
-        # Level 1: x_hub_id match (highest priority - most reliable)
-        if hub_id:
-            existing = Partner.search([
-                ('x_hub_id', '=', hub_id),
-                ('x_hub_id', '!=', False)
-            ], limit=1)
-            
+        Partner = Partner.with_context(
+            skip_required_field_check=True,
+            skip_child_contact_check=True,
+        )
+
+        # Strategy 0: Hub ID matching (most reliable after first sync)
+        if partner_data.get('id'):
+            existing = Partner.search([('x_hub_id', '=', partner_data['id'])], limit=1)
             if existing:
-                result = self._update_partner(existing, partner_data, 'x_hub_id', is_child=is_child)
-                return (result, existing) if return_partner else result
-        
-        # Level 2: VAT match
+                vals = self._prepare_partner_vals(partner_data, field_id_maps)
+                existing.write(vals)
+                _logger.info(f"[SYNC] Partner '{partner_data['name']}' (Hub ID: {partner_data['id']}) - updated (hub_id match)")
+                return 'updated', existing
+
+        # Strategy 1: VAT matching (highest priority for new records)
         if partner_data.get('vat'):
             existing = Partner.search([
                 ('vat', '=', partner_data['vat']),
                 ('vat', '!=', False)
-            ])
-            
+            ], limit=1)
+
             if existing:
-                if len(existing) > 1:
-                    _logger.warning(
-                        f"{log_prefix} Multiple partners match VAT '{partner_data['vat']}': "
-                        f"IDs {existing.ids}. Using most recent (ID: {existing[0].id})"
-                    )
-                    existing = existing[0]
-                
-                # Backfill x_hub_id if missing
-                if not existing.x_hub_id and hub_id:
-                    existing.x_hub_id = hub_id
-                    _logger.info(f"{log_prefix} Backfilled x_hub_id={hub_id} for partner '{existing.name}'")
-                result = self._update_partner(existing, partner_data, 'VAT', is_child=is_child)
-                return (result, existing) if return_partner else result
-        
-        # Level 3: Email match
-        if partner_data.get('email'):
-            existing = Partner.search([
-                ('email', '=', partner_data['email']),
-                ('email', '!=', False)
-            ])
-            
-            if existing:
-                if len(existing) > 1:
-                    _logger.warning(
-                        f"{log_prefix} Multiple partners match email '{partner_data['email']}': "
-                        f"IDs {existing.ids}. Using most recent (ID: {existing[0].id})"
-                    )
-                    existing = existing[0]
-                
-                # Backfill x_hub_id if missing
-                if not existing.x_hub_id and hub_id:
-                    existing.x_hub_id = hub_id
-                    _logger.info(f"{log_prefix} Backfilled x_hub_id={hub_id} for partner '{existing.name}'")
-                result = self._update_partner(existing, partner_data, 'email', is_child=is_child)
-                return (result, existing) if return_partner else result
-        
-        # Level 4: Ref match
-        if partner_data.get('ref'):
-            existing = Partner.search([
-                ('ref', '=', partner_data['ref']),
-                ('ref', '!=', False)
-            ])
-            
-            if existing:
-                if len(existing) > 1:
-                    _logger.warning(
-                        f"{log_prefix} Multiple partners match ref '{partner_data['ref']}': "
-                        f"IDs {existing.ids}. Using most recent (ID: {existing[0].id})"
-                    )
-                    existing = existing[0]
-                
-                # Backfill x_hub_id if missing
-                if not existing.x_hub_id and hub_id:
-                    existing.x_hub_id = hub_id
-                    _logger.info(f"{log_prefix} Backfilled x_hub_id={hub_id} for partner '{existing.name}'")
-                result = self._update_partner(existing, partner_data, 'ref', is_child=is_child)
-                return (result, existing) if return_partner else result
-        
-        # Level 5: Name + Phone match
+                vals = self._prepare_partner_vals(partner_data, field_id_maps)
+                existing.write(vals)
+                _logger.info(f"[SYNC] Partner '{partner_data['name']}' (Hub ID: {partner_data['id']}) - updated (VAT match)")
+                return 'updated', existing
+
+        # Strategy 2: Name + Phone matching
         if partner_data.get('name') and partner_data.get('phone'):
             existing = Partner.search([
                 ('name', '=', partner_data['name']),
                 ('phone', '=', partner_data['phone'])
-            ])
-            
+            ], limit=1)
+
             if existing:
-                if len(existing) > 1:
-                    _logger.warning(
-                        f"{log_prefix} Multiple partners match name+phone '{partner_data['name']}'/'{partner_data['phone']}': "
-                        f"IDs {existing.ids}. Using most recent (ID: {existing[0].id})"
-                    )
-                    existing = existing[0]
-                
-                # Backfill x_hub_id if missing
-                if not existing.x_hub_id and hub_id:
-                    existing.x_hub_id = hub_id
-                    _logger.info(f"{log_prefix} Backfilled x_hub_id={hub_id} for partner '{existing.name}'")
-                result = self._update_partner(existing, partner_data, 'name+phone', is_child=is_child)
-                return (result, existing) if return_partner else result
-        
-        # No match found - create new partner
-        vals = self._prepare_partner_vals(partner_data)
+                vals = self._prepare_partner_vals(partner_data, field_id_maps)
+                existing.write(vals)
+                _logger.info(f"[SYNC] Partner '{partner_data['name']}' (Hub ID: {partner_data['id']}) - updated (name+phone match)")
+                return 'updated', existing
+
+        # Strategy 3: Create new partner
+        vals = self._prepare_partner_vals(partner_data, field_id_maps)
         new_partner = Partner.create(vals)
-        _logger.info(f"{log_prefix} Partner '{partner_name}' (Hub ID: {hub_id}) - created")
-        return ('created', new_partner) if return_partner else 'created'
+        _logger.info(f"[SYNC] Partner '{partner_data['name']}' (Hub ID: {partner_data['id']}) - created")
+        return 'created', new_partner
     
-    def _prepare_partner_vals(self, partner_data: Dict[str, Any]) -> Dict[str, Any]:
+    def _find_local_partner(self, partner_data: Dict[str, Any]):
+        """Find the local partner record corresponding to hub partner_data. Returns record or False."""
+        Partner = self.env['res.partner'].with_context(
+            skip_required_field_check=True,
+            skip_child_contact_check=True,
+        )
+        if partner_data.get('id'):
+            existing = Partner.search([('x_hub_id', '=', partner_data['id'])], limit=1)
+            if existing:
+                return existing
+        if partner_data.get('vat'):
+            existing = Partner.search([('vat', '=', partner_data['vat']), ('vat', '!=', False)], limit=1)
+            if existing:
+                return existing
+        if partner_data.get('name') and partner_data.get('phone'):
+            existing = Partner.search([
+                ('name', '=', partner_data['name']),
+                ('phone', '=', partner_data['phone']),
+            ], limit=1)
+            if existing:
+                return existing
+        return False
+    
+    def _sync_child_contacts(self, uid: int, models: Any, company_data: Dict[str, Any], field_id_maps: Dict[str, Dict] = None) -> Dict[str, int]:
+        """
+        Fetch and sync child contacts (联系人) of a company partner from hub.
+        
+        Synced fields (per 创建联系人 form):
+        - name (联系人姓名) *required
+        - title (称谓)
+        - function (工作职位)
+        - department (部门)
+        - website (Social Media Link)
+        - email (邮箱) - mandatory for approval stage
+        - phone (电话) - mandatory for approval stage
+        - mobile (手机)
+        - comment (备用邮箱/备注)
+        """
+        hub_company_id = company_data['id']
+        created = updated = errors = 0
+        
+        try:
+            # Build child fetch fields dynamically
+            child_fetch_fields = ['id', 'name', 'title', 'function', 'email', 'phone', 'mobile', 'website', 'comment']
+            child_optional = ['social_media_link', 'department_id']
+            try:
+                hub_fields_info = models.execute_kw(
+                    self.db_name, uid, self.api_key,
+                    'res.partner', 'fields_get', [], {'attributes': ['string']}
+                )
+                for f in child_optional:
+                    if f in hub_fields_info:
+                        child_fetch_fields.append(f)
+            except Exception:
+                pass
+
+            children = models.execute_kw(
+                self.db_name, uid, self.api_key,
+                'res.partner', 'search_read',
+                [[('parent_id', '=', hub_company_id), ('type', '=', 'contact')]],
+                {'fields': child_fetch_fields}
+            )
+        except Exception as e:
+            _logger.error(f"[SYNC CHILD] Failed to fetch children for hub company {hub_company_id}: {e}")
+            return {'created': 0, 'updated': 0, 'errors': 1}
+        
+        if not children:
+            return {'created': 0, 'updated': 0, 'errors': 0}
+        
+        local_parent = self._find_local_partner(company_data)
+        if not local_parent:
+            _logger.warning(
+                f"[SYNC CHILD] Local parent not found for hub company {hub_company_id} "
+                f"({company_data.get('name')}), skipping {len(children)} children"
+            )
+            return {'created': 0, 'updated': 0, 'errors': len(children)}
+        
+        Partner = self.env['res.partner'].with_context(
+            skip_required_field_check=True,
+            skip_child_contact_check=True,
+        )
+        
+        for child_data in children:
+            try:
+                vals = self._prepare_child_contact_vals(child_data, local_parent.id, field_id_maps)
+                
+                # Match by hub_id first, then by name+parent
+                existing = Partner.search([('x_hub_id', '=', child_data['id'])], limit=1)
+                if not existing:
+                    existing = Partner.search([
+                        ('name', '=', child_data['name']),
+                        ('parent_id', '=', local_parent.id),
+                        ('type', '=', 'contact'),
+                    ], limit=1)
+                
+                if existing:
+                    existing.write(vals)
+                    _logger.debug(f"[SYNC CHILD] Updated '{child_data['name']}' under '{local_parent.name}'")
+                    updated += 1
+                else:
+                    Partner.create(vals)
+                    _logger.debug(f"[SYNC CHILD] Created '{child_data['name']}' under '{local_parent.name}'")
+                    created += 1
+            except Exception as e:
+                _logger.error(
+                    f"[SYNC CHILD ERROR] '{child_data.get('name')}' (Hub ID: {child_data.get('id')}): {e}",
+                    exc_info=True
+                )
+                errors += 1
+        
+        _logger.info(
+            f"[SYNC CHILD] Company '{company_data.get('name')}': "
+            f"created={created}, updated={updated}, errors={errors}"
+        )
+        return {'created': created, 'updated': updated, 'errors': errors}
+    
+    def _prepare_child_contact_vals(self, child_data: Dict[str, Any], local_parent_id: int, field_id_maps: Dict[str, Dict] = None) -> Dict[str, Any]:
+        """
+        Prepare vals for a child contact record.
+        Fields per 创建联系人 form screenshot.
+        """
+        if not child_data.get('name'):
+            raise ValidationError(_('Child contact missing required field: name'))
+        
+        vals = {
+            'name': child_data['name'],
+            'parent_id': local_parent_id,
+            'type': 'contact',
+            'email': child_data.get('email') or False,
+            'phone': child_data.get('phone') or False,
+            'mobile': child_data.get('mobile') or False,
+            'function': child_data.get('function') or False,
+            'website': child_data.get('website') or False,
+            'comment': child_data.get('comment') or False,
+            'x_source': 'central_hub',
+            'x_hub_id': child_data['id'],
+        }
+        
+        # social_media_link only exists if partner_custom_fields is installed
+        if 'social_media_link' in self.env['res.partner']._fields:
+            vals['social_media_link'] = child_data.get('social_media_link') or False
+        
+        # Handle title (many2one: res.partner.title)
+        if child_data.get('title'):
+            title_id = child_data['title'][0] if isinstance(child_data['title'], list) else child_data['title']
+            if self.env['res.partner.title'].browse(title_id).exists():
+                vals['title'] = title_id
+
+        # department_id (Many2one: partner.department) - resolve by name via field_id_maps
+        if 'department_id' in self.env['res.partner']._fields and child_data.get('department_id'):
+            hub_dept = child_data['department_id']
+            hub_dept_id = hub_dept[0] if isinstance(hub_dept, list) else hub_dept
+            dept_map = (field_id_maps or {}).get('partner.department', {})
+            local_dept_id = dept_map.get(hub_dept_id)
+            vals['department_id'] = local_dept_id or False
+
+        return vals
+    
+    def _prepare_partner_vals(self, partner_data: Dict[str, Any], field_id_maps: Dict[str, Dict] = None) -> Dict[str, Any]:
         """
         Prepare partner values for create/write.
         
-        This method:
-        1. Validates required fields
-        2. Maps hub fields to local fields
-        3. Handles many2one relationships
-        4. Sets sync metadata (x_source, x_hub_id)
-        
-        Args:
-            partner_data: Partner data from hub server
-            
-        Returns:
-            Dictionary of values for create/write
-            
-        Raises:
-            ValidationError: If required fields are missing
+        Syncs all fields required by partner_official_stage_notify:
+        - Basic: name, is_company, vat
+        - Contact: phone, email, mobile
+        - Address: street, street2, city, zip, country_id, state_id
+        - Business: website, industry_id
+        - Official cooperation flag: is_official_cooperation
+        - Sync metadata: x_source, x_hub_id
         """
         self.ensure_one()
         
-        # Validate required fields
         if not partner_data.get('name'):
             raise ValidationError(_('Missing required field: name'))
         
-        # Start with basic required fields
         vals = {
             'name': partner_data['name'],
+            'is_company': partner_data.get('is_company', False),
+            'vat': partner_data.get('vat') or False,
+            'phone': partner_data.get('phone') or False,
+            'email': partner_data.get('email') or False,
+            'mobile': partner_data.get('mobile') or False,
+            'street': partner_data.get('street') or False,
+            'street2': partner_data.get('street2') or False,
+            'city': partner_data.get('city') or False,
+            'zip': partner_data.get('zip') or False,
+            'website': partner_data.get('website') or False,
             'x_source': 'central_hub',
             'x_hub_id': partner_data['id'],
-            'x_last_sync_date': fields.Datetime.now(),
         }
         
-        # Get list of fields that should be synced
-        sync_fields = self._get_sync_fields()
+        # is_official_cooperation only exists if partner_official_stage_notify is installed
+        if 'is_official_cooperation' in self.env['res.partner']._fields:
+            vals['is_official_cooperation'] = partner_data.get('is_official_cooperation', False)
         
-        # Track processed and skipped fields for debugging
-        fields_processed = []
-        fields_skipped = []
-        
-        # Simple fields (Char, Text, Integer, Float, Boolean, Date, Datetime)
-        simple_fields = [
-            'vat', 'phone', 'email', 'mobile', 'website',
-            'street', 'street2', 'city', 'zip',
-            'comment', 'ref', 'function', 'title',
-            'customer_rank', 'supplier_rank',
-            'is_company', 'company_type',
-            # Custom fields
-            'x_registration_address', 'is_restricted',
-            'validated', 'can_review', 'has_comment', 
-            'need_validation', 'rejected', 'validated_date',
-        ]
-        
-        for field_name in simple_fields:
-            if field_name in sync_fields:
-                if field_name in partner_data:
-                    vals[field_name] = partner_data.get(field_name)
-                    fields_processed.append(field_name)
-                else:
-                    fields_skipped.append(field_name)
-        
-        # Many2one fields - need special handling
-        many2one_fields = {
-            'country_id': 'res.country',
-            'state_id': 'res.country.state',
-            'user_id': 'res.users',
-            'stage_id': 'res.partner.stage',
-            # Note: x_brand_id and x_series_id removed as they don't exist
-            # The actual brand field (existingbrand_ids) is Many2many and not supported
+        # Custom fields from partner_custom_fields module (check existence before writing)
+        partner_fields = self.env['res.partner']._fields
+        custom_field_map = {
+            'registered_address': partner_data.get('registered_address') or False,
+            'business_registration_no': partner_data.get('business_registration_no') or False,
+            'port_of_discharge': partner_data.get('port_of_discharge') or False,
+            'open_for_business': partner_data.get('open_for_business') or False,
+            'email2': partner_data.get('email2') or False,
         }
+        for field_name, value in custom_field_map.items():
+            if field_name in partner_fields:
+                vals[field_name] = value
         
-        for field_name, model_name in many2one_fields.items():
-            if field_name in sync_fields and partner_data.get(field_name):
-                # Extract ID from [id, name] format
-                field_value = partner_data[field_name]
-                if isinstance(field_value, list) and len(field_value) > 0:
-                    record_id = field_value[0]
-                else:
-                    record_id = field_value
-                
-                # Check if model exists locally
-                if model_name not in self.env:
-                    _logger.warning(f"[SYNC] Model {model_name} not found locally, skipping {field_name}")
-                    continue
-                
-                # Verify record exists locally
-                if record_id and self.env[model_name].browse(record_id).exists():
-                    vals[field_name] = record_id
-                else:
-                    _logger.warning(f"[SYNC] {field_name} ID {record_id} not found locally for {model_name}")
-                    vals[field_name] = False
-        
-        # Special handling for parent_id (Phase 3)
-        if 'parent_id' in sync_fields and partner_data.get('parent_id'):
-            parent_value = partner_data['parent_id']
-            
-            # Check if parent_id is already a spoke ID (from _sync_child_contacts)
-            if isinstance(parent_value, int):
-                # Already converted to spoke ID
-                if self.env['res.partner'].browse(parent_value).exists():
-                    vals['parent_id'] = parent_value
-                    fields_processed.append('parent_id')
-                else:
-                    _logger.warning(f"[SYNC] parent_id {parent_value} not found locally")
-                    vals['parent_id'] = False
+        # Handle country_id (many2one)
+        if partner_data.get('country_id'):
+            country_id = partner_data['country_id'][0] if isinstance(partner_data['country_id'], list) else partner_data['country_id']
+            if self.env['res.country'].browse(country_id).exists():
+                vals['country_id'] = country_id
             else:
-                # Hub format [id, name] - need to find spoke partner by x_hub_id
-                hub_parent_id = parent_value[0] if isinstance(parent_value, (list, tuple)) else parent_value
-                spoke_parent = self.env['res.partner'].search([
-                    ('x_hub_id', '=', hub_parent_id),
-                    ('x_source', '=', 'central_hub')
-                ], limit=1)
-                
-                if spoke_parent:
-                    vals['parent_id'] = spoke_parent.id
-                    fields_processed.append('parent_id')
-                else:
-                    _logger.warning(
-                        f"[SYNC] Parent with hub_id {hub_parent_id} not found locally, "
-                        f"child '{partner_data.get('name')}' will have no parent"
-                    )
-                    vals['parent_id'] = False
+                _logger.warning(f"[SYNC] Country ID {country_id} not found locally, skipping")
+                vals['country_id'] = False
         
-        # Many2many fields - need special handling
-        many2many_fields = {
-            'team_ids': 'crm.team',
-            'reviewer_ids': 'res.users',
-        }
-        
-        for field_name, model_name in many2many_fields.items():
-            if field_name in sync_fields and partner_data.get(field_name):
-                # Extract IDs from list
-                field_value = partner_data[field_name]
-                if isinstance(field_value, list):
-                    # Filter out non-existent records
-                    if model_name in self.env:
-                        existing_ids = [
-                            rec_id for rec_id in field_value 
-                            if self.env[model_name].browse(rec_id).exists()
-                        ]
-                        if existing_ids:
-                            vals[field_name] = [(6, 0, existing_ids)]
-                        else:
-                            _logger.warning(f"[SYNC] No valid IDs found for {field_name}")
-                    else:
-                        _logger.warning(f"[SYNC] Model {model_name} not found locally, skipping {field_name}")
-        
-        # Handle state field if it exists
-        if 'state' in sync_fields and partner_data.get('state'):
-            # Check if state field exists in local res.partner model
-            if 'state' in self.env['res.partner']._fields:
-                vals['state'] = partner_data['state']
-                fields_processed.append('state')
+        # Handle state_id / province (many2one: res.country.state)
+        if partner_data.get('state_id'):
+            state_id = partner_data['state_id'][0] if isinstance(partner_data['state_id'], list) else partner_data['state_id']
+            if self.env['res.country.state'].browse(state_id).exists():
+                vals['state_id'] = state_id
             else:
-                _logger.debug(f"[SYNC] State field not found in local res.partner model, skipping")
-                fields_skipped.append('state')
+                _logger.warning(f"[SYNC] State ID {state_id} not found locally, skipping")
         
-        # Log skipped fields for debugging
-        if fields_skipped:
-            _logger.debug(
-                f"[SYNC] Fields in sync_fields but not in hub data for partner "
-                f"'{partner_data.get('name')}': {fields_skipped}"
-            )
-        
+        # Handle industry_id (many2one: res.partner.industry)
+        if partner_data.get('industry_id'):
+            industry_id = partner_data['industry_id'][0] if isinstance(partner_data['industry_id'], list) else partner_data['industry_id']
+            if 'res.partner.industry' in self.env and self.env['res.partner.industry'].browse(industry_id).exists():
+                vals['industry_id'] = industry_id
+            else:
+                _logger.debug(f"[SYNC] Industry ID {industry_id} not found locally, skipping")
+
+        # Handle company_id (many2one: res.company) - match by name
+        if partner_data.get('company_id'):
+            hub_company = partner_data['company_id']
+            hub_company_name = hub_company[1] if isinstance(hub_company, list) else False
+            if hub_company_name:
+                local_company = self.env['res.company'].search([('name', '=', hub_company_name)], limit=1)
+                if local_company:
+                    vals['company_id'] = local_company.id
+                else:
+                    _logger.debug(f"[SYNC] Company '{hub_company_name}' not found locally, skipping company_id")
+
+        # is_customer: defined in partner_stage module as a real Boolean field
+        if 'is_customer' in self.env['res.partner']._fields and 'is_customer' in partner_data:
+            vals['is_customer'] = bool(partner_data.get('is_customer', False))
+
+        # is_restricted (from customer_access_control module)
+        if 'is_restricted' in self.env['res.partner']._fields and 'is_restricted' in partner_data:
+            vals['is_restricted'] = partner_data.get('is_restricted', False)
+
+        # Helper to resolve Many2many hub IDs → local IDs using field_id_maps
+        def _resolve_m2m(hub_field_name, odoo_field_name, map_key):
+            if odoo_field_name not in partner_fields:
+                return
+            id_map = (field_id_maps or {}).get(map_key, {})
+            hub_ids = partner_data.get(hub_field_name) or []
+            local_ids = [id_map[hid] for hid in hub_ids if hid in id_map]
+            vals[odoo_field_name] = [(6, 0, local_ids)]
+
+        _resolve_m2m('team_ids',         'team_ids',         'crm.team')
+        _resolve_m2m('vertical_ids',     'vertical_ids',     'vertical.option')
+        _resolve_m2m('existingbrand_ids','existingbrand_ids','product.brand')
+
         return vals
 
 
@@ -1459,3 +1041,91 @@ class SyncCentralConfig(models.Model):
             })
             _logger.info("[CRON SETUP] Created new cron job")
 
+
+
+class SyncFieldMapping(models.Model):
+    """
+    Name-based mapping table for Many2one / Many2many relational fields
+    between Hub and Spoke servers.
+
+    Since Hub and Spoke are independent Odoo instances, record IDs differ.
+    This table maps Hub record names to Spoke record names for each model,
+    allowing the sync engine to resolve the correct local ID.
+
+    Supported models (configured via UI):
+    - crm.team          → partner.team_ids       (Authorized Sales Teams)
+    - vertical.option   → partner.vertical_ids   (Vertical)
+    - product.brand     → partner.existingbrand_ids (Existing Brand Serving)
+    - partner.department → partner.department_id  (Department, child contacts)
+    """
+
+    _name = 'sync.field.mapping'
+    _description = 'Sync Field Name Mapping'
+    _order = 'model_name, hub_name'
+
+    config_id = fields.Many2one(
+        'sync.central.config',
+        string='Sync Config',
+        required=True,
+        ondelete='cascade',
+    )
+
+    model_name = fields.Selection([
+        ('crm.team',           'Sales Team (授权销售团队)'),
+        ('vertical.option',    'Vertical'),
+        ('product.brand',      'Existing Brand Serving (现有品牌服务)'),
+        ('partner.department', 'Department (部门)'),
+    ], string='Model', required=True)
+
+    hub_name = fields.Char(
+        string='Hub Name',
+        required=True,
+        help='Exact name of the record on the Hub server'
+    )
+
+    spoke_name = fields.Char(
+        string='Spoke Name',
+        required=True,
+        help='Exact name of the matching record on this Spoke server. '
+             'Leave same as Hub Name if names are identical.'
+    )
+
+    active = fields.Boolean(
+        string='Active',
+        default=True,
+        help='Uncheck to disable this mapping without deleting it'
+    )
+
+    notes = fields.Char(
+        string='Notes',
+        help='Optional notes about this mapping'
+    )
+
+    is_name_match = fields.Boolean(
+        string='Name Match',
+        compute='_compute_is_name_match',
+        store=True,
+        help='Green if Hub Name equals Spoke Name (no translation needed)'
+    )
+
+    @api.depends('hub_name', 'spoke_name')
+    def _compute_is_name_match(self):
+        for rec in self:
+            rec.is_name_match = (rec.hub_name == rec.spoke_name)
+
+    _sql_constraints = [
+        ('unique_mapping', 'UNIQUE(config_id, model_name, hub_name)',
+         'A mapping for this Hub name already exists for this model and config.'),
+    ]
+
+    def action_auto_generate(self):
+        """
+        Auto-generate mapping entries by fetching all records from Hub
+        for all supported models, creating entries with hub_name = spoke_name.
+        Existing entries are not overwritten.
+        Called from the button on sync.central.config form.
+        """
+        config = self.env.context.get('active_config_id') or self.mapped('config_id')[:1]
+        if not config:
+            raise UserError(_('No sync configuration found.'))
+        config._auto_generate_mappings()
